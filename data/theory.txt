@@ -1,0 +1,1063 @@
+@1.2|1|Qualità e affidabilità|Quality and reliability
+i Affidabilità: capacità di svolgere una funzione richiesta, in condizioni date, per un tempo dato.
+i Qualità: grado con cui caratteristiche intrinseche soddisfano i requisiti (espressi, impliciti, cogenti).
+i Resa (yield): % di chip buoni a fine produzione. Affidabilità: riguarda i chip che hanno passato il test. Sono correlate dai difetti latenti.
+e Reliability: ability to perform a required function, under given conditions, for a given time.
+e Quality: degree to which inherent characteristics fulfil requirements (stated, implied, obligatory).
+e Yield: % of good chips at the end of production. Reliability: about chips that passed the test. Latent defects correlate them.
+@1.3|2|Costo di un guasto|Cost of a failure
+i Più tardi si scopre il difetto, più costa: componente → scheda → apparato → campo.
+i Spazio: da 15 a 200 000 unità relative.
+e The later the defect is found, the more it costs: component → board → equipment → field.
+e Space: from 15 to 200 000 relative units.
+@1.3.1|2,3|Curva del costo totale|Total cost curve
+i Costo dell’affidabilità ↑, costo dell’inaffidabilità ↓ → la somma ha un minimo.
+i Trappola: non cresce sempre e non cala sempre.
+e Cost of reliability ↑, cost of unreliability ↓ → the sum has a minimum.
+e Trap: it neither always rises nor always falls.
+@1.5.1|3,4|Difetti latenti|Latent defects
+i Guasto quando lo stress supera la resistenza (strength): entrambi hanno una distribuzione.
+i Componenti deboli → piccola popolazione a bassa resistenza → guasti precoci anche con stress nominale.
+i Stress eccessivi (ESD, fulmini, soft error) → coda dello stress → guasti casuali.
+e Failure when stress exceeds strength: both have a distribution.
+e Weak components → small low-strength population → early failures even at nominal stress.
+e Excessive stresses (ESD, lightning, soft errors) → tail of the stress → random failures.
+@1.5.3|5|Usura (wear-out)|Wear-out
+i Il degrado sposta la distribuzione di resistenza verso sinistra, finché incontra lo stress.
+i Esempi: NBTI, hot carriers, TDDB.
+e Degradation shifts the strength distribution to the left until it meets the stress.
+e Examples: NBTI, hot carriers, TDDB.
+@1.6|5,6|Bathtub curve|Bathtub curve
+i Tre fasi: mortalità infantile (λ ↓, difetti latenti), vita utile (λ costante, guasti casuali), usura (λ ↑, degrado).
+i È λ(t), normalizzata ai sopravvissuti: non dipende dal numero di dispositivi.
+i In ogni fase ci sono tutte le cause, ma una prevale.
+i T ↑ → mortalità infantile più corta e usura anticipata.
+e Three phases: infant mortality (λ ↓, latent defects), useful life (constant λ, random failures), wear-out (λ ↑, degradation).
+e It is λ(t), normalised to the survivors: it does not depend on the number of devices.
+e Every phase has all causes, but one dominates.
+e T ↑ → shorter infant mortality and earlier wear-out.
+@2.2|8,9|Definizioni|Definitions
+i Failure = evento. Fault = stato (esclusa la manutenzione programmata).
+i Failure mode = effetto osservato (aperto, corto, deriva). Failure mechanism = processo fisico o chimico.
+i Per durata: permanente, transitorio, intermittente. Per meccanismo: improvviso, deriva parametrica.
+i Dependability = disponibilità + affidabilità + manutenibilità + supporto. La sicurezza è a parte.
+e Failure = event. Fault = state (planned maintenance excluded).
+e Failure mode = observed effect (open, short, drift). Failure mechanism = physical or chemical process.
+e By duration: permanent, transient, intermittent. By mechanism: sudden, parametric drift.
+e Dependability = availability + reliability + maintainability + support. Safety is separate.
+@2.3|9,10,11|f(t), F(t), R(t)|f(t), F(t), R(t)
+= f(t) = \f{1}{n} \f{dn_f}{dt}, F(t) = \f{n_f}{n}, R(t) = \f{n_s}{n} = 1 − F
+i f(t)dt: probabilità di guastarsi in [t, t+dt]. Non è il numero di guasti.
+i F(t): probabilità di essere già guasto al tempo t.
+e f(t)dt: probability of failing in [t, t+dt]. It is not the number of failures.
+e F(t): probability of having already failed by time t.
+@2.3.1|11|Proprietà di F(t)|Properties of F(t)
+= F(t) = ∫_0^t f(τ) dτ, f(t) = −\f{dR}{dt}
+i F(0) = 0, non decrescente, tende a 1.
+i Area sotto f da 0 a t = F(t); da t in poi = R(t); totale 1.
+e F(0) = 0, non-decreasing, tends to 1.
+e Area under f from 0 to t = F(t); from t onwards = R(t); total 1.
+@2.4|12|Tasso di guasto λ(t)|Failure rate λ(t)
+= λ(t) = \f{1}{n_s(t)} \f{dn_f}{dt} = \f{f(t)}{R(t)}
+i λ normalizzato ai sopravvissuti n_s, f al numero iniziale n.
+i È una probabilità condizionata: guastarsi ora, sapendo che funziona ancora.
+e λ normalised by the survivors n_s, f by the initial number n.
+e It is a conditional probability: failing now, given that it still works.
+@2.4.1|12|Unità: FIT, ppm/khr, %/khr|Units: FIT, ppm/khr, %/khr
+i 1 FIT = 1 ppm/khr = 1 guasto ogni 10^9 ore-dispositivo.
+i 1 %/khr = 10^4 FIT.
+e 1 FIT = 1 ppm/khr = 1 failure per 10^9 device-hours.
+e 1 %/khr = 10^4 FIT.
+@2.4.2|13|Relazione fra λ e R|Relation between λ and R
+= R(t) = exp[−∫_0^t λ(τ) dτ]
+= ⟨λ⟩ = \f{1}{T} ∫_0^T λ dt ≈ \f{F(T)}{T}
+i Si ricava da λ dt = −dR/R con R(0) = 1.
+i La media vale se i guasti sono pochi (n_f ≪ n).
+e It comes from λ dt = −dR/R with R(0) = 1.
+e The average holds if failures are few (n_f ≪ n).
+@2.5|13|MTTF e tempo mediano|MTTF and median time
+= MTTF = ∫_0^∞ t f dt = ∫_0^∞ R dt
+i Tempo mediano t_m: F(t_m) = 0,5.
+i MTTF e mediana coincidono solo per distribuzioni simmetriche.
+e Median time t_m: F(t_m) = 0.5.
+e MTTF and median coincide only for symmetric distributions.
+@2.6|13|Oggetti riparabili|Repairable items
+= A = \f{MTBF}{MTBF + MTTR}
+i MTBF: tempo medio fra guasti. MTTR: tempo medio di ripristino.
+e MTBF: mean time between failures. MTTR: mean time to restore.
+@3.2.1|15,16|Esponenziale: MTTF e mediana|Exponential: MTTF and median
+= R = e^{−λt}, F = 1 − e^{−λt}, MTTF = \f{1}{λ}
+= t_m = \f{ln 2}{λ} ≈ 0.69 MTTF
+i A t = MTTF è guasto il 63%, non il 50%.
+e At t = MTTF 63% have failed, not 50%.
+@3.2.2|16|Esponenziale: quando si usa|Exponential: when to use it
+i λ costante → nessuna memoria → nessun invecchiamento.
+i Vita utile: soft error, disturbi casuali, cadute accidentali.
+i Non descrive l’usura.
+e Constant λ → no memory → no ageing.
+e Useful life: soft errors, random disturbances, accidental drops.
+e It does not describe wear-out.
+@3.3|17|Distribuzione Gamma|Gamma distribution
+= f(t) = \f{λ}{Γ(α)} (λt)^{α−1} e^{−λt}
+i Somma di variabili esponenziali.
+i Utile se servono più guasti parziali per il guasto completo (sistemi ridondanti, stand-by).
+e Sum of exponential variables.
+e Useful when several partial failures are needed for a complete one (redundant systems, stand-by).
+@3.4|17|Distribuzione χ²|χ² distribution
+i Gamma con λ = 1/2 e α = ν/2.
+i Somma dei quadrati di ν normali standard.
+i Uso: test statistici, goodness of fit, intervalli di confidenza.
+e Gamma with λ = 1/2 and α = ν/2.
+e Sum of the squares of ν standard normals.
+e Use: statistical tests, goodness of fit, confidence intervals.
+@3.5|17|Distribuzione di Weibull|Weibull distribution
+= F(t) = 1 − exp[−(\f{t − γ}{α})^β]
+= λ(t) = \f{β}{α^β} (t − γ)^{β−1}, MTTF = γ + α Γ(1 + \f{1}{β})
+i α scala, β forma, γ origine (di solito 0).
+e α scale, β shape, γ origin (usually 0).
+@3.5.1|17,18|Weibull: significato di α e β|Weibull: meaning of α and β
+= F(α) = 1 − e^{−1} = 63.2%
+i β < 1 → λ ↓ (mortalità infantile). β = 1 → esponenziale. β > 1 → λ ↑ (usura).
+i α = vita caratteristica: 63,2% di guasti, per qualsiasi β.
+i Trappola: il tasso cresce solo se β > 1.
+e β < 1 → λ ↓ (infant mortality). β = 1 → exponential. β > 1 → λ ↑ (wear-out).
+e α = characteristic life: 63.2% failed, whatever β.
+e Trap: the rate increases only if β > 1.
+@3.5.2|18|Weibull: anello più debole|Weibull: weakest link
+= 1 − F = (1 − dF)^{L/dL} ⇒ F = 1 − exp[−\f{L}{L_0}(\f{σ}{σ_0})^m]
+i L regge solo se reggono tutti i segmenti dL → prodotto di probabilità.
+i Per questo la dimensione (lunghezza, area) entra nella formula.
+i Uso: breakdown dei dielettrici, condensatori.
+e L survives only if every segment dL survives → product of probabilities.
+e That is why size (length, area) enters the formula.
+e Use: dielectric breakdown, capacitors.
+@3.6|19|Distribuzione normale|Normal distribution
+= z = \f{t − µ}{σ}
+i Limite centrale: la somma di molte variabili indipendenti è gaussiana.
+i ±1σ = 68%, ±2σ = 95%, ±3σ = 99,7%.
+i Problema: si estende a tempi negativi. Il suo λ cresce sempre.
+e Central limit: the sum of many independent variables is Gaussian.
+e ±1σ = 68%, ±2σ = 95%, ±3σ = 99.7%.
+e Problem: it extends to negative times. Its λ always increases.
+@3.7|19,20|Distribuzione lognormale|Lognormal distribution
+= F(t) = Φ(\f{ln(t/t_m)}{σ}), MTTF = t_m e^{σ^2/2}
+i t_m scala (mediana), σ forma. λ sale fino a un massimo e poi scende.
+i Limite centrale moltiplicativo: prodotto di molti fattori casuali → lognormale.
+i Degrado graduale: y_n = Π(1 + ε_i)·y_0.
+e t_m scale (median), σ shape. λ rises to a maximum and then falls.
+e Multiplicative central limit: product of many random factors → lognormal.
+e Gradual degradation: y_n = Π(1 + ε_i)·y_0.
+@3.7.2|20,21|Quale distribuzione per quale guasto|Which distribution for which failure
+i Esponenziale → guasti casuali (soft error, disturbi, cadute).
+i Weibull → anello debole (breakdown dei dielettrici, condensatori).
+i Lognormale → degrado graduale (elettromigrazione, diffusione, corrosione).
+i La lognormale non generalizza la Weibull.
+e Exponential → random failures (soft errors, disturbances, drops).
+e Weibull → weak link (dielectric breakdown, capacitors).
+e Lognormal → gradual degradation (electromigration, diffusion, corrosion).
+e The lognormal does not generalise the Weibull.
+@3.8|21|Valori estremi|Extreme values
+i Tipo I = Gumbel (stress senza limite superiore).
+i Tipo II : Tipo I = lognormale : normale.
+i Tipo III = Weibull (minimo, limitata a sinistra).
+e Type I = Gumbel (stresses with no upper limit).
+e Type II : Type I = lognormal : normal.
+e Type III = Weibull (minimum, bounded on the left).
+@4.1|23|Prove di affidabilità|Reliability tests
+i Screening: sotto i limiti, sul 100% dei pezzi. Non distruttive: vicino ai limiti. Distruttive: oltre.
+i Progetto: qualifica del prodotto, stima dell’affidabilità. Produzione: qualifica del lotto, screening.
+i Guasti non rilevanti (UNI 8000): sovraccarico, installazione o manipolazione scorretta, errori già rimossi.
+e Screening: below the limits, on 100% of the parts. Non-destructive: close to the limits. Destructive: beyond.
+e Design: product qualification, reliability estimation. Production: lot qualification, screening.
+e Non-relevant failures (UNI 8000): overload, wrong installation or handling, removed errors.
+@4.2|23,24|Tipi di dati|Types of data
+i Tempi esatti oppure letture a intervalli.
+i Completi (si guastano tutte) oppure censurati.
+i Troncata a guasti: stop all’r-esimo guasto. Troncata a tempo: stop a T.
+e Exact times or read-out intervals.
+e Complete (all fail) or censored.
+e Failure-truncated: stop at the r-th failure. Time-truncated: stop at T.
+@4.4|25|Plot esponenziale|Exponential plot
+= x = t, y = ln \f{1}{1 − F(t)} = λt
+i Retta per l’origine, pendenza λ.
+i MTTF si legge a F = 63,2%.
+e Line through the origin, slope λ.
+e The MTTF is read at F = 63.2%.
+@4.5|27,28|Plot di Weibull|Weibull plot
+= X = ln t, Y = ln[ln(\f{1}{1 − F(t)})]
+= Y = β ln t − β ln α
+i Pendenza → β. Intercetta → −β ln α.
+i α si legge a F = 63,2%.
+i Rette parallele a stress diversi → stesso meccanismo.
+e Slope → β. Intercept → −β ln α.
+e α is read at F = 63.2%.
+e Parallel lines at different stresses → same mechanism.
+@4.6|29|Plot lognormale|Lognormal plot
+= x = ln t, y = Φ^{−1}[F(t)]
+= σ = ln(\f{t_{50}}{t_{15.9}})
+i Pendenza 1/σ. t_m si legge a F = 50%.
+e Slope 1/σ. t_m is read at F = 50%.
+@5.1|31|Perché servono i rank|Why ranks are needed
+i Il campione può essere sfortunato: i/n non è affidabile e mette l’ultimo punto al 100%.
+i Median rank: % di popolazione rappresentata da quel guasto, con confidenza del 50%.
+e The sample may be unlucky: i/n is not reliable and puts the last point at 100%.
+e Median rank: % of population represented by that failure, with 50% confidence.
+@5.2|31|Analogia della moneta|Coin analogy
+= P(X = k) = C(N,k) p^k (1 − p)^{N−k}
+i Moneta truccata: guasto con probabilità F(t_i), funzionante con R(t_i).
+i Dispositivi indipendenti → distribuzione binomiale.
+e Biased coin: failed with probability F(t_i), working with R(t_i).
+e Independent devices → binomial distribution.
+@5.3|32|Median rank|Median rank
+= 0.5 = Σ_{k=\m{i}}^N C(N,k) F^k (1 − F)^{N−k}
+= F(t_i) ≈ \f{i − 0.3}{N + 0.4}
+i Probabilità di almeno \m{i} guasti = 50%.
+i Approssimazione di Bernard.
+e Probability of at least \m{i} failures = 50%.
+e Bernard’s approximation.
+@5.4|33|Rank al 5% e al 95%|5% and 95% ranks
+i Stessa equazione, con 0,05 o 0,95 al posto di 0,5.
+i 5% → limite inferiore di F. 95% → limite superiore. Insieme: intervallo al 90%.
+i N = 3: median rank 20,6%, 50%, 79,4%.
+i Più dati → bande più strette.
+e Same equation, with 0.05 or 0.95 instead of 0.5.
+e 5% → lower bound of F. 95% → upper bound. Together: 90% interval.
+e N = 3: median ranks 20.6%, 50%, 79.4%.
+e More data → narrower bands.
+@6.1|35|Idea della massima verosimiglianza|Idea of maximum likelihood
+i Metodo analitico, alternativo ai grafici.
+i Funziona anche con zero guasti.
+i Buona precisione con più di 20 campioni e almeno 10 guasti.
+e Analytical method, alternative to plots.
+e It works even with zero failures.
+e Good accuracy with more than 20 samples and at least 10 failures.
+@6.2|35,36|Funzione di verosimiglianza|Likelihood function
+= L(x_1…x_n; θ_1…θ_k) = Π_i f(x_i; θ_1…θ_k)
+= \f{∂L}{∂θ_j} = 0
+i x_i dati, θ_j parametri incogniti, f densità di probabilità.
+i Massimizzare ln L dà lo stesso risultato ed è più facile.
+e x_i data, θ_j unknown parameters, f probability density.
+e Maximising ln L gives the same result and is easier.
+@6.3|36|ML esponenziale|Exponential ML
+= L = λ^n e^{−λΣt_i} ⇒ λ = \f{n}{Σt_i}
+i λ = guasti / ore totali di funzionamento.
+i Il suo inverso è l’MTTF.
+e λ = failures / total operating hours.
+e Its inverse is the MTTF.
+@6.3.1|36,37|MTTF con dati censurati|MTTF with censored data
+= MTTF = \f{Σt_i + (n − r) T}{r}
+i Le n − r unità sopravvissute contano per tutto T (o fino a t_r).
+i Letture a intervalli: guasto a metà dell’intervallo.
+e The n − r survivors count for the whole T (or until t_r).
+e Read-out intervals: failure at the midpoint.
+@6.4|37|ML Weibull|Weibull ML
+= α = (\f{Σt_i^β}{n})^{1/β}
+i β da un’equazione implicita, per via numerica; poi α.
+i Conviene massimizzare ln L.
+e β from an implicit equation, numerically; then α.
+e It is convenient to maximise ln L.
+@7.1|39|Intervalli di confidenza|Confidence intervals
+i 90%: ripetendo la prova, il 90% degli intervalli contiene il valore vero. Non è la probabilità del singolo intervallo.
+i Più dati → intervallo più stretto.
+i Metodi: Fisher, beta-binomiale, likelihood ratio, Monte Carlo, bayesiani.
+e 90%: repeating the test, 90% of the intervals contain the true value. It is not the probability of the single interval.
+e More data → narrower interval.
+e Methods: Fisher, beta-binomial, likelihood ratio, Monte Carlo, Bayesian.
+@7.2|40|Intervallo per la media|Interval for the mean
+= SD = \f{σ}{\r{n}}
+i Media ± z·SD: z = 1,645 (90%), 1,96 (95%), 2,576 (99%).
+i Popolazione non normale: va bene se n > 30 (limite centrale).
+e Mean ± z·SD: z = 1.645 (90%), 1.96 (95%), 2.576 (99%).
+e Non-normal population: fine if n > 30 (central limit).
+@7.3|40,41|Intervallo per β|Interval for β
+= β_{sup} = β F_β, β_{inf} = \f{β}{F_β}
+i F_β si legge dal grafico: cresce con la confidenza, scende verso 1 con più campioni.
+e F_β is read from a chart: it grows with confidence and falls towards 1 with more samples.
+@7.4|41,42|Zero guasti|Zero failures
+= C = 1 − R^N(t_a)
+= λ_{max} = \f{1}{N t_a} ln \f{1}{1 − C}
+i C ↑ → limite ↑. N o t_a ↑ → limite ↓.
+i C = 63% → λ = 1/(N·t_a).
+e C ↑ → limit ↑. N or t_a ↑ → limit ↓.
+e C = 63% → λ = 1/(N·t_a).
+@7.5|42,43|Test d’ipotesi|Hypothesis tests
+= z = \f{|µ − x̄|}{σ/\r{n}}
+i Ipotesi nulla: i due insiemi vengono dalla stessa distribuzione.
+i Si rifiuta se la probabilità del caso è < 5%.
+i Occhio: per z = 2,67 le slide scrivono 3,4%, ma la coda oltre 2,67σ è sotto l’1% (nota a pagina 43).
+e Null hypothesis: the two sets come from the same distribution.
+e Rejected if the probability of chance is < 5%.
+e Careful: for z = 2.67 the slides say 3.4%, but the tail beyond 2.67σ is below 1% (note on page 43).
+@8.1|44|Schema a blocchi (RBD)|Block diagram (RBD)
+i L’RBD segue la funzione, non lo schema elettrico. Un RBD per ogni funzione.
+i Due resistenze in parallelo: “dare R_{eq}” → serie; “far passare corrente”, solo aperti → parallelo.
+i Specifica sempre funzione e modo di guasto.
+e The RBD follows the function, not the wiring. One RBD per function.
+e Two resistors in parallel: “give R_{eq}” → series; “let current flow”, opens only → parallel.
+e Always state function and failure mode.
+@8.2|45|Sistema serie|Series system
+= R_s = Π R_i, λ_s = Σ λ_i
+i Basta un guasto per fermare tutto.
+i È sempre meno affidabile del componente peggiore.
+e One failure stops everything.
+e It is always less reliable than its worst component.
+@8.3|45|Tipi di ridondanza|Types of redundancy
+i Attiva (hot): tutte a pieno carico da subito.
+i Tiepida (warm): riserve a carico ridotto.
+i Stand-by (cold): riserve senza carico fino al primo guasto.
+e Active (hot): all at full load from the start.
+e Warm: spares at reduced load.
+e Stand-by (cold): spares unloaded until the first failure.
+@8.4|45,46|Parallelo attivo|Active parallel
+= R_s = 1 − Π(1 − R_i)
+= R_s = 2e^{−λt} − e^{−2λt} ⇒ MTTF = \f{3}{2λ}
+i Raddoppiare l’unità aggiunge solo il 50% all’MTTF.
+e Doubling the unit adds only 50% to the MTTF.
+@8.5|46|Ridondanza 2 su 3|2-out-of-3 redundancy
+= R_s = 3R^2 − 2R^3, MTTF = \f{5}{6λ}
+i Meglio della singola unità solo se R > 0,5.
+i Con un votatore: Triple Modular Redundancy.
+e Better than a single unit only if R > 0.5.
+e With a voter: Triple Modular Redundancy.
+@8.6|46|Stand-by|Stand-by
+= t_S = t_1 + t_2, MTTF = \f{2}{λ}
+i Le unità non sono più indipendenti.
+i t_S è una Gamma con α = 2.
+i Meglio del parallelo attivo (1,5/λ), se la commutazione è ideale.
+e Units are no longer independent.
+e t_S is a Gamma with α = 2.
+e Better than active parallel (1.5/λ), if switching is ideal.
+@8.7|47|Guasti di modo comune|Common-mode failures
+i Fermano insieme tutte le unità in parallelo → la ridondanza non serve.
+i Alimentatori, sensori, manutenzione e azioni umane condivisi; fulmini, terremoti.
+e They stop all parallel units together → redundancy is useless.
+e Shared supplies, sensors, maintenance and human actions; lightning, earthquakes.
+@9.1|48|Prove accelerate|Accelerated tests
+i Stress sopra il riferimento → scala dei tempi compressa.
+i Non deve alterare il meccanismo né accelerarne altri.
+i Senza: 100 FIT su 100 componenti → oltre 10 anni per vedere un guasto.
+e Stress above the reference → compressed time scale.
+e It must not alter the mechanism or accelerate others.
+e Without: 100 FIT on 100 components → more than 10 years to see one failure.
+@9.2|49|Accelerazione lineare|Linear acceleration
+= t_N = A t_S, λ_N(t) = \f{1}{A} λ_S(\f{t}{A})
+i Esponenziale: λ_N = λ_S/A. Weibull: α_N = A·α_S, β uguale. Lognormale: t_{mN} = A·t_{mS}, σ uguale.
+i Cambia la scala, non la forma → rette parallele = stesso meccanismo.
+e Exponential: λ_N = λ_S/A. Weibull: α_N = A·α_S, same β. Lognormal: t_{mN} = A·t_{mS}, same σ.
+e The scale changes, not the shape → parallel lines = same mechanism.
+@9.4.1|50,51|Profili di stress|Stress profiles
+i Costante: facile, modelli migliori.
+i Gradini, progressivo, ciclico, casuale: guasti rapidi, ma modelli complessi e più meccanismi accelerati.
+e Constant: easy, better models.
+e Step, progressive, cyclic, random: fast failures, but complex models and several mechanisms accelerated.
+@9.5|51|Legge di Arrhenius|Arrhenius law
+= R = R_0 exp(−\f{E_a}{k_BT})
+i E_a: altezza della barriera di energia da superare.
+i exp(−E_a/k_BT): frazione di particelle che la supera.
+i E_a ↑ → più sensibile alla temperatura. k_B = 8,62·10^{−5} eV/K.
+e E_a: height of the energy barrier to overcome.
+e exp(−E_a/k_BT): fraction of particles that overcome it.
+e E_a ↑ → more sensitive to temperature. k_B = 8.62·10^{−5} eV/K.
+@9.5.1|52|Fattore di accelerazione|Acceleration factor
+= t_f = C exp(\f{E_a}{k_BT})
+= A = exp[\f{E_a}{k_B}(\f{1}{T_N} − \f{1}{T_S})]
+i Temperature in kelvin. A > 1 se T_S > T_N.
+i A parità di T_S, E_a più alta → A più grande.
+e Temperatures in kelvin. A > 1 if T_S > T_N.
+e At equal T_S, higher E_a → larger A.
+@9.5.2|53,54|Plot di Arrhenius|Arrhenius plot
+= ln t = \f{E_a}{k_B} \f{1}{T} + ln C
+i ln t contro 1/T: pendenza +E_a/k_B.
+i Retta spezzata → due meccanismi: estrapolare da alta T sovrastima la vita.
+i E_a: breakdown 0,2–1,0; elettromigrazione 0,5–1,2; corrosione 0,3–0,6; Al nel Si 1,4–1,6 eV.
+i E_a ≈ 0,55 eV: la vita si dimezza ogni 10 °C.
+e ln t vs 1/T: slope +E_a/k_B.
+e Broken line → two mechanisms: extrapolating from high T overestimates the life.
+e E_a: breakdown 0.2–1.0; electromigration 0.5–1.2; corrosion 0.3–0.6; Al into Si 1.4–1.6 eV.
+e E_a ≈ 0.55 eV: life halves every 10 °C.
+@9.6|54,55|Modello di Eyring|Eyring model
+= t_f = A exp(\f{E_a}{k_BT}) exp(−βV)
+= t_f = A exp(\f{E_a}{k_BT}) V^{−β}
+i Arrhenius + un altro stress (tensione, corrente, umidità).
+e Arrhenius + another stress (voltage, current, humidity).
+@9.7|55,56|Umidità|Humidity
+= t_m = A (RH)^{−n} exp(\f{E_a}{k_BT})
+i Peck: temperatura e umidità, n = 2–4. Reich-Hakim: T(°C) + RH(%).
+i Altri: pressione di vapore, Eyring, Lawson.
+i La plastica è igroscopica. Corrosione galvanica: due metalli a contatto.
+e Peck: temperature and humidity, n = 2–4. Reich-Hakim: T(°C) + RH(%).
+e Others: vapour pressure, Eyring, Lawson.
+e Plastic is hygroscopic. Galvanic corrosion: two metals in contact.
+@9.8|56,57|Stress meccanico e cicli|Mechanical stress and cycles
+= CD = Σ \f{C_{Si}}{N_{Si}} = 1
+= N_f = A f^{−α} ∆T^{−β} G(T_{max})
+i Miner: guasto quando il danno cumulato arriva a 1.
+i Coffin-Manson: cicli termici; da qui Norris-Landzberg.
+i Basquin: molti cicli, elastico (vibrazione). Coffin: pochi cicli, plastico.
+e Miner: failure when the cumulative damage reaches 1.
+e Coffin-Manson: thermal cycles; Norris-Landzberg derives from it.
+e Basquin: high-cycle, elastic (vibration). Coffin: low-cycle, plastic.
+@10.1|58|Come migliorare l’affidabilità|How to improve reliability
+i Fisica dei guasti → vita utile e usura.
+i Processo migliore → mortalità infantile.
+i Screening → mortalità infantile.
+e Physics of failure → useful life and wear-out.
+e Better process → infant mortality.
+e Screening → infant mortality.
+@10.2|58|Quando serve lo screening|When screening is needed
+i Componente nuovo, piccole serie, riprogettazione, processo instabile.
+i Riparare costa di più a ogni livello: meglio scartare prima del montaggio.
+e New component, small batches, redesign, unstable process.
+e Repair costs more at every level: better to discard before assembly.
+@10.4|59,60|Tipi di screening|Types of screening
+i Senza stress: ispezione visiva, raggi X, microscopia acustica, prove elettriche, tenuta.
+i Con stress: alta temperatura, cicli termici, accelerazione costante, burn-in.
+i Norma: MIL-STD-883.
+e No-stress: visual inspection, X-ray, acoustic microscopy, electrical tests, leak tests.
+e Stress: high temperature, thermal cycles, constant acceleration, burn-in.
+e Standard: MIL-STD-883.
+@10.5|60,61|Burn-in|Burn-in
+i T e V sopra il nominale → i guasti precoci escono prima della vendita. Esempio: 168 h a 125 °C.
+i Statico (DC), dinamico (AC), in-situ (AC con controllo continuo).
+i Rischi: costo, danni nuovi, guasti che nell’uso non ci sarebbero. Non migliora l’usura.
+i 80% chip, 20% package (Birolini). Indicatori rapidi: I_{DDQ}, rumore, piccole variazioni di R.
+e T and V above nominal → early failures show up before sale. Example: 168 h at 125 °C.
+e Static (DC), dynamic (AC), in-situ (AC with continuous monitoring).
+e Risks: cost, new damage, failures that would not occur in use. It does not improve wear-out.
+e 80% chip, 20% package (Birolini). Fast indicators: I_{DDQ}, noise, small changes of R.
+@11.1|62|Resa e mortalità infantile|Yield and infant mortality
+i Difetti dello stesso tipo, non gli stessi: fatali → resa; latenti → guasti precoci.
+i Correlazione per posizione del die, wafer, lotto.
+e Defects of the same type, not the same ones: fatal → yield; latent → early failures.
+e Correlated by die position, wafer, lot.
+@11.5|65|Dislocazioni|Dislocations
+i Fila di atomi in più: a spigolo (edge) o a vite (screw).
+i Edge → dangling bond, di solito accettori, centri di ricombinazione.
+i Effetti: comportamento p in materiale n, leakage, corti fra giunzioni.
+e Extra row of atoms: edge or screw.
+e Edge → dangling bonds, usually acceptors, recombination centres.
+e Effects: p-type behaviour in n material, leakage, junction shorts.
+@11.6|65,66|Stacking fault|Stacking faults
+i Errore nella sequenza dei piani: ABCBABC invece di ABCABC.
+i Non rompono legami; nascono nell’ossidazione.
+i Con metalli → correnti di leakage.
+e Error in the stacking sequence: ABCBABC instead of ABCABC.
+e No broken bonds; they form during oxidation.
+e With metals → leakage currents.
+@11.7|66|Bordi di grano|Grain boundaries
+i Resistenza ↑, mobilità ↓, ricombinazione ↑.
+i Strade preferenziali per la migrazione degli atomi.
+i Robusti a temperatura ambiente, fragili ad alta T.
+e Resistance ↑, mobility ↓, recombination ↑.
+e Preferred paths for atom migration.
+e Robust at room temperature, brittle at high T.
+@11.8|67|Gettering|Gettering
+i Allontana i metalli (Cu, Fe, Ni, Cr) dalle regioni attive.
+i Estrinseco: crea siti di cattura lontani (abrasione, impiantazione, laser).
+i Intrinseco: solo trattamenti termici → precipita l’ossigeno → le dislocazioni catturano.
+e It moves metals (Cu, Fe, Ni, Cr) away from the active regions.
+e Extrinsic: creates capture sites far away (abrasion, implantation, laser).
+e Intrinsic: thermal treatments only → oxygen precipitates → dislocations capture.
+@11.10|68,69|Stress meccanico nei film|Mechanical stress in films
+i Estrinseco: disadattamento termico rispetto alla temperatura di deposizione.
+i Intrinseco: tensile (metalli, siliciuri) o compressivo (acqua, impiantazione).
+i Anche l’assottigliamento del wafer lo genera.
+e Extrinsic: thermal mismatch with respect to the deposition temperature.
+e Intrinsic: tensile (metals, silicides) or compressive (water, implantation).
+e Wafer thinning generates it too.
+@11.12|70|Contaminazione da particelle|Particle contamination
+i Almeno il 75% delle perdite di resa nei VLSI.
+i Da persone, camere bianche, apparecchiature, processi.
+i L’attacco umido toglie composti solubili e metalli, non le particelle.
+e At least 75% of the yield losses in VLSI.
+e From people, clean rooms, equipment, processes.
+e Wet etching removes soluble compounds and metals, not particles.
+@12.1|72|Meccanismi di guasto dei MOSFET|MOSFET failure mechanisms
+i Ieri: ioni mobili.
+i Oggi: breakdown dell’ossido, hot carriers, NBTI.
+e Yesterday: mobile ions.
+e Today: oxide breakdown, hot carriers, NBTI.
+@12.2.1|72,73|Contaminazione ionica|Ionic contamination
+i Na^+ si muove con campo e temperatura; E_a ≈ 1 eV. Reversibile.
+i Effetti: transistor parassiti (ghost), leakage delle giunzioni.
+e Na^+ moves with field and temperature; E_a ≈ 1 eV. Reversible.
+e Effects: parasitic (ghost) transistors, junction leakage.
+@12.3|74|Scaling a campo costante|Constant-field scaling
+i Dimensioni, tensione, corrente, capacità, ritardo: 1/k. Drogaggio: \m{k}. Campo: invariato.
+i Nuove strutture: SOI, FinFET (Intel, 22 nm; bulk o SOI) → controllo migliore del canale.
+e Dimensions, voltage, current, capacitance, delay: 1/k. Doping: \m{k}. Field: unchanged.
+e New structures: SOI, FinFET (Intel, 22 nm; bulk or SOI) → better control of the channel.
+@12.3.1|77|Scaling reale e affidabilità|Real scaling and reliability
+i V_{DD} scala più lentamente di t_{ox} → E_{ox} ↑.
+i Leakage troppo alto → ossidi high-k (2008).
+i “Campo invariato” vale solo nella teoria.
+e V_{DD} scales more slowly than t_{ox} → E_{ox} ↑.
+e Leakage too high → high-k oxides (2008).
+e “Unchanged field” holds only in theory.
+@12.5.1|78,79|Tunneling Fowler-Nordheim e diretto|Fowler-Nordheim and direct tunnelling
+= J_{FN} = A E_{ox}^2 exp(−\f{B}{E_{ox}})
+i FN: barriera triangolare → banda di conduzione dell’ossido (alto campo).
+i Diretto: barriera trapezoidale → anodo (ossidi sotto 3 nm).
+e FN: triangular barrier → oxide conduction band (high field).
+e Direct: trapezoidal barrier → anode (oxides below 3 nm).
+@12.6|80|Conduzione assistita da trappole|Trap-assisted conduction
+i Basso campo → hopping.
+i Campo moderato → field emission.
+i Alto campo → Poole-Frenkel.
+e Low field → hopping.
+e Moderate field → field emission.
+e High field → Poole-Frenkel.
+@12.7.1|82|Carica intrappolata nell’ossido|Charge trapped in the oxide
+= ∆V_{OT} = −\f{q}{ε_{ox}} t_{ox} ∆N_{ot} ∝ t_{ox}^2
+i N_{ot} ∝ t_{ox} negli ossidi spessi → totale t_{ox}^2.
+i Sotto i 3 nm la carica non resta intrappolata.
+e N_{ot} ∝ t_{ox} in thick oxides → total t_{ox}^2.
+e Below 3 nm charge does not stay trapped.
+@12.7.2|82|Stati d’interfaccia|Interface states
+= ∆V_{IT} = −\f{∆Q_{IT}}{C_{ox}}
+i Entro 2–3 nm dall’interfaccia; anfoteri: seguono il livello di Fermi → dipendono dal bias.
+i Mobilità ↓ → g_m ↓, rumore ↑.
+i Restano un problema anche sotto i 3 nm.
+e Within 2–3 nm of the interface; amphoteric: they follow the Fermi level → bias dependent.
+e Mobility ↓ → g_m ↓, noise ↑.
+e Still a problem below 3 nm.
+@13.2|83,84|SILC|SILC
+i Tunneling assistito da singole trappole generate dallo stress.
+i Aumento graduale, uniforme sull’area: la corrente cresce con l’area, la densità no.
+i Visibile a bassa V_g; ad alta V_g la copre la corrente FN.
+i Critica per le memorie floating gate.
+e Tunnelling assisted by single stress-generated traps.
+e Gradual increase, uniform over the area: the current grows with area, the density does not.
+e Visible at low V_g; at high V_g the FN current hides it.
+e Critical for floating-gate memories.
+@13.3|85|Soft e hard breakdown|Soft and hard breakdown
+i Soft: salto piccolo, solo ossidi sotto 5 nm, rumore ↑, il transistor può ancora funzionare.
+i Hard: salto molto maggiore.
+i Entrambi localizzati in un punto; origine comune.
+i Progressivo: la corrente cresce poco a poco.
+e Soft: small jump, only oxides below 5 nm, noise ↑, the transistor may still work.
+e Hard: much larger jump.
+e Both localised in one spot; common origin.
+e Progressive: the current grows little by little.
+@13.4|87|Breakdown estrinseco e intrinseco|Extrinsic and intrinsic breakdown
+i Estrinseco: difetti estranei all’ossido (polvere, metalli, plasma) → coda iniziale “freak” → mortalità infantile.
+i Intrinseco: proprietà dell’ossido → usura (TDDB).
+i Trappola: l’estrinseco non è esponenziale.
+e Extrinsic: defects foreign to the oxide (dust, metals, plasma) → early “freak” tail → infant mortality.
+e Intrinsic: property of the oxide → wear-out (TDDB).
+e Trap: extrinsic is not exponential.
+@14.1|89|Modelli fisici del TDDB|Physical models of TDDB
+i E: comanda il campo. 1/E (AHI) e idrogeno: comandano i portatori.
+i A bassa tensione danno vite molto diverse.
+e E: the field rules. 1/E (AHI) and hydrogen: the carriers rule.
+e At low voltage they give very different lifetimes.
+@14.1.1|89,90|Modello termochimico (E)|Thermochemical (E) model
+= t_{BD} ∝ exp(−γ E_{ox})
+i Il campo abbassa l’energia dei legami deboli (dipolo) → rottura.
+i Corrente di secondo ordine. Buono a basso campo.
+i Obiezione: Q_{BD} segue meglio l’energia degli elettroni.
+e The field lowers the energy of weak bonds (dipole) → breakage.
+e Current is second order. Good at low field.
+e Objection: Q_{BD} follows electron energy better.
+@14.1.2|90|Anode hole injection (1/E)|Anode hole injection (1/E)
+= t_{BD} ∝ exp(\f{γ}{E_{ox}})
+i Elettroni → lacune calde all’anodo → tornano per tunneling → difetti.
+i Breakdown a fluenza critica Q_p.
+i Occhio: a pagina 96 le slide scrivono exp(−γ/E_{ox}); fisicamente il segno è +.
+e Electrons → hot holes at the anode → they tunnel back → defects.
+e Breakdown at a critical fluence Q_p.
+e Careful: on page 96 the slides write exp(−γ/E_{ox}); physically the sign is +.
+@14.1.3|91,92|Modello dell’idrogeno|Hydrogen model
+= t_{BD} ∝ V_g^{−n}
+i Elettroni energetici → H liberato all’anodo (soglia ~5 eV) → diffonde al catodo → difetti.
+i Dipende dalla corrente che attraversa l’ossido.
+i Prove: effetto isotopico del deuterio.
+e Energetic electrons → H released at the anode (threshold ~5 eV) → diffuses to the cathode → defects.
+e It depends on the current through the oxide.
+e Evidence: deuterium isotope effect.
+@14.2|92,93|Percolazione|Percolation
+i Le trappole (sfere) nascono a caso; quando una catena unisce le interfacce → breakdown.
+i Anello più debole → Weibull.
+e Traps (spheres) are generated at random; when a chain connects the interfaces → breakdown.
+e Weakest link → Weibull.
+@14.2.1|92|Condizione di breakdown|Breakdown condition
+i Avviene a una densità critica di difetti N_{BD}.
+i La tensione cambia solo la velocità con cui nascono i difetti.
+e It happens at a critical defect density N_{BD}.
+e The voltage only changes how fast defects are generated.
+@14.2.4|94|β e spessore dell’ossido|β and oxide thickness
+i t_{ox} ↑ → β ↑.
+i Ossido sottile: poche trappole nel percorso → più dispersione → β piccolo (≈ 1).
+i Trappola: β tende a 1 negli ossidi sottili, non spessi.
+e t_{ox} ↑ → β ↑.
+e Thin oxide: few traps in the path → more spread → small β (≈ 1).
+e Trap: β tends to 1 in thin oxides, not thick ones.
+@14.2.5|94,95|Ossidi molto sottili|Very thin oxides
+i Sotto 2,7 nm N_{BD} non dipende da spessore e tensione.
+i Se t_{ox} < dimensione del difetto, ne basta uno.
+e Below 2.7 nm N_{BD} does not depend on thickness or voltage.
+e If t_{ox} < defect size, one is enough.
+@14.3.2|96|Scaling con l’area|Area scaling
+= \f{α_2}{α_1} = (\f{A_1}{A_2})^{1/β}, β_2 = β_1
+i Più area → più punti deboli → tempi più brevi, stessa pendenza.
+i β piccolo → penalità maggiore.
+e More area → more weak spots → shorter times, same slope.
+e Small β → larger penalty.
+@14.4|97,98|Dielettrici high-k|High-k dielectrics
+i Più spessi a parità di capacità → leakage ↓.
+i Serve uno strato interfacciale di SiO_2.
+i Mostrano NBTI e PBTI. La SILC resta un buon indicatore.
+e Thicker for the same capacitance → leakage ↓.
+e They need an interfacial SiO_2 layer.
+e They show NBTI and PBTI. SILC remains a good indicator.
+@14.5.4|101,103|Breakdown e circuiti|Breakdown and circuits
+i Ring oscillator: stessa frequenza dopo più eventi.
+i Logica: i livelli si ripristinano negli stadi dopo.
+i SRAM: SNM ↓; caso peggiore nel source dell’nMOS.
+e Ring oscillator: same frequency after several events.
+e Logic: levels are restored in the next stages.
+e SRAM: SNM ↓; worst case in the source of the nMOS.
+@15.2.1|105,106|Ionizzazione da impatto|Impact ionisation
+i Vicino al drain (pinch-off) il campo è alto → portatori caldi.
+i Rompono un legame Si–Si → coppia e–h → le lacune fanno I_{sub}.
+e Near the drain (pinch-off) the field is high → hot carriers.
+e They break a Si–Si bond → e–h pair → holes make I_{sub}.
+@15.2.2|106,107|Massimo di I_{sub}|Peak of I_{sub}
+i Portatori (I_{ds}) ↑ con V_{gs}; campo (V_{ds} − V_{ds,sat}) ↓ → massimo a V_{gs} ≈ V_{ds}/2.
+i Trappola: lì né il campo né la corrente sono massimi.
+i Iniezione: V_{gs} bassa lacune calde; ≈ V_{ds} elettroni caldi di canale.
+e Carriers (I_{ds}) ↑ with V_{gs}; field (V_{ds} − V_{ds,sat}) ↓ → peak at V_{gs} ≈ V_{ds}/2.
+e Trap: there neither the field nor the current is maximum.
+e Injection: low V_{gs} hot holes; ≈ V_{ds} channel hot electrons.
+@15.3|107,108|Lucky electron model|Lucky electron model
+= I_{sub} = C_1 I_d exp(−\f{ϕ_i}{qλE_m})
+i Elettroni “fortunati” sopra la barriera Si/SiO_2 (3,1 eV): la scavalcano, niente tunneling.
+i Limiti: prevede zero danno sotto 3,7 V; nei deep-submicron il peggio è a V_{gs} = V_{ds}.
+e “Lucky” electrons above the Si/SiO_2 barrier (3.1 eV): they go over it, no tunnelling.
+e Limits: it predicts no damage below 3.7 V; in deep-submicron the worst case is V_{gs} = V_{ds}.
+@15.5.1|109|Hot carriers: dipendenze|Hot carriers: dependencies
+i Peggio con canale corto, negli nMOS, a bassa T.
+i Più commutazioni (frequenza) → più danno.
+i Danno localizzato vicino al drain.
+e Worse with short channel, in nMOS, at low T.
+e More switching (frequency) → more damage.
+e Damage localised near the drain.
+@15.5.2|109|Hot carriers: cinetica|Hot carriers: kinetics
+i Legge di potenza, esponente ~0,5 (NBTI: 0,2–0,3).
+i La zona danneggiata si allarga nel tempo.
+i AC = somma di DC quasi statici.
+e Power law, exponent ~0.5 (NBTI: 0.2–0.3).
+e The damaged region grows with time.
+e AC = sum of quasi-static DC.
+@15.5.3|109,110|Parametri degradati|Degraded parameters
+i V_t, swing, g_m, resistenza serie, rumore.
+i Curve forward e reverse diverse: il danno è solo vicino al drain.
+e V_t, swing, g_m, series resistance, noise.
+e Forward and reverse curves differ: the damage is only near the drain.
+@15.6|111|nMOS e pMOS dopo lo stress|nMOS and pMOS after stress
+i nMOS: stati d’interfaccia (−), carica (+) → si compensano.
+i pMOS: stati d’interfaccia (+), carica (+) → si sommano.
+e nMOS: interface states (−), charge (+) → they compensate.
+e pMOS: interface states (+), charge (+) → they add up.
+@15.7|111|Contromisure per gli hot carriers|Hot-carrier countermeasures
+i Campo ↓: V_{DD} più bassa, LDD, DDD.
+i Ossido migliore: nitridazione, fluoro, deuterio al posto di H.
+e Field ↓: lower V_{DD}, LDD, DDD.
+e Better oxide: nitridation, fluorine, deuterium instead of H.
+@15.8|112|Estrapolazione della vita|Lifetime extrapolation
+= \f{τ I_d}{W} = C (\f{I_{sub}}{I_d})^{−m}, τ = C exp(\f{B}{V_d})
+i I_{sub}/I_d segue il campo laterale → indicatore del degrado.
+i Piccolo aumento di V_d → τ cala di ordini di grandezza.
+e I_{sub}/I_d follows the lateral field → degradation monitor.
+e Small increase of V_d → τ falls by orders of magnitude.
+@16.1|115|Che cos’è l’NBTI|What NBTI is
+i pMOS, gate negativo, alta T.
+i |V_T| ↑, I_D ↓, I_{OFF} ↑; recupero quando si toglie lo stress.
+i Cause: stati d’interfaccia + carica positiva. Peggiora con la nitridazione.
+e pMOS, negative gate, high T.
+e |V_T| ↑, I_D ↓, I_{OFF} ↑; recovery when stress is removed.
+e Causes: interface states + positive charge. Nitridation makes it worse.
+@16.2.1|115,116|NBTI: legge di potenza|NBTI: power law
+= ∆V_T ∝ t^{0.2–0.3}
+i Retta in scala log-log: la pendenza è l’esponente.
+i Hot carriers: ~0,5.
+e Straight line on log-log: the slope is the exponent.
+e Hot carriers: ~0.5.
+@16.3|118,119|NBTI: geometria ed E_a|NBTI: geometry and E_a
+= ∆V_{Th} C_{ox} = q(∆N_{it} + ∆N_F)
+i E_a: 0,2 eV (SiO_2), 0,1 eV (SiON) → conta anche a bassa T.
+i Nessuna dipendenza chiara da W e L → ingrandire non serve.
+e E_a: 0.2 eV (SiO_2), 0.1 eV (SiON) → it matters even at low T.
+e No clear dependence on W and L → enlarging is useless.
+@16.4|119|NBTI: recupero e misure|NBTI: recovery and measurements
+i Stress interrotto → V_{TH} recupera → degrado sottostimato.
+i AC meglio di DC.
+e Interrupted stress → V_{TH} recovers → degradation underestimated.
+e AC is better than DC.
+@16.4.2|119|NBTI e frequenza|NBTI and frequency
+i Poca o nessuna dipendenza fino a 500 kHz; meglio sopra 2 MHz.
+e Little or no dependence up to 500 kHz; better above 2 MHz.
+@16.4.3|119,120|Misurare l’NBTI|Measuring NBTI
+i Ritardo di misura ↑ → degrado sottostimato, esponente apparente ↑.
+i Rimedi: misura rapida, prove in AC.
+e Measurement delay ↑ → degradation underestimated, apparent exponent ↑.
+e Remedies: fast measurement, AC tests.
+@16.5|121|Modello reazione-diffusione|Reaction-diffusion model
+i Si–H si rompe all’interfaccia → trappola + H.
+i H (poi H_2) diffonde via: la diffusione fissa la velocità.
+i Non dipende dalla corrente di gate (a differenza di AHI e idrogeno nel TDDB).
+e Si–H breaks at the interface → trap + H.
+e H (then H_2) diffuses away: diffusion sets the rate.
+e It does not depend on the gate current (unlike AHI and hydrogen in TDDB).
+@16.6|122|Azoto e fluoro|Nitrogen and fluorine
+i Azoto: blocca il boro, k ↑, ma NBTI ↑.
+i Fluoro: NBTI ↓ nel SiO_2, nessun effetto nel SiON.
+e Nitrogen: blocks boron, k ↑, but NBTI ↑.
+e Fluorine: NBTI ↓ in SiO_2, no effect in SiON.
+@16.7.1|123|Perché l’NBTI peggiora|Why NBTI gets worse
+i E_{ox} ↑ (la tensione scala meno di t_{ox}).
+i V_{TH} non scala come V_{CC} → stesso ∆V_{TH}, peso maggiore.
+i Più azoto.
+e E_{ox} ↑ (voltage scales less than t_{ox}).
+e V_{TH} does not scale like V_{CC} → same ∆V_{TH}, larger weight.
+e More nitrogen.
+@16.7.2|123|Regole di progetto NBTI|NBTI design rules
+i Niente pMOS con gate polarizzato e senza corrente.
+i Limitare la V_G massima dei pMOS.
+i Ingrandire il dispositivo non aiuta.
+e No pMOS with biased gate and no current.
+e Limit the maximum V_G of pMOS.
+e Enlarging the device does not help.
+@17.2.1|126|Raggi cosmici galattici|Galactic cosmic rays
+i ~85% protoni, 14% α, 1% nuclei pesanti; fino a 10^{11} GeV → non schermabili.
+i Più attività solare → meno raggi cosmici.
+e ~85% protons, 14% α, 1% heavy nuclei; up to 10^{11} GeV → cannot be shielded.
+e More solar activity → fewer cosmic rays.
+@17.2.3|126,127|Fasce di Van Allen e SAA|Van Allen belts and SAA
+i Esterna: elettroni. Interna: elettroni e protoni.
+i SAA: dove le fasce sono più vicine; asse magnetico inclinato di 11° e spostato di ~500 km.
+e Outer: electrons. Inner: electrons and protons.
+e SAA: where the belts come closest; magnetic axis tilted by 11° and offset by ~500 km.
+@17.3.1|127,128|Neutroni al suolo|Neutrons at ground level
+i Raggi cosmici + atmosfera → sciami. Neutroni: problema principale; muoni: più numerosi.
+i Neutroni > 10 MeV → reazioni nucleari. Termici + ^{10}B → α + Li.
+e Cosmic rays + atmosphere → showers. Neutrons: main concern; muons: more numerous.
+e Neutrons > 10 MeV → nuclear reactions. Thermal + ^{10}B → α + Li.
+@17.4|129|Interazione radiazione-materia|Radiation-matter interaction
+i Coppia e–h: 3,6 eV nel Si, 17 eV nel SiO_2.
+i LET: energia ionizzante per unità di percorso → TID (dose).
+i NIEL: energia non ionizzante → danno da spostamento.
+e e–h pair: 3.6 eV in Si, 17 eV in SiO_2.
+e LET: ionising energy per unit length → TID (dose).
+e NIEL: non-ionising energy → displacement damage.
+@17.5.1|130,131|TID: i sette passi|TID: the seven steps
+i Coppie e–h → ricombinazione → elettroni fuori in ps → lacune lente → H^+ → lacune intrappolate → trappole d’interfaccia.
+i Charge yield: ↑ con il campo, ↓ con il LET.
+e e–h pairs → recombination → electrons out in ps → slow holes → H^+ → trapped holes → interface traps.
+e Charge yield: ↑ with field, ↓ with LET.
+@17.5.2|131,132|TID nel tempo|TID over time
+i Carica intrappolata: si ricuoce (tunneling a temperatura ambiente).
+i Trappole d’interfaccia: crescono e non si ricuociono.
+i MOSFET: nessun vero effetto del rateo di dose.
+e Trapped charge: anneals (tunnelling at room temperature).
+e Interface traps: they grow and do not anneal.
+e MOSFETs: no true dose-rate effect.
+@17.5.4|132,133|TID e spessore dell’ossido|TID and oxide thickness
+= ∆V_{ot} ∝ −t_{ox}^2
+i Ossidi sottili → resistenti. Problema di oggi: isolamenti (STI) e transistor di bordo.
+i nMOS: effetti opposti (rebound). pMOS: si sommano.
+e Thin oxides → hard. Today’s problem: isolation (STI) and edge transistors.
+e nMOS: opposite effects (rebound). pMOS: they add up.
+@17.6.1|135|ELDRS nei bipolari|ELDRS in bipolars
+i Degrado maggiore a basso rateo di dose: vero effetto del rateo.
+i Carica spaziale: ad alto rateo le lacune bloccano gli H^+ → meno trappole.
+i Solo bipolari, non MOSFET.
+e Larger degradation at low dose rate: true dose-rate effect.
+e Space charge: at high rate holes block H^+ → fewer traps.
+e Bipolars only, not MOSFETs.
+@17.6.2|137|Rad-hard e COTS|Rad-hard and COTS
+i Rad-hard: prestazioni minori, costo di sviluppo altissimo.
+i COTS: prestazioni al massimo, soglie di guasto variabili.
+e Rad-hard: lower performance, very high development cost.
+e COTS: top performance, variable failure thresholds.
+@17.7|137,138|Danno da spostamento|Displacement damage
+i Atomi spostati → coppie di Frenkel (vacanza + interstiziale).
+i Scala con il NIEL, non con il LET.
+i Colpisce BJT (ricombinazione in base → guadagno ↓) e celle solari, non MOSFET.
+e Displaced atoms → Frenkel pairs (vacancy + interstitial).
+e It scales with NIEL, not LET.
+e It hits BJTs (base recombination → gain ↓) and solar cells, not MOSFETs.
+@18.1|140|Tipi di SEE|Types of SEE
+i Non distruttivi: SEU, MCU, MBU, SET, SEFI.
+i Distruttivi: SEGR, SEB.
+i Forse distruttivi: SEL (latch-up), SES (snapback).
+e Non-destructive: SEU, MCU, MBU, SET, SEFI.
+e Destructive: SEGR, SEB.
+e Possibly destructive: SEL (latch-up), SES (snapback).
+@18.2|140,141|Raccolta di carica|Charge collection
+i Innesco → drift/funnel (rapidissimo) → diffusione (lenta).
+i Sensibili: giunzioni pn in inversa.
+e Onset → drift/funnel (very fast) → diffusion (slow).
+e Sensitive: reverse-biased pn junctions.
+@18.2.1|140,141,142|SEU in una SRAM|SEU in an SRAM
+i Impatto sul drain dell’nMOS spento → il nodo scende.
+i Carica raccolta > carica critica → la cella si inverte.
+i Scaling → carica critica ↓.
+e Strike on the drain of the OFF nMOS → the node drops.
+e Collected charge > critical charge → the cell flips.
+e Scaling → critical charge ↓.
+@18.3|142,143|Sezione d’urto|Cross section
+= σ = \f{N_{SEE}}{Φ}
+i In cm^2; curva con soglia L_{th} e saturazione, fit Weibull.
+i L_{th} < 15 MeV·cm^2/mg → sensibile ai protoni. > 100 → nessun SEE nello spazio.
+i Zero eventi: si riporta 1/Φ.
+e In cm^2; curve with threshold L_{th} and saturation, Weibull fit.
+e L_{th} < 15 MeV·cm^2/mg → sensitive to protons. > 100 → no SEE in space.
+e Zero events: plot 1/Φ.
+@18.3.4|144|LET efficace|Effective LET
+= LET_{eff} = \f{LET}{cos θ}, Φ_{eff} = Φ cos θ
+i Fascio inclinato → percorso più lungo. Vale per volumi sensibili sottili.
+i 1 MeV·cm^2/mg ↔ 10 fC/µm.
+e Tilted beam → longer path. Valid for thin sensitive volumes.
+e 1 MeV·cm^2/mg ↔ 10 fC/µm.
+@18.4|145,146|SEE e scaling|SEE and scaling
+i SER per bit: non aumenta (cala da 130 nm).
+i Carica critica ↓, MCU ↑, SET più importanti.
+i SOI: volume sensibile ↓, ma amplificazione bipolare.
+e SER per bit: does not increase (falls from 130 nm).
+e Critical charge ↓, MCU ↑, SETs more important.
+e SOI: sensitive volume ↓, but bipolar amplification.
+@18.5|146,147|SET e mascheramenti|SET and masking
+i Logico: l’altra porta decide. Elettrico: l’impulso si attenua. Temporale: arriva fuori finestra.
+i Frequenza ↑ → più facile catturarlo.
+e Logic: the other input decides. Electrical: the pulse is attenuated. Timing: it arrives outside the window.
+e Frequency ↑ → easier to latch.
+@18.6|148|SER di un circuito|Circuit SER
+= SER = Σ_i SER_i AVF_i TVF_i
+i AVF: quanto conta quel bit. Branch predictor 0%, program counter ~100%.
+e AVF: how much that bit matters. Branch predictor 0%, program counter ~100%.
+@18.6.2|149|Mitigazione dei soft error|Soft error mitigation
+i TMR con votatore, flip-flop rad-hard, SOI (in parte).
+i Schermare non è praticabile.
+e TMR with voter, rad-hard flip-flops, SOI (partly).
+e Shielding is not practical.
+@18.7|150,151|Latch-up|Latch-up
+i Tiristore parassita pnpn: si accende e resta acceso finché non si toglie l’alimentazione.
+i Dipende da β_1β_2 e dalle resistenze di well e substrato → drogaggio. L’ossido non c’entra.
+i Innesco anche da una sola particella (SEL).
+i Rimedi: guard ring, epitassia, SOI, più contatti, base più lunga.
+e Parasitic pnpn thyristor: it turns on and stays on until power is removed.
+e It depends on β_1β_2 and on well and substrate resistances → doping. The oxide is not involved.
+e Even a single particle can trigger it (SEL).
+e Remedies: guard rings, epitaxy, SOI, more contacts, longer base.
+@19.1|152|Elettromigrazione|Electromigration
+i Trasporto di massa: gli elettroni spingono gli atomi (vento elettronico) → vuoti (aperti) o hillock e whisker (corti).
+i IC: ~10^6 A/cm^2; cavi: ~10^4 (li limita il calore Joule).
+i Tempi di guasto lognormali.
+e Mass transport: electrons push atoms (electron wind) → voids (opens) or hillocks and whiskers (shorts).
+e ICs: ~10^6 A/cm^2; cables: ~10^4 (limited by Joule heating).
+e Lognormal failure times.
+@19.1.1|152,153|Divergenza di flusso|Flux divergence
+i Il problema nasce solo se entrano ed escono quantità diverse di atomi (es. contatto con il Si).
+i Bordi di grano = strade veloci: grani piccoli → peggio.
+e It is a problem only if different amounts of atoms enter and leave (e.g. contact with Si).
+e Grain boundaries = fast paths: small grains → worse.
+@19.1.2|153|Equazione di Black|Black’s equation
+= MTTF = A j^{−n} exp(\f{E_a}{k_BT})
+i n ≈ 2 nucleazione (senza barriera), n ≈ 1 crescita (con barriera W o TiN).
+e n ≈ 2 nucleation (no barrier), n ≈ 1 growth (with W or TiN barrier).
+@19.1.4|154|Materiali ed elettromigrazione|Materials and electromigration
+i Al: sensibile. Al + < 5% Cu: ×50. Cu: 5× la corrente a pari affidabilità.
+e Al: sensitive. Al + < 5% Cu: ×50. Cu: 5× the current at equal reliability.
+@19.1.5|154|Lunghezza di Blech|Blech length
+i Sotto questa lunghezza lo stress meccanico respinge gli atomi → niente guasti.
+i Troppo corta per essere pratica.
+e Below this length mechanical stress pushes atoms back → no failures.
+e Too short to be practical.
+@19.1.6|154|Distribuzione dei guasti da EM|EM failure distribution
+i Lognormale: rette parallele a temperature diverse.
+i La struttura di prova deve avere sorgenti di divergenza.
+e Lognormal: parallel lines at different temperatures.
+e The test structure must include divergence sources.
+@19.2.2|155,156|Stress migration e temperatura|Stress migration and temperature
+= D = D_0 exp(−\f{Q}{k_BT})
+i Spinta: disadattamento termico ∝ T_0 − T (non la corrente).
+i T ↑ → spinta ↓ ma diffusione ↑ → massimo a T_{max} intermedia: non monotona.
+e Driving force: thermal mismatch ∝ T_0 − T (not the current).
+e T ↑ → force ↓ but diffusion ↑ → maximum at intermediate T_{max}: non-monotonic.
+@19.2.3|156|MTTF della stress migration|Stress migration MTTF
+= MTTF = \f{C}{(T_0 − T)^N} exp(\f{Q}{k_BT})
+i Infinito a T_0 (niente stress) e a 0 K (niente diffusione).
+e Infinite at T_0 (no stress) and at 0 K (no diffusion).
+@19.2.4|157|Ridurre la stress migration|Reducing stress migration
+i Qualche % di Cu; shunt in W o TiN; linee corte.
+e A few % of Cu; W or TiN shunts; short lines.
+@19.3|157|Corrosione|Corrosion
+i Umidità + contaminanti, spesso sui pad.
+i L’ossido di Al protegge; il cloro lo distrugge.
+e Moisture + contaminants, often on the pads.
+e Al oxide protects; chlorine destroys it.
+@20.1|158|EOS ed ESD|EOS and ESD
+i ESD ⊂ EOS. ESD: 1–10 A, 1–100 ns. EOS: 1 µs–1 ms.
+i ~25% dei guasti dei componenti.
+e ESD ⊂ EOS. ESD: 1–10 A, 1–100 ns. EOS: 1 µs–1 ms.
+e ~25% of component failures.
+@20.2|158|Quanto basta per un danno|How much is enough to damage
+i Si sente solo sopra 3000 V; bastano 100 V per danneggiare.
+e You feel it only above 3000 V; 100 V is enough to damage.
+@20.2.1|158,159|Carica statica e materiali|Static charge and materials
+i Dissipativi (10^5–10^{12} Ω/sq): preferiti. Conduttivi e isolanti: rischio alto.
+i Umidità bassa → più carica.
+e Dissipative (10^5–10^{12} Ω/sq): preferred. Conductive and insulating: high risk.
+e Low humidity → more charge.
+@20.3|159|Danni da ESD|ESD damage
+i Latente: indebolito, ma supera l’ispezione.
+i Catastrofico: l’ispezione lo rileva.
+e Latent: weakened, but passes inspection.
+e Catastrophic: inspection detects it.
+@20.4|160|Requisiti di una protezione|Protection requirements
+i Trasparente al segnale, bassa impedenza in scarica, veloce (< 1 ns), robusta.
+i Capacità, area e resistenza serie minime.
+e Transparent to the signal, low impedance during discharge, fast (< 1 ns), robust.
+e Minimum capacitance, area and series resistance.
+@20.5|160,161|HBM, MM, CDM|HBM, MM, CDM
+i HBM (persona): 100 pF, 1,5 kΩ, 150 ns, 1,3 A a 2 kV.
+i MM (macchina, Giappone): 3,5 A a 200 V, sensibile ai parassiti.
+i CDM (dispositivo carico): salita < 0,5 ns, 7–10 A: il più rapido e il più alto.
+e HBM (person): 100 pF, 1.5 kΩ, 150 ns, 1.3 A at 2 kV.
+e MM (machine, Japan): 3.5 A at 200 V, sensitive to parasitics.
+e CDM (charged device): rise < 0.5 ns, 7–10 A: the fastest and highest.
+@20.6.3|163|Finestra di progetto ESD|ESD design window
+i Innesco e holding fra V_{DD} + 10% e il danno del core.
+i Troppo basso → scatta da sola. Troppo alto → inutile.
+e Trigger and holding between V_{DD} + 10% and core damage.
+e Too low → self-triggers. Too high → useless.
+@20.6.4|163|GGNMOS|GGNMOS
+i nMOS con gate a massa: sotto ESD è un npn parassita (drain collettore, substrato base, source emettitore) → snapback.
+i Stress negativo: conduce il diodo di substrato.
+e nMOS with grounded gate: under ESD it is a parasitic npn (drain collector, substrate base, source emitter) → snapback.
+e Negative stress: the substrate diode conducts.
+@21.2|166,167|Resistenza termica|Thermal resistance
+= T_j = T_a + P R_{th}, R_T = \f{L}{kA}
+i Strati in serie: si sommano. Pin in parallelo: R/16.
+e Layers in series: they add up. Pins in parallel: R/16.
+@21.2.1|166,167|Conduzione|Conduction
+= q = −kA \f{dT}{dx}
+i Legge di Fourier: k conducibilità termica, A area.
+e Fourier’s law: k thermal conductivity, A area.
+@21.2.2|167,168|Convezione|Convection
+= q = hA(T_i − T_0)
+i h: aria 5–25, aria forzata 20–300, acqua 300–6000, vapore in condensazione fino a 120000 W/m^2K.
+e h: air 5–25, forced air 20–300, water 300–6000, condensing steam up to 120000 W/m^2K.
+@21.4.1|168,169|Fatica termica|Thermal fatigue
+i Cicli termici (anche accendere e spegnere) → stress ciclico per TCE diversi.
+i Colpisce giunti di saldatura, fili, die, resina.
+e Thermal cycles (even power on and off) → cyclic stress from different TCEs.
+e It hits solder joints, wires, die, molding compound.
+@21.4.2|169|Guasti d’interfaccia|Interface failures
+i Popcorn: frattura udibile resina/leadframe, scarsa adesione + umidità.
+i Fili che si sollevano: rimedio impurità del Gruppo II in Au, niente silicone ad alto TCE.
+e Popcorn: audible fracture molding compound/leadframe, poor adhesion + moisture.
+e Lifted wires: fixed with Group II impurities in Au, no high-TCE silicone.
+@21.4.3|169,170|Intermetallici|Intermetallics
+i Più resistenza elettrica, meno resistenza meccanica.
+i Crescita: Arrhenius.
+e More electrical resistance, less mechanical strength.
+e Growth: Arrhenius.
+@21.4.4|170|Purple plague|Purple plague
+i Intermetallici Au–Al dopo lunghi stoccaggi ad alta T.
+i Resistenza di contatto ↑ fino al guasto.
+e Au–Al intermetallics after long high-T storage.
+e Contact resistance ↑ until failure.
+@21.4.5|170,171|Tin whiskers|Tin whiskers
+i Cristalli conduttivi di stagno → corti fra pin.
+i Stress compressivo nella finitura. In quasi ogni ambiente, anche nello spazio.
+e Conductive tin crystals → shorts between pins.
+e Compressive stress in the finish. In almost any environment, even space.
+@22.1|172|Scopo del collaudo|Purpose of testing
+i Su tutti i chip: coprire tutti i guasti, in poco tempo, anche a piena velocità.
+i Fault model: si modella l’effetto, non il difetto fisico.
+e On every chip: cover all faults, in little time, also at full speed.
+e Fault model: the effect is modelled, not the physical defect.
+@22.2|173|Stuck-at|Stuck-at
+i Nodo fisso a 0 o a 1.
+i Test: attiva il guasto → propaga all’uscita → confronta con il valore atteso.
+i Un hard breakdown può comportarsi così.
+e Node fixed at 0 or 1.
+e Test: activate the fault → propagate to the output → compare with the expected value.
+e A hard breakdown can behave this way.
+@22.3|173,174|Bridging e stuck-on|Bridging and stuck-on
+i Bridging: due nodi uniti da una resistenza. Stuck-on: transistor sempre acceso.
+i Percorso V_{DD}–massa → corrente statica → test I_{DDQ}, o tensione intermedia contro la soglia.
+e Bridging: two nodes joined by a resistance. Stuck-on: transistor always on.
+e V_{DD}–ground path → static current → I_{DDQ} test, or intermediate voltage against the threshold.
+@22.5|174|Delay fault|Delay faults
+i Gate delay (transition): fronti di una porta.
+i Path delay: ritardo di un percorso intero.
+e Gate delay (transition): edges of a gate.
+e Path delay: delay of a whole path.
+@22.6|175|Crosstalk|Crosstalk
+i Direzioni opposte → ritardo. Stessa direzione → anticipo. Una sola → ritardo + glitch sull’altra.
+i Rimedi: repeater, più distanza, schermi.
+e Opposite directions → delay. Same direction → speed-up. Only one → delay + glitch on the other.
+e Remedies: repeaters, more spacing, shields.
+@22.7|175,176|Guasti sul clock|Clock faults
+i Il clock è la rete più probabile per i bridging.
+i Bridging verso V_{CC} → duty cycle alterato.
+e The clock is the most likely net for bridging faults.
+e Bridge to V_{CC} → changed duty cycle.
+@23.1|177|Tipi di condensatori|Types of capacitors
+i Ceramici e film: non polarizzati. Elettrolitici: polarizzati, massima densità di capacità.
+i Elettrolitico: anodo ruvido, ossido sottile, catodo = elettrolita.
+e Ceramic and film: non-polarised. Electrolytic: polarised, highest capacitance density.
+e Electrolytic: rough anode, thin oxide, cathode = electrolyte.
+@23.2.2|178,179|Elettrolitici a liquido|Wet electrolytics
+i L’elettrolita evapora → C ↓, ESR ↑ → fine vita a ±20%.
+i Regola dei 10 gradi: vita ×2 ogni 10 °C in meno (2000 h a 85 °C).
+i Carica e scarica ispessiscono il dielettrico. Una sola tensione inversa → danno permanente.
+e The electrolyte evaporates → C ↓, ESR ↑ → end of life at ±20%.
+e 10-degree rule: life ×2 every 10 °C lower (2000 h at 85 °C).
+e Charge and discharge thicken the dielectric. A single reverse voltage → permanent damage.
+@23.2.4|179|Capacitor plague|Capacitor plague
+i 1999–2007: elettrolita senza controllo del pH → corrosione, gas.
+i Leakage alto e fluttuante, capacità fino al doppio.
+e 1999–2007: electrolyte without pH control → corrosion, gas.
+e High, fluctuating leakage, capacitance up to twice.
+@23.3|177,180|Condensatori ceramici|Ceramic capacitors
+i Classe 1 (paraelettrici): stabili. Classe 2 (ferroelettrici): efficienza volumetrica alta, ma C cala nel tempo.
+i Breakdown → Weibull. Più affidabili degli elettrolitici.
+e Class 1 (paraelectric): stable. Class 2 (ferroelectric): high volumetric efficiency, but C falls over time.
+e Breakdown → Weibull. More reliable than electrolytics.
+@23.4|177,180|Film metallizzato|Metallised film
+i Self-healing: il corto viene vaporizzato → tende all’aperto e a perdere capacità.
+i Adatti a impulsi di corrente forti.
+e Self-healing: the short is vaporised → tends to open and to lose capacitance.
+e Suited to high current pulses.
+@24.2|181|Difetti di saldatura|Soldering defects
+i Tombstoning: forze di bagnatura diverse alzano un’estremità.
+i Wicking: la lega risale sul terminale. Giunto freddo: temperatura troppo bassa.
+e Tombstoning: unequal wetting forces lift one end.
+e Wicking: solder climbs the lead. Cold joint: temperature too low.
+@24.3|182|Resine e T_g|Resins and T_g
+i Sopra T_g la resina è gommosa → espansione ↑ → delaminazione.
+i FR-4: 125 °C.
+e Above T_g the resin is rubbery → expansion ↑ → delamination.
+e FR-4: 125 °C.
+@24.4|182|Design for reliability|Design for reliability
+i Derating, raffreddamento, protezione da umidità ed ESD, EMC, scelta dei componenti, progetto del PCB.
+e Derating, cooling, moisture and ESD protection, EMC, component selection, PCB design.
+@24.5|183|MIL-HDBK-217|MIL-HDBK-217
+= λ_{sys} = Σ_i N_i (λ_G π_Q)_i
+i Ipotesi: indipendenti, in serie, λ costante.
+i Parts count: inizio progetto, stima grossolana. Part stress: fase finale, dettagli sugli stress.
+e Assumptions: independent, in series, constant λ.
+e Parts count: early design, rough estimate. Part stress: final phase, detailed stresses.
+@24.5.1|183|Part stress analysis|Part stress analysis
+= λ_p = λ_b π_Q π_E π_L ⋯, λ_b = K exp(−\f{E}{kT})
+i π_Q: screening. π_E: ambiente (G_B controllato, G_F fisso, G_M mobile). π_L: anni di produzione.
+e π_Q: screening. π_E: environment (G_B controlled, G_F fixed, G_M mobile). π_L: years in production.
+@24.5.3|183,184|Limiti degli handbook|Limits of handbooks
+i Pochi dati sui meccanismi, λ costante, solo temperatura, validi solo nelle condizioni dei dati.
+i Non prevedono l’usura.
+e Little data on mechanisms, constant λ, temperature only, valid only in the conditions of the data.
+e They do not predict wear-out.

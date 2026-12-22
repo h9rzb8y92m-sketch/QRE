@@ -1,0 +1,2020 @@
+ Quality & Reliability
+ Question bank, lecture by lecture
+
+ 200 multiple-choice and 20 written questions covering Gerardin's lectures 2–23. Each lecture has
+ its questions first and its answer key on the next page, so you can test yourself before looking.
+
+
+ How the real exam works (from Exam example 1): 33 questions, 1 hour, no calculator or notes. Mark
+ the correct answer or answers with an X. Wrong answers lose points and blanks score 0.
+
+ Many questions have more than one correct option. Judge every option on its own as true or false.
+
+ How to use this: do one lecture at a time with the answer page covered. Tick the boxes, then check the
+ key. Circle the question numbers you got wrong and redo only those a few days later.
+
+ Tags after each question show where it came from: example exam (your real paper), mock 1–3 (the
+ online practice papers) or new (written for this booklet). The answer key is mine, built from the slides,
+ not official.
+
+
+          Lecture        Topic                                                      MC        Written
+          2              Definitions and main quantities                             13          3
+          3              Distribution functions                                      15          1
+          4              Reliability tests and probability plots                     6           3
+          5              Median rank                                                 8           0
+          6              Maximum likelihood                                          5           2
+          7              Confidence intervals                                        8           1
+          8              Systems                                                     7           1
+          9              Accelerated tests                                           9           4
+          10             Screening                                                   10          0
+          11             Defects and contaminants                                    7           0
+          12             CMOS scaling and reliability                                10          0
+          13             Dielectric breakdown (TDDB)                                 15          0
+          14             Channel hot carriers                                        9           0
+          15             NBTI                                                        10          0
+          16             Ionizing radiation effects                                  10          0
+          17             Single event effects                                        10          0
+          18             Interconnects                                               7           3
+          19             ESD                                                         9           0
+          20             Package                                                     8           0
+          21             Digital circuit testing                                     8           0
+          22             Capacitors                                                  8           1
+          23             Reliability handbooks                                       8           1
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                      1
+ Lecture 2 · Definitions and main quantities
+ 13 multiple choice · 3 written · answers on the next page
+
+ 2.1 Generally, the total cost curve of a product: [example exam]
+    ☐ a. It always decreases when we increase the reliability of the product
+    ☐ b. It always increases when we increase the reliability of the product
+    ☐ c. none of the above
+
+ 2.2 Indicate which statements relating to the bathtub curve are correct: [example exam]
+    ☐ a. It is not a function of the number of devices
+    ☐ b. In the first phase, called infant mortality, there are never random failures nor failures due to wear-out
+    ☐ c. It shows the failure velocity as a function of time
+    ☐ d. It is characterized by four distinct phases
+
+ 2.3 The failure probability density function f(t) provides: [example exam]
+    ☐ a. the number of faulty devices at time t
+    ☐ b. integrated in an interval t, t+dt, the probability that a device fails in the interval t, t+dt
+    ☐ c. integrated in an interval t, t+dt, the probability that a device is broken at time t
+
+ 2.4 According to ISO 9000:2005, reliability is: [mock 1]
+    ☐ a. the degree to which a set of inherent characteristics meets the requirements
+    ☐ b. the ability of an entity to perform a required function under given conditions for a given time interval
+    ☐ c. the ability of an entity to be restored to a state in which it can perform the required function
+
+ 2.5 Indicate which statements are correct: [mock 1]
+    ☐ a. a failure is an event, a fault is a state
+    ☐ b. a fault includes the inability during preventive maintenance
+    ☐ c. the failure mode is the physical or chemical process that leads to failure
+
+ 2.6 The difference between f(t) and λ(t) is that: [mock 1]
+    ☐ a. λ(t) is normalized by the number of surviving devices, f(t) by the initial number
+    ☐ b. λ(t) is normalized by the initial number of devices
+    ☐ c. they coincide for the exponential distribution
+
+ 2.7 1 FIT corresponds to: [mock 1]
+    ☐ a. 1 failure every 10⁹ device-hours
+    ☐ b. 1 ppm/khr
+    ☐ c. 1 %/khr
+
+ 2.8 For a repairable item, availability is: [mock 2]
+    ☐ a. MTBF/(MTBF+MTTR)
+    ☐ b. MTTR/(MTBF+MTTR)
+    ☐ c. equal to the reliability R(t)
+
+ 2.9 Dependability is a collective term that includes: [mock 2]
+    ☐ a. reliability
+    ☐ b. maintainability
+    ☐ c. maintenance logistics
+    ☐ d. safety
+
+ 2.10 The average failure rate over [0, T] can be approximated as: [mock 2]
+    ☐ a. F(T)/T
+    ☐ b. f(T)
+    ☐ c. R(T)/T
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                              2
+ 2.11 According to ISO 9000:2005, quality is: [mock 3]
+    ☐ a. the degree to which a set of inherent characteristics meets the requirements
+    ☐ b. the probability of operating without failure for a given time
+    ☐ c. the ability to be maintained
+
+ 2.12 Classification by failure mechanism: [mock 3]
+    ☐ a. sudden event
+    ☐ b. parametric drift
+    ☐ c. intermittent
+
+ 2.13 The cumulative distribution F(t): [mock 3]
+    ☐ a. is non-decreasing
+    ☐ b. F(0) = 0
+    ☐ c. tends to 1 for t → ∞
+    ☐ d. can decrease after wear-out
+
+ 2.14 Write the definition of failure rate, illustrating the various terms: λ(t) = [example exam · written]
+
+
+
+
+ 2.15 Show that MTTF = ∫₀^∞ R(t) dt. [mock 1 · written]
+
+
+
+
+ 2.16 Starting from λ(t) = −(1/R)·dR/dt, derive R(t) as a function of λ(t). [mock 2 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                       3
+ Answers · Lecture 2
+ 2.1 → c Total cost = production/design cost (rises with reliability) + failure/warranty cost (falls with reliability).
+ The sum is U-shaped with an optimum, so it neither always rises nor always falls.
+
+ 2.2 → a, c The bathtub curve plots λ(t), the speed at which surviving components fail. λ is normalised by the
+ survivors ns(t), so it does not depend on how many devices you have. The three phases (infant mortality, useful
+ life, wear-out) overlap, so random and wear-out failures exist in every phase. There are three phases, not four.
+
+ 2.3 → b f(t)dt = probability of failing between t and t+dt. The probability of being broken at time t is F(t), the
+ integral of f from 0 to t.
+
+ 2.4 → b (a) is the definition of quality and (c) is maintainability.
+
+ 2.5 → a Failure = termination of the ability (an event). Fault = state of inability, excluding planned maintenance.
+ Failure mode = the effect that makes the fault evident. Failure mechanism = the process behind it.
+
+ 2.6 → a λ = (1/ns)dnf/dt and f = (1/n)dnf/dt. For the exponential, f = λe^(−λt), which is not equal to λ.
+
+ 2.7 → a, b 1 ppm/khr = 1 failure per 10⁶ parts in 10³ h = 1 per 10⁹ device-hours = 1 FIT. 1 %/khr is 10⁴ FIT.
+
+ 2.8 → a MTBF = mean time between failures, MTTR = mean time to restore.
+
+ 2.9 → a, b, c Dependability covers availability performance and what affects it: reliability, maintainability and
+ maintenance logistics. Safety is defined separately.
+
+ 2.10 → a ⟨λ⟩ = (1/T)∫λ dt ≈ nf(T)/(nT) = F(T)/T when few devices have failed.
+
+ 2.11 → a Inherent means not assigned. A requirement can be stated, implied or obligatory.
+
+ 2.12 → a, b Permanent, transient and intermittent classify failures, not mechanisms.
+
+ 2.13 → a, b, c It is a cumulative probability, so it can never decrease.
+
+ 2.14 (written) model answer:
+   λ(t) = (1/ns(t)) · dnf(t)/dt = f(t)/R(t) = −(1/R)·dR/dt
+   ns(t): number of components still working at time t
+   nf(t): number of components failed by time t
+   dnf/dt: rate at which components are failing
+   It is normalised by the survivors ns(t), while f(t) is normalised by the initial number n. Units: FIT = failures per 10⁹
+   device-hours (= ppm/khr).
+
+ 2.15 (written) model answer:
+   MTTF = ∫₀^∞ t·f(t) dt, and f(t) = −dR/dt.
+   Integrating by parts: MTTF = −[t·R(t)]₀^∞ + ∫₀^∞ R(t) dt.
+   t·R(t) → 0 at both ends (R(∞) = 0 fast enough), so MTTF = ∫₀^∞ R(t) dt.
+
+ 2.16 (written) model answer:
+   λ dt = −dR/R. Integrate from 0 to t with R(0) = 1:
+   ∫₀ᵗ λ(τ)dτ = −ln R(t)
+   R(t) = exp[ −∫₀ᵗ λ(τ) dτ ]
+   For constant λ: R = e^(−λt).
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                       4
+ Lecture 3 · Distribution functions
+ 15 multiple choice · 1 written · answers on the next page
+
+ 3.1 Which bathtub region does a failure due to an accidental drop correspond to: [example exam]
+    ☐ a. Infant mortality
+    ☐ b. Useful life
+    ☐ c. Wear-out
+
+ 3.2 The exponential distribution is suitable for: [example exam]
+    ☐ a. failures due to soft errors
+    ☐ b. failures due to random disturbances on power lines
+    ☐ c. failures produced by accidental falls
+
+ 3.3 The Weibull distribution: [example exam]
+    ☐ a. does not have any relation with the exponential distribution
+    ☐ b. it is characterized by an increasing failure rate
+    ☐ c. none of the above
+
+ 3.4 The lognormal distribution: [example exam]
+    ☐ a. generalizes the Weibull distribution
+    ☐ b. finds wide applicability due to the central limit theorem
+    ☐ c. none of the above
+
+ 3.5 A failure due to breakdown of a dielectric will probably be characterized by what type of probability
+ distribution: [example exam]
+    ☐ a. exponential
+    ☐ b. Weibull
+    ☐ c. lognormal
+
+ 3.6 For an exponentially distributed population, the fraction of devices failed at t = MTTF is: [mock 1]
+    ☐ a. 50%
+    ☐ b. 63%
+    ☐ c. 37%
+
+ 3.7 Components following the exponential distribution: [mock 1]
+    ☐ a. have no memory of how long they have worked
+    ☐ b. have median time to failure ≈ 0.69·MTTF
+    ☐ c. are well suited to describe wear-out
+
+ 3.8 A Weibull distribution with β < 1 describes: [mock 1]
+    ☐ a. a decreasing failure rate (infant mortality)
+    ☐ b. a constant failure rate
+    ☐ c. an increasing failure rate (wear-out)
+
+ 3.9 The Weibull scale parameter α (with γ = 0): [mock 1]
+    ☐ a. is the time at which 63% of the population has failed
+    ☐ b. is the median time to failure
+    ☐ c. coincides with the MTTF when β = 1
+
+ 3.10 The Gamma distribution: [mock 1]
+    ☐ a. is useful when a number of partial failures is needed for complete failure (e.g. redundant systems)
+    ☐ b. is the distribution of the weakest link
+    ☐ c. can represent the sum of exponentially distributed random variables
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                        5
+ 3.11 Regarding the normal distribution in reliability: [mock 2]
+    ☐ a. it has the problem of extending to negative times
+    ☐ b. by the central limit theorem, the sum of many independent random variables tends to be Gaussian
+    ☐ c. its failure rate decreases with time
+
+ 3.12 The Type III extreme value distribution (minimum, bounded on the left) is: [mock 2]
+    ☐ a. Weibull
+    ☐ b. Gumbel
+    ☐ c. lognormal
+
+ 3.13 The 'weak link' derivation of the Weibull distribution: [mock 2]
+    ☐ a. assumes the whole fails if any part dL fails
+    ☐ b. assumes degradation grows by multiplicative random steps
+    ☐ c. justifies its use for dielectric breakdown
+
+ 3.14 Lognormal vs Weibull: [mock 3]
+    ☐ a. lognormal: gradual degradation (diffusion, corrosion, chemical reactions)
+    ☐ b. Weibull: weak link (dielectric breakdown, capacitor failures)
+    ☐ c. lognormal is an extreme value distribution in ln(x)
+
+ 3.15 The χ² distribution: [mock 3]
+    ☐ a. is the sum of the squares of n independent standard normal variables
+    ☐ b. is used for goodness-of-fit tests and confidence intervals
+    ☐ c. is a particular case of the Gamma distribution
+
+ 3.16 Write R(t), F(t) and λ(t) for the Weibull distribution and name its parameters. [mock 3 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                    6
+ Answers · Lecture 3
+ 3.1 → b Accidental events happen at random with a constant rate, which is the flat useful-life part of the curve.
+
+ 3.2 → a, b, c All three are random events with no memory: cosmic-ray arrivals (soft errors), random transients
+ and accidents. These are textbook constant-λ cases.
+
+ 3.3 → c With β = 1 the Weibull becomes the exponential, so (a) is false. λ(t) decreases for β<1, is constant for
+ β=1 and increases for β>1, so (b) is not always true.
+
+ 3.4 → b The product of many independent random factors tends to a lognormal (the central limit theorem
+ applied to ln). This is why it models gradual multiplicative degradation.
+
+ 3.5 → b Breakdown is a weakest-link problem: the first spot to break kills the whole oxide. Weibull fits it better,
+ especially in the tails.
+
+ 3.6 → b F(1/λ) = 1 − e⁻¹ ≈ 0.63. The MTTF is not the median. The median time is ln2/λ ≈ 0.69·MTTF.
+
+ 3.7 → a, b Constant λ means no ageing, so it cannot describe wear-out.
+
+ 3.8 → a λ(t) ∝ t^(β−1). With β<1 it decreases, with β=1 it is constant, with β>1 it increases.
+
+ 3.9 → a, c F(α) = 1 − e⁻¹ = 0.63. MTTF = αΓ(1+1/β), which equals α when β = 1.
+
+ 3.10 → a, c The weakest link is Weibull.
+
+ 3.11 → a, b The normal failure rate increases with time, so it describes wear-out.
+
+ 3.12 → a Type I is Gumbel. Type II is to Type I what the lognormal is to the normal.
+
+ 3.13 → a, c Multiplicative random steps is the derivation of the lognormal.
+
+ 3.14 → a, b The Weibull is the extreme value distribution in ln(x).
+
+ 3.15 → a, b, c It is the Gamma with λ = 1/2 and α = n/2.
+
+ 3.16 (written) model answer:
+   R(t) = exp[ −((t−γ)/α)^β ]
+   F(t) = 1 − exp[ −((t−γ)/α)^β ]
+   λ(t) = (β/α^β)·(t−γ)^(β−1)
+   α: scale (F = 63% at t = α when γ = 0), β: shape, γ: origin (usually 0).
+   MTTF = γ + α·Γ(1 + 1/β).
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                7
+ Lecture 4 · Reliability tests and probability plots
+ 6 multiple choice · 3 written · answers on the next page
+
+ 4.1 In a Weibull probability plot, the shape parameter β is obtained from: [mock 1]
+    ☐ a. the slope of the fitted line
+    ☐ b. the intercept of the fitted line
+    ☐ c. the time at which F = 63.2%
+
+ 4.2 In a reliability test truncated by number of failures: [mock 2]
+    ☐ a. the test stops at the r-th failure
+    ☐ b. the test stops at a predefined time T
+    ☐ c. all units must fail
+
+ 4.3 Non-relevant failures (to be excluded from the analysis) include: [mock 2]
+    ☐ a. overloading
+    ☐ b. incorrect installation
+    ☐ c. failures due to the mechanism being tested
+
+ 4.4 In an exponential probability plot: [mock 2]
+    ☐ a. x = t and y = ln[1/(1−F)]
+    ☐ b. x = ln t and y = ln ln[1/(1−F)]
+    ☐ c. the slope of the line is λ
+
+ 4.5 Reliability tests performed during production: [mock 3]
+    ☐ a. lot qualification
+    ☐ b. screening
+    ☐ c. product qualification
+
+ 4.6 Screening tests: [mock 3]
+    ☐ a. apply stresses lower than the strength limits of standard components, on 100% of the parts
+    ☐ b. apply stresses above the strength limits on a sample
+    ☐ c. are destructive
+
+ 4.7 What formulas are used to make a Weibull probability plot? X = ? Y = ? [example exam · written]
+
+
+
+
+ 4.8 Write the median rank approximation used to estimate F(ti) and explain why F(ti) = i/n is not
+ used. [mock 1 · written]
+
+
+
+
+ 4.9 On a lognormal probability plot, how are tm and σ obtained? [mock 3 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                8
+ Answers · Lecture 4
+ 4.1 → a The intercept is −β·lnα. The time at F = 63.2% gives α.
+
+ 4.2 → a Stopping at time T is time truncation. All units failing gives complete data.
+
+ 4.3 → a, b Incorrect handling and systematic errors that have been removed are also excluded (UNI 8000).
+
+ 4.4 → a, c (b) is the Weibull plot.
+
+ 4.5 → a, b Product qualification happens in the design phase.
+
+ 4.6 → a Non-destructive tests stress close to the limits. Destructive tests stress above them.
+
+ 4.7 (written) model answer:
+   X = ln t
+   Y = ln[ ln( 1/(1−F(t)) ) ]
+   This comes from F = 1 − exp[−(t/α)^β], which gives ln ln(1/(1−F)) = β ln t − β ln α. The slope is β and the intercept is
+   −β ln α. α is the time where F = 63.2%. F(ti) comes from the median rank (i−0.3)/(n+0.4).
+
+ 4.8 (written) model answer:
+   F(ti) ≈ (i − 0.3)/(n + 0.4) (Bernard's approximation)
+   i: failure order, n: sample size.
+   The median rank is the F value that the i-th sample represents with 50% confidence (from the binomial
+   distribution).
+   i/n is biased towards 100%: with 2 samples the second gets F = 100%, which says the whole population has failed.
+   Other balanced choices are i/(n+1) and (i−0.5)/n.
+
+ 4.9 (written) model answer:
+   tm (the median) is the time at F = 50%.
+   σ = ln(t50 / t15.9), because Φ⁻¹(15.9%) = −1.
+   Or from two points: σ = ln(t2/t1) / [Φ⁻¹(F(t2)) − Φ⁻¹(F(t1))].
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                       9
+ Lecture 5 · Median rank
+ 8 multiple choice · 0 written · answers on the next page
+
+ 5.1 The 5% and 95% ranks: [mock 2]
+    ☐ a. give a lower and upper bound to the true F(ti)
+    ☐ b. replace the maximum likelihood estimate
+    ☐ c. are used to draw confidence bands on the probability plot
+
+ 5.2 The median rank of the i-th failure is: [new]
+    ☐ a. the cumulative percentage of the population represented by that sample with 50% confidence
+    ☐ b. the median of the observed failure times
+    ☐ c. the rank of the sample closest to the median time
+
+ 5.3 The median rank is derived from the: [new]
+    ☐ a. binomial distribution
+    ☐ b. normal distribution
+    ☐ c. Poisson distribution
+
+ 5.4 The equation 0.5 = Σ(k=i..N) C(N,k)·F^k·(1−F)^(N−k) states that: [new]
+    ☐ a. the probability of observing at least \m{i} failures at ti is 50%
+    ☐ b. the probability of observing exactly \m{i} failures is 50%
+    ☐ c. F(ti) = 0.5
+
+ 5.5 For a sample of N = 3, the median rank of the 2nd failure is: [new]
+    ☐ a. 50%
+    ☐ b. 66.7%
+    ☐ c. 20.6%
+
+ 5.6 Taking the 5% rank as the true F(ti) means: [new]
+    ☐ a. there is only a 5% probability of having fewer failures than observed, so it is a lower bound
+    ☐ b. it is an upper bound of the true F
+    ☐ c. it is the most likely value of F
+
+ 5.7 In the coin-toss analogy used to explain the median rank: [new]
+    ☐ a. the probability of 'faulty' at ti is F(ti)
+    ☐ b. failures are assumed independent
+    ☐ c. the probability of 'faulty' is always 50%
+
+ 5.8 Why do we need ranks (median, 5%, 95%) at all? [new]
+    ☐ a. the measured sample may by bad luck represent only a small, unrepresentative part of the
+      population
+    ☐ b. they give the exact true value of F
+    ☐ c. they replace the need for confidence intervals
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                  10
+ Answers · Lecture 5
+ 5.1 → a, c They come from the same binomial equation as the median rank, set to 0.05 or 0.95 instead of 0.5.
+
+ 5.2 → a The slide's definition. It estimates F(ti) for the i-th failure.
+
+ 5.3 → a At time ti each device is either faulty (probability F) or working (1−F), independently. That is a binomial
+ experiment.
+
+ 5.4 → a Solve it for F to get the median rank. Its approximation is (i−0.3)/(N+0.4).
+
+ 5.5 → a From the N = 3 table the median ranks are 20.6%, 50.0% and 79.4%. Also (2−0.3)/(3.4) = 50%.
+
+ 5.6 → a The 5% rank gives a reasonable lower bound and the 95% rank an upper bound.
+
+ 5.7 → a, b The coin is rigged: heads (working) has probability R and tails (faulty) has probability F.
+
+ 5.8 → a We can only estimate how representative a sample is, which is why bounds and confidence intervals
+ exist.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                11
+ Lecture 6 · Maximum likelihood
+ 5 multiple choice · 2 written · answers on the next page
+
+ 6.1 Regarding the maximum likelihood method: [mock 1]
+    ☐ a. it can give estimates even when no failures are observed
+    ☐ b. estimates are sufficiently accurate for samples > 20 with at least 10 failures
+    ☐ c. it requires probability paper
+
+ 6.2 The maximum likelihood estimate of λ for complete exponential data with n failures is: [new]
+    ☐ a. n / Σti
+    ☐ b. Σti / n
+    ☐ c. 1/n
+
+ 6.3 With data taken at reading intervals, the exponential ML formulas can still be used by: [new]
+    ☐ a. assuming that units failed in an interval failed at half of that interval
+    ☐ b. ignoring failed units
+    ☐ c. it is not possible at all
+
+ 6.4 In the time-truncated exponential estimate, units that survive the test: [new]
+    ☐ a. each contribute the full test time T to the total test time
+    ☐ b. are discarded
+    ☐ c. are counted as failures
+
+ 6.5 For the Weibull maximum likelihood estimate: [new]
+    ☐ a. it is convenient to maximise ln L
+    ☐ b. β is found from an implicit equation, then α = (Σti^β / n)^(1/β)
+    ☐ c. α and β have independent closed-form expressions
+
+ 6.6 Write the main equation of the maximum likelihood method for a generic probability distribution,
+ briefly explaining the terms. [example exam · written]
+
+
+
+
+ 6.7 Write the maximum likelihood estimate of λ for an exponential distribution with a test truncated at
+ time T, explaining the terms. [mock 1 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                    12
+ Answers · Lecture 6
+ 6.1 → a, b It is analytical and needs no graphs. It works with zero failures, which graphical methods cannot
+ handle.
+
+ 6.2 → a Setting ∂L/∂λ = 0 on L = λⁿ·exp(−λΣti) gives λ = n/Σti. Σti/n is the MTTF.
+
+ 6.3 → a Probability plots are another option.
+
+ 6.4 → a λ = r / [Σti + (n−r)T].
+
+ 6.5 → a, b The β equation must be solved numerically, and then α follows.
+
+ 6.6 (written) model answer:
+   L(x1…xn; θ1…θk) = Π(i=1..n) f(xi; θ1…θk)
+   xi: the observed data (e.g. times to failure)
+   θ1…θk: the unknown parameters of the distribution
+   f: the probability density
+   The estimates are the θ that maximise L: set ∂L/∂θj = 0 (usually on ln L). For the exponential this gives λ = number
+   of failures / total test time.
+
+ 6.7 (written) model answer:
+   λ̂ = r / [ Σ(i=1..r) ti + (n − r)·T ]
+   r: number of failures, ti: failure times, n: units on test, T: test duration.
+   The denominator is the total device-hours: the failed units count until they fail, the survivors for the whole of T. In
+   words: λ̂ = number of failures / total test time. MTTF = 1/λ̂.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                      13
+ Lecture 7 · Confidence intervals
+ 8 multiple choice · 1 written · answers on the next page
+
+ 7.1 A 90% confidence interval for the failure rate means that: [mock 1]
+    ☐ a. there is a 90% probability that the true value lies in this particular interval
+    ☐ b. if the test were repeated many times with the same method, 90% of the intervals would contain the
+      true value
+    ☐ c. more data give a wider interval at the same confidence
+
+ 7.2 Hypothesis testing (z test): [mock 3]
+    ☐ a. the null hypothesis is that the two data sets come from the same distribution
+    ☐ b. the null is rejected if the probability of observing the difference by chance is small (e.g. < 5%)
+    ☐ c. σ/√n is the standard deviation of the sample means
+
+ 7.3 Fisher-matrix confidence limits for the Weibull β: [mock 3]
+    ☐ a. β_upper = β̂·Fβ, β_lower = β̂/Fβ
+    ☐ b. Fβ grows with the confidence level
+    ☐ c. Fβ does not depend on the sample size
+
+ 7.4 If a population is normal, the means of samples of size n have standard deviation: [new]
+    ☐ a. σ/√n
+    ☐ b. σ
+    ☐ c. σ·√n
+
+ 7.5 For a non-normal population, the sample means are approximately normally distributed when: [new]
+    ☐ a. n is large enough (> 30)
+    ☐ b. the population is exponential
+    ☐ c. never
+
+ 7.6 100 devices have mean life 27.56 months with σ = 1.10 months. The 95% confidence interval of the
+ mean is: [new]
+    ☐ a. 27.56 ± 0.22 months
+    ☐ b. 27.56 ± 2.2 months
+    ☐ c. 27.56 ± 0.11 months
+
+ 7.7 In a zero-failure test (exponential), raising the confidence level C from 50% to 95%: [new]
+    ☐ a. raises the upper limit on λ
+    ☐ b. lowers the upper limit on λ
+    ☐ c. leaves it unchanged
+
+ 7.8 Techniques to compute confidence intervals include: [new]
+    ☐ a. Fisher matrix
+    ☐ b. beta-binomial (ranks)
+    ☐ c. likelihood ratio
+    ☐ d. Monte Carlo
+
+ 7.9 N devices are tested for a time ta with zero failures. Write the upper limit of λ at confidence C,
+ assuming an exponential distribution. [mock 2 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                       14
+ Answers · Lecture 7
+ 7.1 → b This is the slide's definition. More data give a narrower interval.
+
+ 7.2 → a, b, c z = (μ − x̄)/(σ/√n). Slide example: z = 2.67 gives a 3.4% chance, so reliability did improve.
+
+ 7.3 → a, b For n = 10, β̂ = 1.6: Fβ = 1.37 at 90% and 1.57 at 99%. Fβ shrinks as n grows.
+
+ 7.4 → a This also holds approximately for non-normal populations when n > 30.
+
+ 7.5 → a This is the central limit theorem.
+
+ 7.6 → a SD = 1.1/√100 = 0.11, and 95% is about ±2 SD.
+
+ 7.7 → a λ ≤ ln[1/(1−C)]/(N·ta). Slide values: 3.96·10⁻⁸ at 50% and 1.71·10⁻⁷ h⁻¹ at 95%.
+
+ 7.8 → a, b, c, d Bayesian methods are also listed. With more data you get narrower intervals.
+
+ 7.9 (written) model answer:
+   P(at least 1 failure) = 1 − R^N = 1 − e^(−λ·N·ta) = C
+   λ_upper = ln[ 1/(1−C) ] / (N·ta)
+   Example from the slides: 1000 chips, 1.75·10⁴ h, C = 90% gives λ ≤ 1.32·10⁻⁷ h⁻¹.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                        15
+ Lecture 8 · Systems
+ 7 multiple choice · 1 written · answers on the next page
+
+ 8.1 For a series system of independent components with constant failure rates: [mock 1]
+    ☐ a. λs = Σ λi
+    ☐ b. Rs = Π Ri
+    ☐ c. Rs is larger than the reliability of the most reliable component
+
+ 8.2 The MTTF of two identical units in active parallel redundancy, each with constant λ, is: [mock 1]
+    ☐ a. 1/λ
+    ☐ b. 3/(2λ)
+    ☐ c. 2/λ
+
+ 8.3 Common-mode failures: [mock 1]
+    ☐ a. can make redundancy ineffective
+    ☐ b. include a power supply shared by the redundant units
+    ☐ c. affect only series systems
+
+ 8.4 Stand-by (cold) redundancy: [mock 2]
+    ☐ a. reserve units are not loaded until the first failure
+    ☐ b. the independence hypothesis is no longer valid
+    ☐ c. with ideal switching and no failures in reserve, ts = t1 + t2
+
+ 8.5 A 2-out-of-3 system of identical independent units with reliability R has: [mock 2]
+    ☐ a. Rs = 3R² − 2R³
+    ☐ b. Rs = 1 − (1−R)³
+    ☐ c. Rs = R³
+
+ 8.6 A reliability block diagram (RBD): [new]
+    ☐ a. shows how the failure of each component affects the system function
+    ☐ b. may differ for each function of a multi-function system
+    ☐ c. is identical to the electrical schematic
+
+ 8.7 Warm redundancy means: [new]
+    ☐ a. reserve units are under a lower load than the operating unit until the first failure
+    ☐ b. reserve units carry the full load from the start
+    ☐ c. reserve units carry no load at all
+
+ 8.8 From a reliability standpoint, are two resistors connected in parallel a series system
+ (explain)? [example exam · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                  16
+ Answers · Lecture 8
+ 8.1 → a, b Rs is smaller than the worst component's R.
+
+ 8.2 → b Rs = 2e^(−λt) − e^(−2λt), and integrating gives 2/λ − 1/(2λ) = 3/(2λ). Redundancy adds only 50% to the
+ MTTF.
+
+ 8.3 → a, b Shared power supplies, shared sensors, shared maintenance, human actions and catastrophic
+ events all hit every parallel branch at once.
+
+ 8.4 → a, b, c All three are on the systems slides.
+
+ 8.5 → a From the binomial: P(3 work) + P(exactly 2 work) = R³ + 3R²(1−R).
+
+ 8.6 → a, b It follows the function, not the wiring.
+
+ 8.7 → a (b) is active (hot) redundancy and (c) is stand-by (cold).
+
+ 8.8 (written) model answer:
+   Usually yes. A reliability block diagram follows the function, not the wiring. If either resistor fails (open or short), the
+   equivalent resistance changes (e.g. R/2 becomes R when one opens) and the circuit is out of spec. Both must
+   work, so in reliability terms they are in series: Rs = R1·R2. They would be a parallel (redundant) system only if the
+   circuit still worked with one resistor.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                       17
+ Lecture 9 · Accelerated tests
+ 9 multiple choice · 4 written · answers on the next page
+
+ 9.1 An increase in the operating temperature of a product: [example exam]
+    ☐ a. It reduces the failure rate in the infant mortality phase and leaves it unchanged in the wear-out phase
+    ☐ b. it reduces the duration of the infant mortality phase and postpones the wear-out phase
+    ☐ c. it reduces the duration of the period of infant mortality and expedites the wear-out phase
+    ☐ d. none of the above
+
+ 9.2 An accelerated test should not: [mock 1]
+    ☐ a. alter the failure mechanism
+    ☐ b. accelerate other failure mechanisms
+    ☐ c. compress the time scale
+
+ 9.3 The Peck model expresses the median life as a function of: [mock 1]
+    ☐ a. temperature and relative humidity
+    ☐ b. voltage only
+    ☐ c. number of thermal cycles
+
+ 9.4 The Coffin-Manson model is used for: [mock 1]
+    ☐ a. temperature cycles
+    ☐ b. humidity
+    ☐ c. electromigration
+
+ 9.5 The Eyring model is needed when: [mock 2]
+    ☐ a. temperature is combined with other stressors (voltage, current, humidity)
+    ☐ b. only temperature acts
+    ☐ c. only mechanical cycles act
+
+ 9.6 Compared with constant stress, step stress: [mock 2]
+    ☐ a. gives faster failures
+    ☐ b. may accelerate several failure mechanisms
+    ☐ c. requires more complex models
+
+ 9.7 Typical activation energies (Si, Si-SiO2): [mock 2]
+    ☐ a. dielectric breakdown 0.2–1.0 eV
+    ☐ b. Al penetration into Si 1.4–1.6 eV
+    ☐ c. electromigration 3–4 eV
+
+ 9.8 Humidity: [mock 3]
+    ☐ a. plastic packages are hygroscopic
+    ☐ b. galvanic corrosion needs two different metals in contact
+    ☐ c. the Reich-Hakim model uses T(°C) + RH(%)
+
+ 9.9 Miner's rule states that fatigue failure occurs when: [mock 3]
+    ☐ a. the cumulative damage Σ CSi/NSi reaches 1
+    ☐ b. the cumulative damage reaches 0.5
+    ☐ c. the temperature exceeds Tmax
+
+ 9.10 Write Arrhenius law, illustrating all the terms: R = [example exam · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                        18
+ 9.11 What is the activation energy in the Arrhenius law in a chemical reaction from the physical point of
+ view? [example exam · written]
+
+
+
+
+ 9.12 Write the acceleration factor according to Arrhenius between nominal temperature TN and stress
+ temperature TS. [mock 1 · written]
+
+
+
+
+ 9.13 A failure mechanism has Ea = 0.55 eV. Roughly by what factor does lifetime change when the
+ temperature rises from 20 °C to 30 °C? [mock 2 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                  19
+ Answers · Lecture 9
+ 9.1 → c Temperature accelerates every thermally activated mechanism (this is why burn-in works). Early
+ failures happen sooner, which shortens infant mortality, and wear-out also arrives earlier.
+
+ 9.2 → a, b Compressing the time scale is the whole point of the test.
+
+ 9.3 → a tm = A·RH^(−n)·exp(Ea/kT), with n typically 2–4.
+
+ 9.4 → a Nf depends on f, ΔT and Tmax. Norris-Landzberg is derived from it. For electromigration, see Black.
+
+ 9.5 → a With no interactions it simplifies to tf = A·exp(Ea/kT)·exp(−βV) or ·V^(−β).
+
+ 9.6 → a, b, c Constant stress is easier to run and analyse and gives better models.
+
+ 9.7 → a, b Electromigration is 0.5–1.2 eV and corrosion 0.3–0.6 eV.
+
+ 9.8 → a, b, c The other humidity models are vapour pressure, Eyring, Peck and Lawson.
+
+ 9.9 → a CSi is the number of cycles applied at level Si, and NSi is the number of cycles to failure at that level.
+
+ 9.10 (written) model answer:
+   R = R0 · exp(−Ea / kT)
+   R: reaction rate (degradation speed)
+   R0: constant (pre-exponential factor)
+   Ea: activation energy [eV]
+   k: Boltzmann constant, 8.62·10⁻⁵ eV/K
+   T: absolute temperature [K]
+   Life is t ∝ exp(Ea/kT), so the acceleration factor is A = exp[(Ea/k)(1/TN − 1/TS)].
+
+ 9.11 (written) model answer:
+   It is the energy barrier the reactants must overcome for the reaction (the failure mechanism) to happen. Only the
+   fraction of atoms/molecules with thermal energy above Ea (Boltzmann factor exp(−Ea/kT)) reacts. A higher Ea
+   means the mechanism is more sensitive to temperature.
+
+ 9.12 (written) model answer:
+   A = tN / tS = exp[ (Ea/k)·(1/TN − 1/TS) ]
+   Ea: activation energy [eV], k = 8.62·10⁻⁵ eV/K, temperatures in kelvin. A > 1 when TS > TN. For linear acceleration
+   with the exponential distribution, λN = λS/A.
+
+ 9.13 (written) model answer:
+   It is about halved. AF = exp[(0.55/8.6·10⁻⁵)·(1/293 − 1/303)] ≈ exp(0.72) ≈ 2.
+   This is the source of the rule of thumb that life halves every ~10 °C for Ea ≈ 0.5–0.6 eV.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                20
+ Lecture 10 · Screening
+ 10 multiple choice · 0 written · answers on the next page
+
+ 10.1 Indicate which statements relating to latent defects are correct: [example exam]
+   ☐ a. They generally cause malfunctions in the wear-out phase
+   ☐ b. They can often be highlighted with burn-in
+   ☐ c. They can be generated by soft errors
+
+ 10.2 Regarding burn-in: [mock 1]
+   ☐ a. it targets the infant mortality phase
+   ☐ b. it can introduce damage and activate failures that would not occur in use
+   ☐ c. MIL-STD-883 specifies e.g. 168 h at 125 °C
+
+ 10.3 Early failures are more frequent (and screening is most useful) with: [mock 3]
+   ☐ a. a new component
+   ☐ b. production of small series
+   ☐ c. a stable, mature process
+
+ 10.4 No-stress screening techniques include: [new]
+   ☐ a. visual inspection
+   ☐ b. X-ray radiography
+   ☐ c. acoustic microscopy
+   ☐ d. burn-in
+
+ 10.5 Stress screening includes: [new]
+   ☐ a. high temperature storage
+   ☐ b. thermal cycles
+   ☐ c. constant acceleration
+   ☐ d. burn-in
+
+ 10.6 Studying the physics of failure (and acting on mechanisms) mainly improves: [new]
+   ☐ a. the useful life and wear-out phases
+   ☐ b. only infant mortality
+   ☐ c. nothing measurable
+
+ 10.7 Types of burn-in: [new]
+   ☐ a. static: DC stress at voltage and temperature above nominal
+   ☐ b. dynamic: AC operation above nominal
+   ☐ c. in-situ: AC operation with continuous functional monitoring
+
+ 10.8 According to Birolini's data, burn-in exposes early failures that are: [new]
+   ☐ a. about 80% due to the chip and 20% due to the package
+   ☐ b. about 20% due to the chip and 80% due to the package
+   ☐ c. only due to the package
+
+ 10.9 A 'reliability indicator' is: [new]
+   ☐ a. a quickly measurable parameter giving fast information on reliability (e.g. Iddq, noise, small
+      resistance changes)
+   ☐ b. the MTTF measured in a 10-year test
+   ☐ c. the yield
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                  21
+ 10.10 The cost of repairing a defect: [new]
+   ☐ a. grows from component test to board test to apparatus test to field
+   ☐ b. is the same at every level
+   ☐ c. is highest at component acceptance
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank      22
+ Answers · Lecture 10
+ 10.1 → b Latent defects come from production and cause early (infant mortality) failures. Screening and burn-in
+ are designed to make them fail before shipping. Soft errors are transient upsets and do not leave defects.
+
+ 10.2 → a, b, c All three are on the screening slides.
+
+ 10.3 → a, b Redesigns and unstable processes also make early failures more likely.
+
+ 10.4 → a, b, c Burn-in is a stress screening, as are high-T storage, thermal cycles and constant acceleration.
+
+ 10.5 → a, b, c, d All four are listed on the stress screening slide.
+
+ 10.6 → a Improving the production process and screening act on infant mortality.
+
+ 10.7 → a, b, c All three end with a functional test (in-situ monitors continuously).
+
+ 10.8 → a
+
+ 10.9 → a
+
+ 10.10 → a This is why early failures must be removed before the parts are mounted on boards.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                           23
+ Lecture 11 · Defects and contaminants
+ 7 multiple choice · 0 written · answers on the next page
+
+ 11.1 Yield and infant mortality: [mock 1]
+   ☐ a. are caused by defects of the same type
+   ☐ b. are uncorrelated
+   ☐ c. are correlated at the die-position, wafer and lot level
+
+ 11.2 Contamination by particles: [mock 1]
+   ☐ a. is responsible for 75% or more of yield losses in VLSI chips
+   ☐ b. is efficiently removed by wet chemical etching
+   ☐ c. comes from people, clean rooms, equipment and processes
+
+ 11.3 Gettering: [mock 2]
+   ☐ a. extrinsic: introduces capture sites away from the active regions
+   ☐ b. intrinsic: uses only heat treatments that precipitate oxygen
+   ☐ c. moves metal contaminants into the active regions
+
+ 11.4 Grain boundaries: [mock 2]
+   ☐ a. increase resistance and recombination rate
+   ☐ b. are preferred paths for atom migration
+   ☐ c. are more robust at high temperature
+
+ 11.5 Stacking faults: [mock 3]
+   ☐ a. often form during oxidation
+   ☐ b. generally do not break bonds with neighbouring atoms
+   ☐ c. cause leakage currents, especially with metal contamination
+
+ 11.6 Edge dislocations in silicon: [mock 3]
+   ☐ a. have rows of dangling bonds, typically acceptor-like
+   ☐ b. act as recombination centres
+   ☐ c. have no electrical effect
+
+ 11.7 Mechanical stress in thin films: [mock 3]
+   ☐ a. arises from the thermal mismatch with respect to the deposition temperature
+   ☐ b. can be generated by wafer thinning before dicing
+   ☐ c. is intrinsically tensile in metals and silicides
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank               24
+ Answers · Lecture 11
+ 11.1 → a, c The defects are the same type, though not the same defects: fatal ones kill yield and latent ones
+ cause early failures.
+
+ 11.2 → a, c Wet etching removes soluble compounds and metals, not particles.
+
+ 11.3 → a, b It does the opposite of (c): it removes contaminants from the active regions.
+
+ 11.4 → a, b They are more robust at room temperature but more brittle at high temperature, and fractures
+ propagate along them.
+
+ 11.5 → a, b, c Example: ABCBABC instead of ABCABC in an FCC lattice.
+
+ 11.6 → a, b They can cause p-type behaviour in n material, excess leakage and junction shorts.
+
+ 11.7 → a, b, c Compressive stress comes from water absorption and ion implantation.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                          25
+ Lecture 12 · CMOS scaling and reliability
+ 10 multiple choice · 0 written · answers on the next page
+
+ 12.1 Technological scaling has led to: [example exam]
+   ☐ a. a reduction of the size of the devices and no change in the electric fields
+   ☐ b. an increase in electric fields
+   ☐ c. the introduction of high dielectric constant oxides
+   ☐ d. none of the above
+
+ 12.2 Ionic contamination (Na⁺) in MOS oxides: [mock 1]
+   ☐ a. disappears when the electric field is removed
+   ☐ b. can create parasitic ('ghost') transistors between doped regions
+   ☐ c. has an activation energy of about 1 eV
+
+ 12.3 For gate oxides thinner than about 3 nm: [mock 2]
+   ☐ a. no net charge can be steadily trapped, so Not is no longer a problem
+   ☐ b. interface traps (Nit) are still an issue
+   ☐ c. Fowler-Nordheim tunnelling dominates at all voltages
+
+ 12.4 Fowler-Nordheim tunnelling: [mock 2]
+   ☐ a. happens through a triangular barrier into the oxide conduction band
+   ☐ b. depends exponentially on the oxide field
+   ☐ c. happens through a trapezoidal barrier, only in oxides < 3 nm
+
+ 12.5 Classic constant-field scaling by a factor k: [mock 3]
+   ☐ a. dimensions and voltage scale as 1/k
+   ☐ b. doping scales as k
+   ☐ c. the electric field increases by k
+
+ 12.6 Failure mechanisms of state-of-the-art MOSFETs include: [new]
+   ☐ a. oxide breakdown
+   ☐ b. hot carriers
+   ☐ c. NBTI
+   ☐ d. contamination by mobile ions
+
+ 12.7 The FinFET: [new]
+   ☐ a. improves electrostatic control over the channel
+   ☐ b. was introduced commercially by Intel at 22 nm
+   ☐ c. exists only on SOI
+
+ 12.8 In a simple model, the threshold shift due to oxide-trapped charge scales with oxide thickness
+ as: [new]
+   ☐ a. tox²
+   ☐ b. tox
+   ☐ c. independent of tox
+
+ 12.9 Trap-assisted conduction at high field is mainly: [new]
+   ☐ a. Poole-Frenkel emission
+   ☐ b. electronic hopping
+   ☐ c. field emission
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                26
+ 12.10 Interface traps: [new]
+   ☐ a. degrade mobility and so reduce gm
+   ☐ b. increase noise
+   ☐ c. shift VT in a way that depends on the gate bias
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank   27
+ Answers · Lecture 12
+ 12.1 → b, c VDD was reduced more slowly than tox, so Eox increased. SiO2 could not be thinned further
+ because of leakage, so high-k gate oxides were introduced (2008).
+
+ 12.2 → a, b, c All three are stated on the CMOS reliability slides.
+
+ 12.3 → a, b Direct tunnelling dominates in oxides of about 3 nm or less.
+
+ 12.4 → a, b (c) describes direct tunnelling.
+
+ 12.5 → a, b The field stays constant. In practice VDD scaled more slowly than tox, so fields rose.
+
+ 12.6 → a, b, c Mobile-ion contamination is the historic problem.
+
+ 12.7 → a, b FinFETs come in both bulk and SOI versions.
+
+ 12.8 → a ΔVot = −q·ΔNot·tox/εox, and Not ∝ tox in thick oxides.
+
+ 12.9 → a Hopping happens at low field and field emission at moderate field.
+
+ 12.10 → a, b, c Their occupancy follows the Fermi level at the interface.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                  28
+ Lecture 13 · Dielectric breakdown (TDDB)
+ 15 multiple choice · 0 written · answers on the next page
+
+ 13.1 Indicate which of the following statements regarding stress induced leakage current is/are
+ correct: [example exam]
+   ☐ a. SILC is due to the alignment of at least three or more defects in the gate oxide along the thickness
+   ☐ b. the current density associated with the SILC depends on the area
+   ☐ c. SILC is only visible at low electric fields
+   ☐ d. it is particularly critical for a floating gate cell
+
+ 13.2 Indicate which of the following statements regarding the breakdown of the gate oxide is/are
+ correct: [example exam]
+   ☐ a. it is always a wear-out phenomenon
+   ☐ b. it always compromises the functionality of a transistor
+   ☐ c. it does not always give rise to a linear dependence between current and voltage
+
+ 13.3 Indicate which of the following statements regarding the extrinsic breakdown is/are
+ correct: [example exam]
+   ☐ a. it can be associated with dust particles during the chip manufacturing process
+   ☐ b. it is associated with an exponential statistical distribution
+   ☐ c. none of the above
+
+ 13.4 According to the hydrogen model for TDDB: [example exam]
+   ☐ a. the electric field induces forces on the Si-O bonds and breaks them, with consequent liberation of
+      hydrogen
+   ☐ b. the degradation does not depend on current flowing in the channel
+   ☐ c. the degradation depends on the current flowing through the gate oxide
+
+ 13.5 The shape parameter of the Weibull statistics associated with the intrinsic breakdown of a gate
+ oxide: [example exam]
+   ☐ a. it cannot be less than 1
+   ☐ b. is equal to 1 when the oxide is very thick
+   ☐ c. it grows with increasing thickness of the oxide for wear-out failures
+   ☐ d. none of the above
+
+ 13.6 The time dependent dielectric breakdown of the gate oxide occurs when [example exam]
+   ☐ a. a critical density of defects is reached
+   ☐ b. a sufficiently high voltage on the gate is reached
+   ☐ c. the MOSFET is in saturation
+
+ 13.7 In some cases, a failure due to TDDB can be modeled as a stuck-at: [example exam]
+   ☐ a. true
+   ☐ b. false
+
+ 13.8 Soft breakdown: [mock 1]
+   ☐ a. occurs only in thin oxides (< ~5 nm)
+   ☐ b. shows conduction uniformly distributed across the whole area
+   ☐ c. is accompanied by increased noise
+
+ 13.9 According to the percolation model: [mock 1]
+   ☐ a. breakdown occurs when a chain of overlapping traps connects the two interfaces
+   ☐ b. the Weibull slope β is smaller in thinner oxides
+   ☐ c. NBD keeps increasing as the oxide is thinned below 2.7 nm
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                        29
+ 13.10 Area scaling of oxide breakdown (Weibull): if the oxide area increases, [mock 1]
+   ☐ a. the time to breakdown decreases
+   ☐ b. β stays the same
+   ☐ c. β increases
+
+ 13.11 The anode hole injection model: [mock 2]
+   ☐ a. predicts a 1/Eox dependence of breakdown
+   ☐ b. assumes hot holes from the anode tunnel back and create defects
+   ☐ c. predicts a linear Eox dependence
+
+ 13.12 The thermochemical (E) model: [mock 2]
+   ☐ a. assumes defect generation is field driven (bond energy lowered by dipole term)
+   ☐ b. assumes current plays a second-order role
+   ☐ c. gives tBD ∝ exp(−γ·Eox)
+
+ 13.13 Impact of gate oxide breakdown on circuits: [mock 2]
+   ☐ a. a ring oscillator can keep the same frequency after several BD events
+   ☐ b. the SRAM static noise margin decreases
+   ☐ c. it always causes immediate chip failure
+
+ 13.14 Comparing SILC and soft breakdown: [mock 3]
+   ☐ a. SILC is a smooth increase of current, uniform over the area
+   ☐ b. SB is an abrupt increase localised on a single weak spot
+   ☐ c. SILC is visible only at high gate voltage
+
+ 13.15 High-k gate dielectrics: [mock 3]
+   ☐ a. are thicker for the same capacitance, so leakage decreases
+   ☐ b. usually need an interfacial SiO2 buffer layer
+   ☐ c. show both NBTI and PBTI
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                   30
+ Answers · Lecture 13
+ 13.1 → c, d SILC is trap-assisted tunnelling that is spread uniformly over the area, so the current density does
+ not depend on area. A full chain of aligned defects is a breakdown path. At high Vg the FN current hides it. It is
+ critical for floating-gate memories because it drains the stored charge. My key leaves (a) out, but check your
+ notes on it.
+
+ 13.2 → c Extrinsic BD is infant mortality, so (a) is false. A ring oscillator keeps working after several BD events,
+ so (b) is false. Soft BD has a non-linear I-V, while hard BD is close to ohmic.
+
+ 13.3 → a Extrinsic BD comes from defects that are not intrinsic to the oxide: contamination, particles, plasma or
+ implant damage. It appears as the early 'freak' tail with a decreasing failure rate, not a constant one.
+
+ 13.4 → c In the H-release model, energetic electrons crossing the oxide release H at the anode (threshold ~5
+ eV), and the H creates defects. So the driver is the gate (tunnelling) current. Option (a) describes the
+ thermochemical E model. Option (b) is arguably also true, but the slides frame it as the NBTI contrast, so I left it
+ out.
+
+ 13.5 → c The percolation model predicts that β increases with tox. Thin oxides need only a few traps for a path,
+ so the statistical spread is larger and β is smaller. β approaches 1 for very thin oxides, not thick ones.
+
+ 13.6 → a BD happens when the generated trap density reaches NBD, the density at which a percolation path
+ connects the two interfaces.
+
+ 13.7 → a A hard breakdown can short the gate to the channel or source, pinning a node at VDD or GND. At logic
+ level that looks like a stuck-at fault.
+
+ 13.8 → a, c Uniform conduction over the area is SILC. SB and HB are localised at a single weak spot.
+
+ 13.9 → a, b Below about 2.7 nm, NBD no longer depends on thickness or voltage.
+
+ 13.10 → a, b η2/η1 = (A1/A2)^(1/β), and the slope is unchanged.
+
+ 13.11 → a, b BD happens at a critical hole fluence Qp. The linear dependence belongs to the E model.
+
+ 13.12 → a, b, c It fits well at low field. The slides note that QBD correlates better with electron energy than with
+ field.
+
+ 13.13 → a, b The impact depends on the circuit. Combinational logic restores levels in the next stages.
+
+ 13.14 → a, b SILC is visible at low Vg. At high Vg the barrier becomes triangular and FN current dominates.
+
+ 13.15 → a, b, c NBTI in HfO2 is about 10× NBTI in HfON.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                 31
+ Lecture 14 · Channel hot carriers
+ 9 multiple choice · 0 written · answers on the next page
+
+ 14.1 According to the lucky electron model, the substrate current in a MOSFET is maximum at Vgs ≈
+ Vds/2 because: [example exam]
+   ☐ a. the electric field near the drain is maximum
+   ☐ b. the drain current is maximum
+   ☐ c. none of the above
+
+ 14.2 Indicate which statements relating to hot carriers (HC) are correct: [example exam]
+   ☐ a. for a given operation time and operating temperature, the degradation by HC grows with the
+      frequency of operation
+   ☐ b. the HC pass through the gate oxide due to tunneling effects
+   ☐ c. the defects induced by HC are distributed all over the gate oxide
+   ☐ d. the HC degradation increases as the temperature decreases
+
+ 14.3 Hot carrier degradation is more severe: [mock 1]
+   ☐ a. in short-channel devices
+   ☐ b. in NMOS than in PMOS
+   ☐ c. at high temperature
+
+ 14.4 Hot carrier lifetime extrapolation: [mock 2]
+   ☐ a. uses Isub/Id as a monitor of the lateral field
+   ☐ b. uses the gate leakage current
+   ☐ c. is based on the lucky electron model
+
+ 14.5 Countermeasures against hot carriers: [mock 2]
+   ☐ a. lightly doped drain (LDD)
+   ☐ b. hydrogen replaced by deuterium in the anneal
+   ☐ c. increasing the supply voltage
+
+ 14.6 In a PMOS after hot-carrier or ionising stress, the effects of interface states and trapped positive
+ charge on VT: [mock 2]
+   ☐ a. add up
+   ☐ b. compensate each other
+
+ 14.7 In an NMOSFET under hot-carrier stress, the substrate current is due to: [new]
+   ☐ a. impact ionization near the drain
+   ☐ b. gate tunnelling
+   ☐ c. junction leakage
+
+ 14.8 Hot-carrier degradation kinetics: [new]
+   ☐ a. DC parameters degrade as a power law with exponent ~0.5
+   ☐ b. the damaged region near the drain grows with stress time
+   ☐ c. AC degradation is the sum of quasi-static DC degradations
+
+ 14.9 After hot-carrier stress, swapping source and drain: [new]
+   ☐ a. changes the measured degradation (asymmetric forward/reverse)
+   ☐ b. has no effect
+   ☐ c. repairs the damage
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                      32
+ Answers · Lecture 14
+ 14.1 → c It is a trade-off. The supply of carriers (Id) grows with Vgs, while the lateral heating field (Vds − Vdsat)
+ shrinks with Vgs. Their product peaks at about Vds/2. Neither the field alone nor Id alone is at its maximum there.
+
+ 14.2 → a, d In digital circuits HC damage happens during switching, so more transitions mean more damage.
+ Hot carriers go over the 3.1 eV barrier instead of tunnelling. Damage is localised near the drain. Carriers scatter
+ less at low T, so HC damage is worse when cold.
+
+ 14.3 → a, b NMOS: electrons have a longer mean free path and ionise more. HC damage is reduced at high T
+ because carriers scatter more.
+
+ 14.4 → a, c τ·Id/W = C·(Isub/Id)^(−m). The LEM may overestimate lifetime but is still the standard.
+
+ 14.5 → a, b Reducing the field works (lower VDD, drain engineering), and so does improving the oxide
+ (nitridation, fluorine, deuterium).
+
+ 14.6 → a In PMOS both are positive, so the shifts add up. In NMOS the interface states are negative and the
+ trapped charge is positive, so they compensate.
+
+ 14.7 → a The holes created by impact ionization flow to the substrate.
+
+ 14.8 → a, b, c The exponent ~0.5 is larger than NBTI's 0.2–0.3.
+
+ 14.9 → a The damage is localised near the drain.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                33
+ Lecture 15 · NBTI
+ 10 multiple choice · 0 written · answers on the next page
+
+ 15.1 In the strength-stress plot, the negative bias temperature instability can be represented: [example
+ exam]
+     ☐ a. by a tail to the right of the normal Gaussian stresses
+     ☐ b. by a separate and distinct distribution from that of the normal stresses
+     ☐ c. by a shift towards lower values of the strength distribution
+
+ 15.2 Indicate which statements relating to NBTI are correct: [example exam]
+   ☐ a. the NBTI degradation is very dependent on the transistor geometry
+   ☐ b. the NBTI can be explained by the anode hole injection
+   ☐ c. it primarily affects PMOSFETs
+
+ 15.3 NBTI: [mock 1]
+   ☐ a. shows recovery when the stress is removed
+   ☐ b. is made worse by nitridation of the gate oxide
+   ☐ c. has an activation energy around 1 eV
+
+ 15.4 NBTI measurements: [mock 3]
+   ☐ a. recovery during the measurement delay leads to underestimating the degradation
+   ☐ b. the apparent power-law exponent increases with the measurement delay
+   ☐ c. AC degradation is lower than DC degradation
+
+ 15.5 NBTI design rules: [mock 3]
+   ☐ a. limit the maximum gate voltage of PMOS
+   ☐ b. increase the device size
+   ☐ c. avoid keeping PMOS with biased gate and no current
+
+ 15.6 NBTI produces: [new]
+   ☐ a. an increase of |VT|
+   ☐ b. a reduction of drain current
+   ☐ c. an increase of IOFF
+
+ 15.7 NBTI degradation follows a power law in time with exponent: [new]
+   ☐ a. 0.2–0.3
+   ☐ b. about 1
+   ☐ c. about 0.5
+
+ 15.8 Fluorine incorporation: [new]
+   ☐ a. reduces NBTI in SiO2
+   ☐ b. has no effect in SiON
+   ☐ c. increases NBTI
+
+ 15.9 NBTI becomes worse with scaling because: [new]
+   ☐ a. VDD scales more slowly than tox, so Eox rises
+   ☐ b. VTH does not scale like VCC, so the relative degradation is larger
+   ☐ c. nitrogen added against boron penetration worsens NBTI
+
+ 15.10 NBTI vs operating frequency: [new]
+   ☐ a. little or no dependence up to ~500 kHz
+   ☐ b. strong increase with frequency
+   ☐ c. only occurs at DC
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                     34
+ Answers · Lecture 15
+ 15.1 → c NBTI is a gradual degradation (parametric drift) of the device itself. The device gets weaker over time,
+ so the strength distribution moves to lower values. A tail or separate stress distribution would describe abnormal
+ stresses (e.g. ESD), not ageing.
+
+ 15.2 → c There is no clear W/L dependence, which is why making the device bigger does not help. The model is
+ reaction–diffusion of H species, not AHI. It occurs with negative gate bias at high T, which is the normal operating
+ condition of a PMOS.
+
+ 15.3 → a, b Ea ≈ 0.1 eV for SiON and 0.2 eV for SiO2. A low Ea means it is sensitive even at low temperatures.
+
+ 15.4 → a, b, c Countermeasures: keep the measurement short and test in AC when possible.
+
+ 15.5 → a, c There is no clear W/L dependence, so making devices bigger does not solve it.
+
+ 15.6 → a, b, c It also recovers when the stress is removed.
+
+ 15.7 → a About 0.5 is hot carriers.
+
+ 15.8 → a, b It acts at the Si/SiO2 interface by relaxing strain.
+
+ 15.9 → a, b, c All three are listed under scaling issues.
+
+ 15.10 → a It is even lower above 2 MHz, and AC degradation is lower than DC.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                             35
+ Lecture 16 · Ionizing radiation effects
+ 10 multiple choice · 0 written · answers on the next page
+
+ 16.1 Total ionizing dose (TID): [mock 2]
+   ☐ a. is a cumulative effect
+   ☐ b. ΔVot ∝ tox², so thin gate oxides are harder
+   ☐ c. in modern CMOS the main issue is isolation oxides (STI) and edge transistors
+
+ 16.2 ELDRS (Enhanced Low Dose Rate Sensitivity): [mock 2]
+   ☐ a. bipolar transistors degrade more at low dose rate
+   ☐ b. it is a true dose-rate effect
+   ☐ c. it is the dominant effect in MOSFET gate oxides
+
+ 16.3 Displacement damage: [mock 2]
+   ☐ a. matters for BJTs and solar cells, not MOSFETs
+   ☐ b. scales with NIEL
+   ☐ c. is caused mainly by ionisation
+
+ 16.4 The Van Allen belts: [new]
+   ☐ a. the outer belt is mostly electrons
+   ☐ b. the inner belt has electrons and protons
+   ☐ c. the outer belt is mostly heavy ions
+
+ 16.5 The South Atlantic Anomaly: [new]
+   ☐ a. is where the radiation belts come closest to Earth
+   ☐ b. is where most errors occur in low-orbit satellites
+   ☐ c. is caused by the tilt and offset of the magnetic axis
+
+ 16.6 Galactic cosmic rays: [new]
+   ☐ a. are mostly protons
+   ☐ b. are anti-correlated with solar activity
+   ☐ c. are easily shielded
+
+ 16.7 The energy needed to create one electron-hole pair is: [new]
+   ☐ a. 3.6 eV in Si and 17 eV in SiO2
+   ☐ b. 1.1 eV in Si
+   ☐ c. 17 eV in Si
+
+ 16.8 Terrestrial (sea-level) radiation: [new]
+   ☐ a. neutrons are the biggest concern
+   ☐ b. thermal neutrons interact with ¹⁰B
+   ☐ c. muons are even more abundant than neutrons
+
+ 16.9 Time evolution of TID damage in MOS oxides: [new]
+   ☐ a. trapped holes anneal over time (tunnelling dominates at room T)
+   ☐ b. interface traps anneal at room temperature
+   ☐ c. surviving electrons are swept out of the oxide in ~ps
+
+ 16.10 Rad-hard components vs COTS: [new]
+   ☐ a. rad-hard parts have lower performance and very high development cost
+   ☐ b. COTS have state-of-the-art performance
+   ☐ c. COTS are always radiation tolerant
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                36
+ Answers · Lecture 16
+ 16.1 → a, b, c Ultra-thin oxides are even better because carriers are neutralised quickly.
+
+ 16.2 → a, b MOS shows no true dose-rate effect. ELDRS is a bipolar effect, explained e.g. by the space-charge
+ model.
+
+ 16.3 → a, b It is caused by non-ionising nuclear interactions that create Frenkel pairs.
+
+ 16.4 → a, b
+
+ 16.5 → a, b, c The axis is tilted 11° and offset about 500 km from the Earth's centre.
+
+ 16.6 → a, b Their energies reach 10¹¹ GeV, which makes them practically impossible to shield.
+
+ 16.7 → a
+
+ 16.8 → a, b, c
+
+ 16.9 → a, c Interface traps do not anneal at room temperature and keep building up over thousands of seconds.
+
+ 16.10 → a, b
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                      37
+ Lecture 17 · Single event effects
+ 10 multiple choice · 0 written · answers on the next page
+
+ 17.1 Indicate which of the following statements about the latchup are correct: [example exam]
+   ☐ a. it can be generated from a single ionizing particle
+   ☐ b. it is due to gate oxide breakdown
+   ☐ c. it depends on doping
+   ☐ d. none of the above
+
+ 17.2 SEE cross section: [mock 2]
+   ☐ a. σ = number of events / fluence
+   ☐ b. is measured in cm²
+   ☐ c. if Lth < 15 MeV·cm²/mg the device is also sensitive to protons
+
+ 17.3 Single Event Upset in an SRAM: [mock 3]
+   ☐ a. happens if the collected charge exceeds the critical charge
+   ☐ b. the sensitive node is the drain of the OFF NMOS
+   ☐ c. the critical charge increases with scaling
+
+ 17.4 Which mechanisms can prevent a Single Event Transient from being latched? [mock 3]
+   ☐ a. logical masking
+   ☐ b. electrical masking (attenuation)
+   ☐ c. a higher clock frequency
+
+ 17.5 Destructive single event effects include: [new]
+   ☐ a. Single Event Gate Rupture
+   ☐ b. Single Event Burnout
+   ☐ c. Single Event Upset
+
+ 17.6 Charge collection after an ion strike in a reverse-biased junction: [new]
+   ☐ a. prompt drift/funnel collection is very fast
+   ☐ b. diffusion is a slower process
+   ☐ c. diffusion is the fastest phase
+
+ 17.7 For an ion hitting at angle θ (thin sensitive volume), the effective LET is: [new]
+   ☐ a. LET/cos θ
+   ☐ b. LET·cos θ
+   ☐ c. LET, independent of θ
+
+ 17.8 Mitigation of soft errors: [new]
+   ☐ a. Triple Modular Redundancy with a voter
+   ☐ b. radiation-hardened flip-flops
+   ☐ c. shielding is the practical solution
+
+ 17.9 In a microprocessor, a bit with architectural vulnerability factor (AVF) ≈ 0 is: [new]
+   ☐ a. the branch predictor
+   ☐ b. the program counter
+
+ 17.10 Hardening against latch-up: [new]
+   ☐ a. guard rings
+   ☐ b. epitaxial layers and SOI
+   ☐ c. increasing well and substrate resistance
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                          38
+ Answers · Lecture 17
+ 17.1 → a, c Single Event Latch-up is triggered by an ion-induced current in the well. Latchup turns on the
+ parasitic pnpn (two BJTs). It depends on the BJT gains and the well/substrate resistances, both set by doping. It
+ has nothing to do with the oxide.
+
+ 17.2 → a, b, c σ versus LET has a threshold and a saturation and is fitted with a Weibull.
+
+ 17.3 → a, b The critical charge decreases with scaling, and multiple-cell upsets become more likely.
+
+ 17.4 → a, b A higher frequency makes latching more likely (temporal masking works against you). SETs are
+ expected to dominate in future high-performance technologies.
+
+ 17.5 → a, b SEU is non-destructive (a soft error). Latch-up and snapback are possibly destructive.
+
+ 17.6 → a, b The three phases are onset, drift/funnel and diffusion.
+
+ 17.7 → a The effective fluence is φ·cos θ.
+
+ 17.8 → a, b Shielding is not practical: it would take too much concrete (von Neumann).
+
+ 17.9 → a The program counter has AVF ≈ 100%. SERcircuit = Σ SERi·AVFi·TVFi.
+
+ 17.10 → a, b You need to reduce the resistances and the BJT gain (longer base, more contacts).
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                              39
+ Lecture 18 · Interconnects
+ 7 multiple choice · 3 written · answers on the next page
+
+ 18.1 A failure due to electromigration will probably be characterized by what type of probability
+ distribution: [example exam]
+    ☐ a. exponential
+    ☐ b. Weibull
+    ☐ c. lognormal
+
+ 18.2 Electromigration is mass transport caused by: [new]
+   ☐ a. momentum exchange between electrons and metal atoms (electron wind)
+   ☐ b. thermal gradients only
+   ☐ c. mechanical stress gradients
+
+ 18.3 Why do household cables not fail by electromigration? [new]
+   ☐ a. current density is limited by Joule heating to ~10⁴ A/cm²
+   ☐ b. IC lines remove heat efficiently, so they reach ~10⁶ A/cm²
+   ☐ c. copper is immune to electromigration
+
+ 18.4 Materials and electromigration: [new]
+   ☐ a. adding < 5% Cu to Al improves EM life ~50×
+   ☐ b. Cu carries 5× the current of Al at the same reliability
+   ☐ c. smaller grains reduce electromigration
+
+ 18.5 Atom movement by electromigration becomes a problem: [new]
+   ☐ a. only where there is a flux divergence
+   ☐ b. for example at a contact with Si
+   ☐ c. only in perfect single-crystal lines
+
+ 18.6 Corrosion of aluminium metallisation: [new]
+   ☐ a. chlorine contamination destroys the protective oxide
+   ☐ b. humidity helps contaminants move
+   ☐ c. Al oxide does not protect the surface
+
+ 18.7 Stress migration can be reduced by: [new]
+   ☐ a. adding a few % of Cu
+   ☐ b. W or TiN shunt layers
+   ☐ c. making interconnects longer
+
+ 18.8 Which failure mechanism for the interconnections has a non-monotonic dependence on
+ temperature and why? [example exam · written]
+
+
+
+
+ 18.9 Write Black's equation for electromigration, explaining the terms. [mock 1 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                              40
+ 18.10 What is the Blech length? [mock 2 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank   41
+ Answers · Lecture 18
+ 18.1 → c Electromigration is gradual degradation by diffusion (mass transport). The interconnect slides show
+ EM failure data on a lognormal plot.
+
+ 18.2 → a Mechanical stress gradients cause stress migration.
+
+ 18.3 → a, b Semiconductors are not affected because their current densities are lower.
+
+ 18.4 → a, b Smaller grains mean more grain boundaries and so more electromigration.
+
+ 18.5 → a, b In a perfect lattice, momentum transfer is practically zero.
+
+ 18.6 → a, b Al forms an oxide that covers the surface and stops corrosion, until Cl attacks it.
+
+ 18.7 → a, b Short lines are less prone to fail.
+
+ 18.8 (written) model answer:
+   Stress migration (stress voiding).
+   The metal (Al) is stress-free at about T0, the SiO2 deposition temperature. On cooling, the thermal-expansion
+   mismatch puts the line under tensile stress that grows with (T0 − T). Atom diffusion needs thermal activation, D ∝
+   exp(−Q/kT), so it is slower at low T. The driving force grows as T falls while mobility falls too, so voids grow fastest
+   at an intermediate Tmax. MTTF = C·(T0−T)^−N·exp(Q/kT) is infinite at T0 and at 0 K.
+
+ 18.9 (written) model answer:
+   MTTF = A · j^(−n) · exp(Ea/kT)
+   A: constant that depends on the line cross-section
+   j: current density
+   n: 1 to 2. n ≈ 2 when nucleation dominates (1/j² kinetics, no redundant barrier), n ≈ 1 when growth dominates.
+   Ea: activation energy (0.5–1.2 eV), k: Boltzmann constant, T: absolute temperature.
+
+ 18.10 (written) model answer:
+   The line length below which electromigration failures do not occur. The atom flow builds a mechanical stress
+   gradient (back-stress) that pushes atoms the other way and cancels the EM flux. It is usually very short, so making
+   every interconnect shorter than the Blech length is impractical.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                   42
+ Lecture 19 · ESD
+ 9 multiple choice · 0 written · answers on the next page
+
+ 19.1 ESD models: [mock 3]
+   ☐ a. ESD is a subset of EOS
+   ☐ b. HBM: ~100 pF, ~1.5 kΩ, ~150 ns
+   ☐ c. CDM has the fastest rise time (< 0.5 ns) and the highest peak current (7–10 A)
+
+ 19.2 Static control materials: [mock 3]
+   ☐ a. dissipative (10⁵–10¹² Ω/sq) is preferred
+   ☐ b. insulative is acceptable in the workplace
+   ☐ c. conductive has the lowest risk
+
+ 19.3 The fraction of component failures attributed to ESD/EOS is estimated at about: [new]
+   ☐ a. 25%
+   ☐ b. 2%
+   ☐ c. 75%
+
+ 19.4 A person feels a discharge only above about 3000 V. Components can be damaged by: [new]
+   ☐ a. 100 V or less
+   ☐ b. only above 3000 V
+   ☐ c. only above 15 kV
+
+ 19.5 A latent ESD defect: [new]
+   ☐ a. leaves the component weakened but it passes inspection
+   ☐ b. is always detected at inspection
+   ☐ c. cannot occur in CMOS
+
+ 19.6 The Machine Model (MM): [new]
+   ☐ a. simulates contact with equipment and empty sockets
+   ☐ b. was developed in Japan
+   ☐ c. is very sensitive to parasitics
+
+ 19.7 An on-chip ESD protection structure should: [new]
+   ☐ a. be transparent to the normal input signal
+   ☐ b. have low impedance during the discharge
+   ☐ c. turn on fast (< 1 ns)
+   ☐ d. have high capacitance
+
+ 19.8 A grounded-gate NMOS (GGNMOS) protection: [new]
+   ☐ a. works as a parasitic npn under ESD (drain = collector, substrate = base, source = emitter)
+   ☐ b. shows snapback
+   ☐ c. works only for negative stress
+
+ 19.9 A good ESD design window requires the protection to trigger: [new]
+   ☐ a. above VDD + 10% and below the voltage that damages the core
+   ☐ b. below VDD
+   ☐ c. above the gate oxide breakdown voltage
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                              43
+ Answers · Lecture 19
+ 19.1 → a, b, c Minimum protection levels: HBM 2 kV (1.3 A), MM 100 V, CDM 7 A.
+
+ 19.2 → a Conductive (< 10⁵) and insulative (> 10¹²) materials both pose a high ESD risk.
+
+ 19.3 → a
+
+ 19.4 → a
+
+ 19.5 → a Catastrophic failures are the ones inspection can detect.
+
+ 19.6 → a, b, c The peak current is 3.5 A at 200 V.
+
+ 19.7 → a, b, c It should have minimum capacitance and area.
+
+ 19.8 → a, b For negative stress the substrate diode conducts.
+
+ 19.9 → a If it triggers below VDD it can self-trigger. If it triggers above core damage it is useless.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                   44
+ Lecture 20 · Package
+ 8 multiple choice · 0 written · answers on the next page
+
+ 20.1 The Au-Al joints can suffer from: [example exam]
+   ☐ a. purple plague
+   ☐ b. tin whiskers
+   ☐ c. rapid oxidation
+
+ 20.2 Tin whiskers: [mock 3]
+   ☐ a. are related to compressive stress in the tin plating
+   ☐ b. can short adjacent pins
+   ☐ c. occur only at high humidity
+
+ 20.3 'Popcorn' failure in plastic packages is: [mock 3]
+   ☐ a. an audible fracture at the molding compound / leadframe interface, often due to moisture
+   ☐ b. growth of Au-Al intermetallics
+   ☐ c. electromigration in bond wires
+
+ 20.4 Heat transfer by conduction is described by: [new]
+   ☐ a. Fourier's law q = −kA·dT/dx
+   ☐ b. q = hA(Ti − T0)
+   ☐ c. Black's equation
+
+ 20.5 The highest convection coefficient h is obtained with: [new]
+   ☐ a. condensing steam
+   ☐ b. natural air convection
+   ☐ c. forced air
+
+ 20.6 Fatigue damage in packages accumulates through: [new]
+   ☐ a. thermal cycles, including normal power-up/down
+   ☐ b. temperature shocks
+   ☐ c. constant room-temperature storage
+
+ 20.7 The growth of intermetallic compounds is well modelled by: [new]
+   ☐ a. Arrhenius
+   ☐ b. Coffin-Manson
+   ☐ c. Basquin
+
+ 20.8 Bond-wire lifting caused by thermal cycles was addressed by: [new]
+   ☐ a. adding Group II impurities to Au wires
+   ☐ b. avoiding high-TCE silicone die coats
+   ☐ c. using larger wire grains
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                            45
+ Answers · Lecture 20
+ 20.1 → a Purple plague means Au-Al intermetallic compounds that grow during long high-T storage. Contact
+ resistance rises until the bond breaks.
+
+ 20.2 → a, b They occur in almost any environment, including space (low T and RH).
+
+ 20.3 → a It is an interface failure caused by poor adhesion and moisture during thermal shock.
+
+ 20.4 → a q = hA(Ti − T0) is convection.
+
+ 20.5 → a Natural air is 5–25 W/m²K and condensing steam is 6000–120000 W/m²K.
+
+ 20.6 → a, b
+
+ 20.7 → a
+
+ 20.8 → a, b Large grains make the wire more likely to break above the ball.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                     46
+ Lecture 21 · Digital circuit testing
+ 8 multiple choice · 0 written · answers on the next page
+
+ 21.1 Two capacitively coupled lines both switch, in opposite directions. The crosstalk effect is: [mock 3]
+   ☐ a. delayed transitions
+   ☐ b. anticipated transitions
+   ☐ c. no effect
+
+ 21.2 The stuck-at fault model: [new]
+   ☐ a. makes a node behave as if fixed at logic 0 or 1
+   ☐ b. targets the effect of defects, not the physical defect itself
+   ☐ c. describes capacitive coupling
+
+ 21.3 Traditional testing of an IC for a stuck-at fault requires: [new]
+   ☐ a. activating the fault
+   ☐ b. propagating its effect to a primary output
+   ☐ c. comparing outputs with the fault-free expected values
+
+ 21.4 Resistive bridging and transistor stuck-on faults can be detected by: [new]
+   ☐ a. IDDQ (static current) testing
+   ☐ b. checking whether the intermediate output voltage falls on the wrong side of the fan-out logic
+      threshold
+   ☐ c. a single DC voltage measurement on VDD
+
+ 21.5 Delay fault models include: [new]
+   ☐ a. gate delay (transition) faults
+   ☐ b. path delay faults
+   ☐ c. stuck-at faults
+
+ 21.6 Clock networks (Itanium case study): [new]
+   ☐ a. the clock is the #1 net for bridging-fault probability
+   ☐ b. a bridging fault to Vcc can change the duty cycle
+   ☐ c. clock nets cannot be affected by bridges
+
+ 21.7 Crosstalk can be reduced by: [new]
+   ☐ a. repeaters
+   ☐ b. larger line spacing or shields
+   ☐ c. reducing line spacing
+
+ 21.8 Testing should: [new]
+   ☐ a. cover all faults
+   ☐ b. minimise test time (ATE costs ~4.5 cents per second)
+   ☐ c. be performed also at maximum speed
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                       47
+ Answers · Lecture 21
+ 21.1 → a Same direction gives anticipated (faster) transitions. If only one line switches, its transition is delayed
+ and the quiet line gets a glitch.
+
+ 21.2 → a, b Capacitive coupling is the crosstalk model.
+
+ 21.3 → a, b, c
+
+ 21.4 → a, b
+
+ 21.5 → a, b
+
+ 21.6 → a, b
+
+ 21.7 → a, b
+
+ 21.8 → a, b, c
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                                 48
+ Lecture 22 · Capacitors
+ 8 multiple choice · 1 written · answers on the next page
+
+ 22.1 Indicate which statements on the degradation of capacitors are correct: [example exam]
+   ☐ a. the charging and discharging processes do not alter the parameters of electrolytic capacitors
+   ☐ b. ceramic capacitors are generally less reliable than electrolytic capacitors
+   ☐ c. none of the above
+
+ 22.2 Electrolytic capacitors: [new]
+   ☐ a. are polarized
+   ☐ b. have the highest capacitance density
+   ☐ c. use an electrolyte as cathode
+
+ 22.3 Metallized film capacitors: [new]
+   ☐ a. are self-healing: a short between electrodes can be vaporized
+   ☐ b. fail mostly in short-circuit mode
+   ☐ c. cannot handle current pulses
+
+ 22.4 Ceramic capacitor ageing: [new]
+   ☐ a. in ferroelectric (class 2) the capacitance decreases over time
+   ☐ b. paraelectric (class 1) shows much less ageing
+   ☐ c. class 1 has the highest volumetric efficiency
+
+ 22.5 The 'capacitor plague' (1999–2007): [new]
+   ☐ a. was caused by a faulty electrolyte mixture (pH), leading to corrosion and gas
+   ☐ b. showed high, fluctuating leakage and capacitance up to twice the rating
+   ☐ c. affected only ceramic capacitors
+
+ 22.6 Dielectric breakdown in ceramic capacitors after screening is well fitted by: [new]
+   ☐ a. Weibull
+   ☐ b. lognormal
+   ☐ c. exponential
+
+ 22.7 A voltage transient beyond the forming or reverse voltage of an electrolytic capacitor: [new]
+   ☐ a. can cause permanent damage even if applied once
+   ☐ b. is harmless if short
+   ☐ c. only matters for ceramic capacitors
+
+ 22.8 Wet electrolytic capacitors reach end of life because: [new]
+   ☐ a. electrolyte evaporates, so capacitance falls and ESR rises
+   ☐ b. the dielectric always shorts
+   ☐ c. the terminals corrode first
+
+ 22.9 A wet electrolytic capacitor is rated 2000 h at 85 °C. Using the 10-degree law, estimate its lifetime
+ at 65 °C. Which phenomenon limits it? [mock 3 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                   49
+ Answers · Lecture 22
+ 22.1 → c Charging and discharging thicken the dielectric layer and change the capacitance. Ceramic base
+ failure rates are much lower than electrolytic ones.
+
+ 22.2 → a, b, c The anode is roughened to increase area, and the oxide is very thin.
+
+ 22.3 → a After self-healing they tend toward open circuit or capacitance loss.
+
+ 22.4 → a, b Class 2 (ferroelectric) has the higher volumetric efficiency.
+
+ 22.5 → a, b
+
+ 22.6 → a Breakdown is a weakest-link problem.
+
+ 22.7 → a
+
+ 22.8 → a The end-of-life criterion is a parameter change of about 20%.
+
+ 22.9 (written) model answer:
+   Life doubles for every 10 °C lower: 2000 h at 85 °C, 4000 h at 75 °C, 8000 h at 65 °C.
+   The limit is electrolyte evaporation: capacitance drops and ESR rises, and end of life is a parameter change of
+   about 20%. Temperature and ripple current are the key stressors.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                              50
+ Lecture 23 · Reliability handbooks
+ 8 multiple choice · 1 written · answers on the next page
+
+ 23.1 MIL-HDBK-217 assumes: [mock 3]
+   ☐ a. independent components
+   ☐ b. components in series
+   ☐ c. constant failure rate (exponential)
+   ☐ d. Weibull wear-out
+
+ 23.2 Parts count vs part stress analysis: [mock 3]
+   ☐ a. parts count is used early in the project for a rough estimate
+   ☐ b. part stress analysis needs detailed stress information and is used in the final phase
+   ☐ c. parts count needs the exact operating temperature of each part
+
+ 23.3 Design-for-reliability guidelines include: [new]
+   ☐ a. derating
+   ☐ b. cooling
+   ☐ c. ESD protection
+   ☐ d. moisture protection
+
+ 23.4 In MIL-HDBK-217 the quality factor πQ depends on: [new]
+   ☐ a. the screening conditions of the component
+   ☐ b. the operating environment
+   ☐ c. the years in production
+
+ 23.5 The environment GB (ground benign) means: [new]
+   ☐ a. fixed, with controlled temperature and humidity, easy to access
+   ☐ b. installed on a mobile system
+   ☐ c. space
+
+ 23.6 Limitations of handbook reliability predictions: [new]
+   ☐ a. little information on failure mechanisms
+   ☐ b. assumption of constant failure rate
+   ☐ c. empirical models emphasising temperature only
+   ☐ d. valid only in the conditions the data were taken in
+
+ 23.7 For PCB resins, above the glass transition temperature Tg: [new]
+   ☐ a. the resin becomes rubbery and expansion increases, risking delamination
+   ☐ b. the resin becomes harder
+   ☐ c. nothing changes
+
+ 23.8 Tombstoning in reflow soldering is caused by: [new]
+   ☐ a. unequal wetting forces lifting one end of the component
+   ☐ b. cold solder joints
+   ☐ c. excess flux only
+
+ 23.9 Write the MIL-HDBK-217 part stress failure rate model and the typical form of the base failure
+ rate. [mock 3 · written]
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                51
+ Answers · Lecture 23
+ 23.1 → a, b, c This is also one of its limitations: it assumes a constant λ and models only temperature
+ empirically.
+
+ 23.2 → a, b Parts count: λ = Σ Ni·(λG·πQ)i. It needs only part types, quantities and quality levels.
+
+ 23.3 → a, b, c, d The list also has EMC, component selection and PCB design.
+
+ 23.4 → a The environment sets πE and the years in production set πL.
+
+ 23.5 → a
+
+ 23.6 → a, b, c, d
+
+ 23.7 → a
+
+ 23.8 → a Asymmetric metallisation and unequal masses also contribute.
+
+ 23.9 (written) model answer:
+   λp = λb · πQ · πE · πL · (πA, πT, πS …)
+   λb: base failure rate, πQ: quality (depends on screening), πE: environment (GB, GF, GM, N, A, S …), πL: learning
+   factor (1 for production over 2 years, up to 10).
+   λb = K·exp(−E/kT): an Arrhenius law with E the activation energy.
+
+
+
+
+Quality & Reliability in Electronics · lecture-by-lecture question bank                                           52
+

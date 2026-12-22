@@ -1,0 +1,252 @@
+@C.1|3.2.1|16|bc
+q Una popolazione segue una distribuzione esponenziale con MTTF = 1000 h: || A population follows an exponential distribution with MTTF = 1000 h:
+a circa il 50% dei dispositivi è guasto a t = 1000 h || about 50% of the devices have failed at t = 1000 h
+b il tempo mediano di guasto è circa 690 h || the median time to failure is about 690 h
+c un dispositivo che ha già lavorato 5000 h ha la stessa probabilità di guastarsi nelle prossime 100 h di uno nuovo || a device that has already worked 5000 h has the same probability of failing in the next 100 h as a new device
+d il tasso di guasto è 1000 FIT || the failure rate is 1000 FIT
+w F(MTTF) = 1 − e^{−1} = 63%. t_m = ln 2/λ = 693 h. Senza memoria, l’età non conta. λ = 10^{−3} h^{−1} = 10^6 FIT. || F(MTTF) = 1 − e^{−1} = 63%. t_m = ln 2/λ = 693 h. No memory, so age does not matter. λ = 10^{−3} h^{−1} = 10^6 FIT.
+@C.2|3.5.1|18|abc
+q Weibull con γ = 0 e β = 0,5: || Weibull with γ = 0 and β = 0.5:
+a il tasso di guasto diminuisce nel tempo || the failure rate decreases with time
+b F(α) = 63,2% || F(α) = 63.2%
+c MTTF = 2α || MTTF = 2α
+d è la scelta tipica per il breakdown intrinseco di un ossido di gate da 10 nm || it is the typical choice for the intrinsic breakdown of a 10 nm gate oxide
+w MTTF = αΓ(1/β + 1) = αΓ(3) = 2α. Il breakdown intrinseco di un ossido da 10 nm è usura, con β grande. || MTTF = αΓ(1/β + 1) = αΓ(3) = 2α. The intrinsic breakdown of a 10 nm oxide is wear-out, with a large β.
+@C.3|4.6|29|ab
+q Su un plot lognormale la retta dà t = 100 h a F = 15,9% e t = 272 h a F = 50%: || On a lognormal plot the best-fit line gives t = 100 h at F = 15.9% and t = 272 h at F = 50%:
+a σ ≈ 1 || σ ≈ 1
+b t_m = 272 h || t_m = 272 h
+c MTTF < t_m || MTTF < t_m
+d il tasso di guasto cresce in modo monotono per ogni t || the failure rate increases monotonically for all t
+w σ = ln(t_{50}/t_{15,9}) = ln 2,72 = 1. MTTF = t_m·e^{σ^2/2} ≈ 448 h > t_m. Il λ della lognormale sale fino a un massimo e poi scende. || σ = ln(t_{50}/t_{15.9}) = ln 2.72 = 1. MTTF = t_m·e^{σ^2/2} ≈ 448 h > t_m. The lognormal λ rises to a maximum and then decreases.
+@C.4|2.4|12|abd
+q Indica quali affermazioni sono corrette: || Indicate which statements are correct:
+a λ(t) ≥ f(t) in ogni istante || λ(t) ≥ f(t) at every time
+b f(t) può assumere valori maggiori di 1 || f(t) can take values larger than 1
+c ∫_0^∞ λ(t) dt = 1 || ∫_0^∞ λ(t) dt = 1
+d λ(t) = −d ln R(t)/dt || λ(t) = −d ln R(t)/dt
+w λ = f/R con R ≤ 1. La f è una densità (h^{−1}), quindi può superare 1. L’integrale che vale 1 è quello di f; quello di λ è −ln R(∞) = ∞. || λ = f/R with R ≤ 1. f is a density (h^{−1}), so it can exceed 1. The integral that equals 1 is that of f; that of λ is −ln R(∞) = ∞.
+@C.5|8.5|46|bcd
+q Ridondanza 2 su 3 (votatore ideale), unità identiche con λ costante: || Two-out-of-three redundancy (ideal voter), identical units with constant λ:
+a è più affidabile di una singola unità in ogni istante || it is more reliable than a single unit at every time
+b il suo MTTF è 5/(6λ), minore di quello di una sola unità || its MTTF is 5/(6λ), smaller than that of one unit
+c quando una singola unità ha R = 0,9, il sistema ha R ≈ 0,97 || when a single unit has R = 0.9, the system has R ≈ 0.97
+d un guasto del votatore è un guasto di modo comune || a failure of the voter is a common-mode failure
+w R_s = 3R^2 − 2R^3 supera R solo se R > 0,5. MTTF = 3/(2λ) − 2/(3λ) = 5/(6λ). 3·0,81 − 2·0,729 = 0,972. Il votatore è condiviso da tutti i canali. || R_s = 3R^2 − 2R^3 exceeds R only if R > 0.5. MTTF = 3/(2λ) − 2/(3λ) = 5/(6λ). 3·0.81 − 2·0.729 = 0.972. The voter is shared by all channels.
+@C.6|8.6|46|abc
+q Due unità identiche con λ costante, parallelo attivo contro stand-by freddo con commutazione ideale: || Two identical units with constant λ: active parallel vs. cold stand-by with perfect switching:
+a l’MTTF del parallelo attivo è 1,5/λ || MTTF of the active parallel is 1.5/λ
+b l’MTTF dello stand-by è 2/λ || MTTF of the stand-by is 2/λ
+c il tempo di guasto dello stand-by è una variabile Gamma || the stand-by time to failure is a Gamma variable
+d l’analisi dello stand-by mantiene l’ipotesi di indipendenza fra le unità || the stand-by analysis keeps the independence hypothesis between units
+w Nello stand-by l’indipendenza si perde: la seconda unità parte solo quando si guasta la prima. t_S = t_1 + t_2 è una Gamma con α = 2. || Independence is lost in stand-by: the second unit starts only when the first one fails. t_S = t_1 + t_2 is a Gamma with α = 2.
+@C.7|8.2|45|bd
+q Blocco \m{A} (R_A = 0,9) in serie con \m{B} ∥ \m{C} (R_B = R_C = 0,8): || Block \m{A} (R_A = 0.9) in series with \m{B} ∥ \m{C} (R_B = R_C = 0.8):
+a R_s = 0,9·0,8·0,8 || R_s = 0.9·0.8·0.8
+b R_s = 0,864 || R_s = 0.864
+c R_s > R_A || R_s > R_A
+d se \m{B} e \m{C} condividono un alimentatore che può guastarsi, il vero R_s è più basso || if \m{B} and \m{C} share a power supply that can fail, the real R_s is lower
+w R_s = 0,9·[1 − 0,2^2] = 0,864, minore di R_A: una serie non è mai migliore del suo blocco più debole. L’alimentatore condiviso è un guasto di modo comune. || R_s = 0.9·[1 − 0.2^2] = 0.864, lower than R_A: a series is never better than its weakest block. The shared supply is a common-mode failure.
+@C.8|7.4|41|abc
+q Prova con zero guasti (N dispositivi, t_a ore, esponenziale). Il limite superiore di λ: || Zero-failure test (N devices, t_a hours, exponential). The upper limit on λ:
+a aumenta quando aumenta la confidenza richiesta || increases when the requested confidence increases
+b si dimezza se N raddoppia (stesso t_a e stessa confidenza) || halves if N is doubled (same t_a and confidence)
+c vale 1/(N·t_a) per una confidenza di circa il 63% || equals 1/(N·t_a) for a confidence of about 63%
+d non si può calcolare perché non ci sono stati guasti || cannot be computed because no failure occurred
+w λ = ln[1/(1−C)]/(N·t_a), e con C = 63% il logaritmo vale 1. I metodi grafici falliscono con zero guasti, il limite analitico no. || λ = ln[1/(1−C)]/(N·t_a), and with C = 63% the logarithm is 1. Graphical methods fail with zero failures, the analytical limit does not.
+@C.9|5.3|32|abc
+q Median rank F(t_i) = (i − 0,3)/(n + 0,4): || Median rank F(t_i) = (i − 0.3)/(n + 0.4):
+a per n = 4 l’ultimo guasto si disegna a ≈ 84% || for n = 4 the last failure is plotted at ≈ 84%
+b deriva dalla binomiale, imponendo il 50% di probabilità di osservare almeno \m{i} guasti || it derives from the binomial distribution, requiring a 50% probability of observing at least \m{i} failures
+c si usa perché i/n mette l’ultimo punto al 100% || it is used because i/n puts the last point at 100%
+d i rank al 5% e al 95% danno un intervallo bilaterale al 95% || the 5% and 95% ranks give a 95% two-sided interval
+w 3,7/4,4 = 0,84. I rank al 5% e al 95% danno un intervallo bilaterale al 90%. || 3.7/4.4 = 0.84. The 5% and 95% ranks give a 90% two-sided interval.
+@C.10|6.2|36|abd
+q Massima verosimiglianza: || Maximum likelihood:
+a massimizzare ln L dà gli stessi stimatori di massimizzare L || maximising ln L gives the same estimators as maximising L
+b per l’esponenziale, λ = r/(ore totali di funzionamento) vale anche con dati censurati || for the exponential, λ = r/(total operating hours) also holds with censored data
+c richiede almeno un guasto || it requires at least one failure
+d per la Weibull, β viene da un’equazione implicita risolta per via numerica || for the Weibull, β comes from an implicit equation solved numerically
+w Il logaritmo è monotono, quindi il massimo non si sposta. Il metodo funziona anche con zero guasti. || The logarithm is monotonic, so the maximum does not move. The method works even with zero failures.
+@C.11|9.2|49|bcd
+q Accelerazione lineare con fattore A (stress S, normale N): || Linear acceleration with factor A (stress S, normal N):
+a esponenziale: λ_N = A·λ_S || exponential: λ_N = A·λ_S
+b Weibull: α_N = A·α_S e β_N = β_S || Weibull: α_N = A·α_S and β_N = β_S
+c lognormale: t_{mN} = A·t_{mS} e σ_N = σ_S || lognormal: t_{mN} = A·t_{mS} and σ_N = σ_S
+d rette di Weibull non parallele a due livelli di stress fanno pensare a un cambio di meccanismo || non-parallel Weibull lines at two stress levels suggest a change of mechanism
+w Per l’esponenziale λ_N = λ_S/A: in uso normale il tasso è A volte più piccolo. L’accelerazione lineare cambia la scala, mai la forma. || For the exponential λ_N = λ_S/A: in normal use the rate is A times smaller. Linear acceleration changes the scale, never the shape.
+@C.12|9.5.2|53|abd
+q Arrhenius: || Arrhenius:
+a a parità di T_S, un meccanismo con E_a maggiore viene accelerato di più || at equal T_S, a mechanism with larger E_a is accelerated more
+b se due meccanismi con E_a diversa dominano a T diverse, estrapolare la retta di alta T può sovrastimare la vita a bassa T || if two mechanisms with different E_a dominate at different T, extrapolating the high-T line can overestimate the life at low T
+c nel plot ln t_f contro 1/T la pendenza è −E_a/k_B || on the plot ln t_f vs. 1/T the slope is −E_a/k_B
+d E_a è l’altezza della barriera di energia del processo || E_a is the height of the energy barrier of the process
+w t = C·exp(E_a/k_BT), quindi la pendenza è +E_a/k_B. Con un meccanismo a bassa E_a, a bassa T la vita vera è più corta di quella estrapolata. || t = C·exp(E_a/k_BT), so the slope is +E_a/k_B. With a low-E_a mechanism, at low T the true life is shorter than the extrapolated one.
+@C.13|10.5|60|acd
+q Burn-in: || Burn-in:
+a è utile per una popolazione con tasso di guasto decrescente || it is useful for a population with decreasing failure rate
+b abbassa il tasso di guasto nella fase di usura || it lowers the failure rate in the wear-out phase
+c può introdurre danni e attivare meccanismi non realistici || it can introduce damage and activate unrealistic mechanisms
+d si applica al 100% dei componenti || it is applied to 100% of the components
+w Agisce sulla mortalità infantile, non sull’usura: anzi, consuma un po’ di vita utile. || It acts on infant mortality, not on wear-out: if anything, it uses up a little useful life.
+@C.14|1.6|6|abd
+q Temperatura di funzionamento più alta, per meccanismi termicamente attivati: || Higher operating temperature for thermally activated mechanisms:
+a accorcia la mortalità infantile || shortens infant mortality
+b anticipa l’usura || brings wear-out forward
+c non può cambiare il tasso di guasto della vita utile || cannot change the useful-life failure rate
+d è il principio sfruttato dal burn-in || is the principle exploited by burn-in
+w “Non può cambiare” è un’affermazione assoluta che il corso non sostiene. || “Cannot change” is an absolute statement that the course does not support.
+@C.15|12.3.1|77|abd
+q Scaling e ossidi: || Scaling and oxides:
+a lo scaling a campo costante riduce dimensioni e tensione dello stesso fattore || constant-field scaling reduces dimensions and voltage by the same factor
+b nella pratica E_{ox} è aumentato perché V_{DD} è scalata più lentamente di t_{ox} || in practice E_{ox} increased because V_{DD} scaled more slowly than t_{ox}
+c sotto ∼3 nm la carica non resta intrappolata stabilmente, quindi gli stati d’interfaccia non sono più un problema || below ∼3 nm charge is not stably trapped, therefore interface states are no longer a problem
+d i dielettrici high-k permettono uno strato più spesso (meno leakage) a parità di capacità || high-k dielectrics allow a thicker layer (lower leakage) at equal capacitance
+w Sotto i 3 nm N_{ot} non è più un problema, ma N_{it} sì. || Below 3 nm N_{ot} is no longer a problem, but N_{it} still is.
+@C.16|13.2|84|abd
+q Tunneling e SILC: || Tunnelling and SILC:
+a il tunneling FN avviene attraverso una barriera triangolare verso la banda di conduzione dell’ossido || FN tunnelling occurs through a triangular barrier into the oxide conduction band
+b il tunneling diretto domina negli ossidi sotto ∼3 nm || direct tunnelling dominates for oxides below ∼3 nm
+c la SILC si osserva meglio ad alta tensione di gate || SILC is best observed at high gate voltage
+d la SILC è tunneling assistito da trappole generate dallo stress || SILC is trap-assisted tunnelling through stress-generated traps
+w La SILC si vede a basso campo; ad alto campo domina la corrente FN. || SILC is visible at low field; at high field the FN current dominates.
+@C.17|13.3|85|abd
+q Soft breakdown: || Soft breakdown:
+a si osserva essenzialmente in ossidi più sottili di ∼5 nm || is observed essentially in oxides thinner than ∼5 nm
+b aumenta il rumore della corrente di gate || increases the noise of the gate current
+c rende sempre il transistor inutilizzabile || always makes the transistor non-functional
+d ha un’origine comune con l’hard breakdown || has a common origin with hard breakdown
+w Non compromette per forza il transistor: attenzione alla parola “sempre”. || It does not necessarily compromise the transistor: beware of the word “always”.
+@C.18|14.3.2|96|abc
+q Dati TDDB su condensatori di prova di area A_1; area di gate del prodotto A_2 = 1000·A_1; β = 3: || TDDB data on test capacitors of area A_1; product gate area A_2 = 1000·A_1; β = 3:
+a α_{prodotto} = α_{test}/10 || α_{product} = α_{test}/10
+b β_{prodotto} = β_{test} || β_{product} = β_{test}
+c la retta del prodotto sta a tempi più brevi sul plot di Weibull || the product line lies at shorter times on the Weibull plot
+d un’area maggiore dà un tempo al breakdown più lungo || a larger area gives a longer time to breakdown
+w α_2/α_1 = (A_1/A_2)^{1/β} = 1000^{−1/3} = 1/10. Più area, più punti deboli, vita più corta. || α_2/α_1 = (A_1/A_2)^{1/β} = 1000^{−1/3} = 1/10. More area, more weak spots, shorter life.
+@C.19|14.1|89|abc
+q Modelli fisici del TDDB: || TDDB physical models:
+a modello E: il campo agisce sui legami deboli; la corrente è di secondo ordine || E model: the field acts on weak bonds; current is second order
+b AHI: lacune calde iniettate dall’anodo; breakdown a una fluenza critica di lacune || AHI: hot holes injected from the anode; breakdown at a critical hole fluence
+c modello H: gli elettroni energetici liberano H all’anodo, che crea difetti vicino al catodo || H model: energetic electrons release H at the anode, which creates defects near the cathode
+d a bassa tensione i tre modelli danno la stessa vita estrapolata || at low voltage the three models give the same extrapolated lifetime
+w A bassa tensione le proiezioni sono molto diverse: per questo la scelta del modello conta. || At low voltage the projections are very different: that is why the choice of model matters.
+@C.20|14.2|93|abc
+q Modello di percolazione: || Percolation model:
+a il breakdown avviene quando una catena di trappole sovrapposte unisce le due interfacce || breakdown when a chain of overlapping traps connects the two interfaces
+b ossido più sottile ⇒ meno trappole nel percorso ⇒ β minore || thinner oxide ⇒ fewer traps in the path ⇒ smaller β
+c se t_{ox} è minore della dimensione efficace della trappola, ne basta una || if t_{ox} is smaller than the effective trap size, one trap is enough
+d per ossidi sottili N_{BD} dipende molto dalla tensione di stress || for thin oxides N_{BD} depends strongly on the stress voltage
+w Negli ossidi sottili (sotto circa 2,7 nm) N_{BD} non dipende da spessore e tensione. || For thin oxides (below about 2.7 nm) N_{BD} is independent of thickness and voltage.
+@C.21|15.3|107|abcd
+q Lucky electron model e hot carriers: || Lucky electron model and hot carriers:
+a il degrado massimo previsto è a V_{gs} ≈ V_{ds}/2 || maximum degradation predicted at V_{gs} ≈ V_{ds}/2
+b nei dispositivi deep-submicron il caso peggiore si sposta a V_{gs} ≈ V_{ds} || in deep-submicron devices the worst case moves to V_{gs} ≈ V_{ds}
+c non prevede generazione di N_{it} sotto V_{ds} ≈ 3,7 V, smentito dagli esperimenti || it predicts no N_{it} generation below V_{ds} ≈ 3.7 V, contradicted by experiments
+d I_{sub} è un indicatore del degrado perché I_{sub}/I_d segue il campo laterale massimo || I_{sub} is a monitor of degradation because I_{sub}/I_d follows the maximum lateral field
+w Tutte corrette. Il LEM resta lo standard, ma nei dispositivi moderni conta anche lo scattering elettrone-elettrone, che sposta il caso peggiore a V_{gs} = V_{ds}. || All correct. The LEM is still the standard, but in modern devices electron-electron scattering also matters and moves the worst case to V_{gs} = V_{ds}.
+@C.22|15.7|111|abd
+q Contromisure e cinetica degli hot carriers: || Hot-carrier countermeasures and kinetics:
+a l’LDD riduce il campo laterale di picco vicino al drain || LDD reduces the peak lateral field near the drain
+b sostituire H con deuterio migliora la robustezza || replacing H with deuterium improves HC robustness
+c il degrado aumenta con la temperatura || HC degradation increases with temperature
+d il degrado AC è la somma di contributi DC quasi statici || AC degradation is the sum of quasi-static DC contributions
+w Ad alta T il danno da hot carriers diminuisce, perché aumentano gli urti con i fononi. || At high T hot-carrier damage decreases, because phonon scattering increases.
+@C.23|15.6|111|abd
+q Dopo uno stress da hot carriers: || After hot-carrier stress:
+a in un nMOS, stati d’interfaccia negativi e carica intrappolata positiva si compensano in parte su V_{th} || in an nMOS, negative interface states and positive trapped charge partially compensate on V_{th}
+b in un pMOS i due effetti si sommano || in a pMOS the two effects add
+c le curve I_{ds}–V_{ds} forward e reverse restano identiche || the forward and reverse I_{ds}–V_{ds} curves remain identical
+d poiché τ = C·exp(B/V_d), un piccolo aumento di V_d riduce la vita di ordini di grandezza || since τ = C·exp(B/V_d), a small increase of V_d reduces the lifetime by orders of magnitude
+w Il danno è localizzato vicino al drain, quindi le curve forward e reverse diventano asimmetriche. || Damage is localised near the drain, so the forward and reverse curves become asymmetric.
+@C.24|16.4|119|abd
+q NBTI: || NBTI:
+a le misure con interruzioni dello stress sottostimano il degrado || measurements with stress interruptions underestimate the degradation
+b l’esponente apparente della legge di potenza cresce con il ritardo di misura || the apparent power-law exponent grows with the measurement delay
+c la nitridazione dell’ossido di gate riduce l’NBTI || nitridation of the gate oxide reduces NBTI
+d una E_a bassa (0,1–0,2 eV) significa che conta anche a temperature moderate || a low E_a (0.1–0.2 eV) means it matters even at moderate temperature
+w La nitridazione lo peggiora: E_a = 0,1 eV contro 0,2 eV del SiO_2. || Nitridation makes it worse: E_a = 0.1 eV against 0.2 eV for SiO_2.
+@C.25|16.5|121|ab
+q Quali dipendono dalla corrente che attraversa l’ossido di gate? || Which depend(s) on the current flowing through the gate oxide?
+a TDDB secondo l’anode hole injection || TDDB according to anode hole injection
+b TDDB secondo il modello del rilascio di idrogeno || TDDB according to the hydrogen release model
+c NBTI secondo il modello reazione-diffusione || NBTI according to reaction–diffusion
+d TDDB secondo il modello E (principalmente) || TDDB according to the E model (primarily)
+w AHI e rilascio di H dipendono dai portatori. L’NBTI non dipende dalla corrente di gate, e nel modello E comanda il campo: la corrente è di secondo ordine. || AHI and H release are carrier-driven. NBTI does not depend on the gate-oxide current, and the E model is field-driven: current is second order.
+@C.26|17.5.4|133|abd
+q Dose totale ionizzante nei dispositivi MOS: || Total ionising dose in MOS devices:
+a ∆V_{ot} ∝ t_{ox}^2, quindi gli ossidi di gate sottili sono più tolleranti || ∆V_{ot} ∝ t_{ox}^2, so thin gate oxides are more tolerant
+b nei CMOS moderni il problema TID principale è l’ossido di isolamento (transistor di bordo) || in modern CMOS the main TID problem is the isolation oxide (edge transistors)
+c i MOSFET mostrano maggiore sensibilità a basso rateo di dose (ELDRS) || MOSFETs show enhanced low dose rate sensitivity (ELDRS)
+d negli nMOS le trappole d’interfaccia possono compensare la carica nell’ossido (rebound) || in nMOS, interface traps can compensate oxide charge (rebound)
+w L’ELDRS è un effetto dei bipolari; i MOSFET non hanno veri effetti del rateo di dose. || ELDRS is a bipolar effect; MOSFETs show no true dose-rate effects.
+@C.27|17.5.1|131|ac
+q Dopo un impulso di radiazione in un ossido: || After a radiation pulse in an oxide:
+a la resa di carica (charge yield) aumenta con il campo elettrico || the charge yield increases with the electric field
+b la resa di carica aumenta con il LET || the charge yield increases with the LET
+c gli elettroni escono in ps, le lacune si muovono lentamente || electrons are swept out in ps, holes move slowly
+d le trappole d’interfaccia si ricuociono facilmente a temperatura ambiente || interface traps anneal readily at room temperature
+w Con LET alto le coppie sono più dense e ricombinano di più: la resa cala. Le trappole d’interfaccia non si ricuociono a temperatura ambiente. || At high LET the pairs are denser and recombine more: the yield drops. Interface traps do not anneal at room temperature.
+@C.28|17.7|138|abc
+q Danno da spostamento: || Displacement damage:
+a BJT e celle solari sono sensibili || BJTs and solar cells are sensitive
+b non è significativo nei MOSFET || it is not significant in MOSFETs
+c riduce il guadagno dei BJT per ricombinazione in base || it reduces the BJT gain via recombination in the base
+d scala con il LET della particella || it scales with the LET of the particle
+w In prima approssimazione scala con il NIEL (energia persa in modo non ionizzante), non con il LET. || To first order it scales with NIEL (energy lost in a non-ionising way), not with LET.
+@C.29|18.3|142|abc
+q Sezione d’urto SEE: || SEE cross section:
+a σ = N_{SEE}/Φ, misurata in cm^2 || σ = N_{SEE}/Φ, measured in cm^2
+b inclinare il fascio di 60° raddoppia il LET efficace (volume sensibile sottile) || tilting the beam by 60° doubles the effective LET (thin sensitive volume)
+c L_{th} < 15 MeV·cm^2/mg implica sensibilità ai protoni || L_{th} < 15 MeV·cm^2/mg implies sensitivity to protons
+d con zero eventi si disegna σ = 0 || with zero events, σ = 0 is plotted
+w 1/cos 60° = 2. Con zero eventi si riporta 1/Φ come limite superiore (simbolo vuoto o freccia). || 1/cos 60° = 2. With zero events one plots 1/Φ as an upper limit (open symbol or arrow).
+@C.30|18.4|145|bcd
+q Con lo scaling della tecnologia: || With technology scaling:
+a il SER per bit aumenta molto a ogni nodo || the SER per bit increases strongly at each node
+b gli upset su più celle diventano più probabili || multiple cell upsets become more likely
+c i SET diventano più importanti, soprattutto ad alta frequenza || SETs become more important, especially at high frequency
+d la carica critica diminuisce || the critical charge decreases
+w Il SER per bit non aumenta: cala a partire dai 130 nm. || The SER per bit does not increase: it decreases from 130 nm on.
+@C.31|19.1.6|154|abc
+q Elettromigrazione: || Electromigration:
+a n ≈ 2 nella legge di Black quando domina la nucleazione (senza barriera ridondante) || n ≈ 2 in Black’s law when failure is nucleation-dominated (no redundant barrier)
+b nessun guasto sotto la lunghezza di Blech || no failures below the Blech length
+c grani più piccoli aumentano la probabilità di elettromigrazione || smaller grains increase the electromigration probability
+d i tempi di guasto sono una Weibull con β < 1 || failure times are Weibull with β < 1
+w I tempi di guasto da elettromigrazione sono lognormali. || Electromigration failure times are lognormal.
+@C.32|19.2.3|156|abd
+q Stress migration, MTTF = C(T_0 − T)^{−N}·exp(Q/k_BT): || Stress migration, MTTF = C(T_0 − T)^{−N}·exp(Q/k_BT):
+a l’MTTF è infinito a T = T_0 || MTTF is infinite at T = T_0
+b l’MTTF è infinito per T → 0 K || MTTF is infinite for T → 0 K
+c è causata dalla densità di corrente || it is driven by current density
+d qualche % di Cu nell’Al la riduce || a few % of Cu in Al reduces it
+w La causano i gradienti di stress meccanico, non la corrente. A T_0 non c’è stress, a 0 K non c’è diffusione. || It is driven by mechanical stress gradients, not by current. At T_0 there is no stress, at 0 K there is no diffusion.
+@C.33|20.5|161|abd
+q ESD: || ESD:
+a il CDM ha il tempo di salita più breve e la corrente di picco più alta || CDM has the shortest rise time and the highest peak current
+b l’HBM a 2 kV dà un picco di circa 1,3 A || HBM at 2 kV gives a peak of about 1.3 A
+c una buona protezione ha tensione di holding sotto V_{DD} + 10% || a good protection has holding voltage below V_{DD} + 10%
+d l’ESD è un sottoinsieme dell’EOS || ESD is a subset of EOS
+w Con la tensione di holding sotto V_{DD} + 10% la protezione può innescarsi da sola in uso normale. 2 kV/1,5 kΩ ≈ 1,3 A. || With the holding voltage below V_{DD} + 10% the protection can trigger by itself in normal operation. 2 kV/1.5 kΩ ≈ 1.3 A.
+@C.34|21.2|167|abd
+q Package e condensatori: || Package and capacitors:
+a 16 pin identici in parallelo: resistenza termica R_{pin}/16 || 16 identical pins in parallel: thermal resistance R_{pin}/16
+b un elettrolitico da 2000 h a 85 °C dura circa 16 000 h a 55 °C || an electrolytic rated 2000 h at 85 °C lasts about 16 000 h at 55 °C
+c un singolo evento di tensione inversa è innocuo per un elettrolitico || a single reverse-voltage event is harmless for an electrolytic
+d la purple plague aumenta la resistenza dei contatti Au–Al || purple plague increases Au–Al contact resistance
+w Da 85 a 55 °C ci sono tre passi da 10 °C: 2000·2^3 = 16 000 h (pagina 178). Una sola tensione inversa causa un danno permanente. || From 85 to 55 °C there are three 10 °C steps: 2000·2^3 = 16 000 h (page 178). A single reverse-voltage event causes permanent damage.
+@C.35|22.6|175|abd
+q Modelli di guasto: || Fault models:
+a un bridging resistivo si può rilevare con I_{DDQ} || a resistive bridge can be detected by I_{DDQ}
+b un transistor stuck-on crea un percorso statico V_{DD}–GND || a transistor stuck-on creates a static V_{DD}–GND path
+c due linee accoppiate che commutano nella stessa direzione rallentano || two coupled lines switching in the same direction are slowed down
+d un hard breakdown dell’ossido a volte si modella come stuck-at || an oxide hard breakdown can sometimes be modelled as stuck-at
+w Nella stessa direzione le transizioni sono accelerate; in direzioni opposte ritardano. || In the same direction transitions are sped up; in opposite directions they are delayed.
+@C.36|24.5|183|abd
+q MIL-HDBK-217: || MIL-HDBK-217:
+a assume un tasso di guasto costante || assumes a constant failure rate
+b assume componenti in serie || assumes components in series
+c è adatta a prevedere l’usura da NBTI dei CMOS nanometrici || is well suited to predict NBTI wear-out of nanoscale CMOS
+d il parts count richiede meno informazioni della part stress analysis || parts count needs less information than part stress analysis
+w Con λ costante e soli modelli empirici sulla temperatura non può descrivere i meccanismi di usura. || With constant λ and only empirical temperature models it cannot describe wear-out mechanisms.

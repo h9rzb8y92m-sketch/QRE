@@ -1,0 +1,435 @@
+@16.1|17.5.4|133
+q Dose totale ionizzante (TID):
+a è un effetto cumulativo
+b ∆V_{ot} ∝ t_{ox}^2, quindi gli ossidi di gate sottili sono più resistenti
+c nei CMOS moderni il problema principale sono gli ossidi di isolamento (STI) e i transistor di bordo
+w Gli ossidi ultrasottili vanno ancora meglio, perché la carica viene neutralizzata in fretta.
+@16.2|17.6.1|135
+q ELDRS (Enhanced Low Dose Rate Sensitivity):
+a i transistor bipolari degradano di più a basso rateo di dose
+b è un vero effetto del rateo di dose
+c è l’effetto dominante negli ossidi di gate dei MOSFET
+w I MOS non mostrano veri effetti del rateo di dose. L’ELDRS è dei bipolari e si spiega per esempio con il modello della carica spaziale.
+@16.3|17.7|137
+q Danno da spostamento (displacement damage):
+a conta per BJT e celle solari, non per i MOSFET
+b scala con il NIEL
+c è causato soprattutto dalla ionizzazione
+w Nasce da interazioni non ionizzanti con i nuclei, che creano coppie di Frenkel (vacanza + interstiziale).
+@16.4|17.2.3|126
+q Le fasce di Van Allen:
+a la fascia esterna è fatta soprattutto di elettroni
+b la fascia interna contiene elettroni e protoni
+c la fascia esterna è fatta soprattutto di ioni pesanti
+w Sono particelle cariche intrappolate dal campo magnetico terrestre: elettroni fuori, elettroni e protoni dentro.
+v They are charged particles trapped by the Earth’s magnetic field: electrons in the outer belt, electrons and protons in the inner one.
+@16.5|17.2.3|126
+q L’anomalia del Sud Atlantico (SAA):
+a è la zona dove le fasce di radiazione sono più vicine alla Terra
+b è la zona dove avviene la maggior parte degli errori nei satelliti in orbita bassa
+c è causata dall’inclinazione e dallo scostamento dell’asse magnetico
+w L’asse magnetico è inclinato di 11° e spostato di circa 500 km dal centro della Terra.
+@16.6|17.2.1|126
+q Raggi cosmici galattici:
+a sono in gran parte protoni
+b sono anticorrelati con l’attività solare
+c si schermano facilmente
+w Le energie arrivano a 10^{11} GeV: in pratica è impossibile schermarli.
+@16.7|17.4|129
+q L’energia necessaria per creare una coppia elettrone-lacuna è:
+a 3,6 eV nel Si e 17 eV nel SiO_2
+b 1,1 eV nel Si
+c 17 eV nel Si
+w 1,1 eV è il gap del silicio: ionizzare costa di più, perché parte dell’energia va in altri processi.
+v 1.1 eV is the silicon gap: ionising costs more, because part of the energy goes into other processes.
+@16.8|17.3.1|128
+q Radiazione terrestre (al livello del mare):
+a i neutroni sono la preoccupazione principale
+b i neutroni termici interagiscono con il ^{10}B
+c i muoni sono ancora più abbondanti dei neutroni
+w Il ^{10}B cattura un neutrone termico e si divide in una particella α e un nucleo di Li, entrambi ionizzanti.
+v ^{10}B captures a thermal neutron and splits into an α particle and a Li nucleus, both ionising.
+@16.9|17.5.2|132
+q Evoluzione nel tempo del danno TID negli ossidi MOS:
+a le lacune intrappolate si riducono nel tempo (a temperatura ambiente domina il tunneling)
+b le trappole d’interfaccia si ricuociono a temperatura ambiente
+c gli elettroni sopravvissuti escono dall’ossido in ~ps
+w Le trappole d’interfaccia non si ricuociono a temperatura ambiente e continuano a crescere per migliaia di secondi.
+@16.10|17.6.2|137
+q Componenti rad-hard e COTS:
+a i rad-hard hanno prestazioni inferiori e costi di sviluppo molto alti
+b i COTS hanno prestazioni allo stato dell’arte
+c i COTS sono sempre tolleranti alla radiazione
+w I COTS sono componenti commerciali: la soglia di guasto varia molto da pezzo a pezzo.
+v COTS are commercial parts: their failure threshold varies a lot from part to part.
+@17.1|18.7|150
+q Indica quali affermazioni sul latch-up sono corrette:
+a può essere generato da una singola particella ionizzante
+b è dovuto al breakdown dell’ossido di gate
+c dipende dal drogaggio
+d nessuna delle precedenti
+w Il Single Event Latch-up è innescato dalla corrente che uno ione induce nella well. Si accende la struttura parassita pnpn: conta il guadagno dei due BJT e la resistenza di well e substrato, fissati dal drogaggio. L’ossido non c’entra.
+@17.2|18.3|142
+q Sezione d’urto (cross section) SEE:
+a σ = numero di eventi / fluenza
+b si misura in cm^2
+c se L_{th} < 15 MeV·cm^2/mg il dispositivo è sensibile anche ai protoni
+w σ in funzione del LET ha una soglia e una saturazione, e si interpola con una Weibull.
+@17.3|18.2.1|141
+q Single Event Upset in una SRAM:
+a avviene se la carica raccolta supera la carica critica
+b il nodo sensibile è il drain dell’nMOS spento (OFF)
+c la carica critica aumenta con lo scaling
+w La carica critica diminuisce con lo scaling e diventano più probabili gli upset multipli.
+@17.4|18.5|146
+q Quali meccanismi possono impedire che un Single Event Transient venga memorizzato?
+a mascheramento logico
+b mascheramento elettrico (attenuazione)
+c una frequenza di clock più alta
+w Una frequenza più alta rende più facile catturare il transitorio: il mascheramento temporale si riduce.
+@17.5|18.1|140
+q Fra gli effetti distruttivi da evento singolo ci sono:
+a Single Event Gate Rupture
+b Single Event Burnout
+c Single Event Upset
+w Il SEU non è distruttivo (soft error). Latch-up e snapback possono esserlo.
+@17.6|18.2|140
+q Raccolta di carica dopo l’impatto di uno ione in una giunzione in inversa:
+a la raccolta immediata per drift e funnel è molto rapida
+b la diffusione è un processo più lento
+c la diffusione è la fase più rapida
+w Le tre fasi sono innesco, drift/funnel (10^{−12}–10^{−11} s) e diffusione.
+@17.7|18.3.4|144
+q Per uno ione che colpisce con angolo θ (volume sensibile sottile), il LET efficace è:
+a LET/cos θ
+b LET·cos θ
+c LET, indipendente da θ
+w Il percorso nel volume sensibile si allunga di 1/cos θ. La fluenza efficace è invece Φ·cos θ.
+@17.8|18.6.2|149
+q Mitigazione dei soft error:
+a Triple Modular Redundancy con votatore
+b flip-flop resistenti alla radiazione
+c la schermatura è la soluzione pratica
+w La schermatura non è praticabile: servirebbe troppo cemento.
+@17.9|18.6|148
+q In un microprocessore, un bit con architectural vulnerability factor (AVF) ≈ 0 è:
+a il branch predictor
+b il program counter
+w Se il branch predictor sbaglia si perde solo tempo. Il program counter ha AVF ≈ 100%. SER_{circuito} = Σ SER_i·AVF_i·TVF_i.
+v If the branch predictor is wrong you only lose time. The program counter has AVF ≈ 100%. SER_{circuit} = Σ SER_i·AVF_i·TVF_i.
+@17.10|18.7|150
+q Protezione contro il latch-up:
+a guard ring
+b strati epitassiali e SOI
+c aumentare la resistenza di well e substrato
+w Bisogna ridurre le resistenze e il guadagno dei BJT (base più lunga, più contatti).
+@18.1|19.1.6|154
+q Un guasto da elettromigrazione sarà probabilmente descritto da quale distribuzione di probabilità?
+a esponenziale
+b Weibull
+c lognormale
+w È un degrado graduale per diffusione (trasporto di massa): i dati si allineano su un plot lognormale.
+@18.2|19.1|152
+q L’elettromigrazione è un trasporto di massa causato da:
+a scambio di quantità di moto fra elettroni e atomi di metallo (vento elettronico)
+b soli gradienti termici
+c gradienti di stress meccanico
+w I gradienti di stress meccanico causano la stress migration.
+@18.3|19.1|152
+q Perché i cavi di casa non si guastano per elettromigrazione?
+a la densità di corrente è limitata dal riscaldamento Joule a ~10^4 A/cm^2
+b le linee degli IC smaltiscono bene il calore, quindi arrivano a ~10^6 A/cm^2
+c il rame è immune all’elettromigrazione
+w Anche i semiconduttori non ne soffrono, perché le densità di corrente sono molto più basse.
+@18.4|19.1.4|154
+q Materiali ed elettromigrazione:
+a aggiungere < 5% di Cu all’Al migliora la vita di ~50 volte
+b a pari affidabilità il Cu porta 5 volte la corrente dell’Al
+c grani più piccoli riducono l’elettromigrazione
+w Grani più piccoli significano più bordi di grano, quindi più elettromigrazione.
+@18.5|19.1.1|153
+q Il moto degli atomi per elettromigrazione diventa un problema:
+a solo dove c’è una divergenza di flusso
+b per esempio in un contatto con il Si
+c solo in linee monocristalline perfette
+w Se entrano tanti atomi quanti ne escono non succede nulla. In un reticolo perfetto il trasferimento di quantità di moto è quasi zero.
+v If as many atoms enter as leave, nothing happens. In a perfect lattice the momentum transfer is practically zero.
+@18.6|19.3|157
+q Corrosione delle metallizzazioni di alluminio:
+a la contaminazione da cloro distrugge l’ossido protettivo
+b l’umidità aiuta i contaminanti a muoversi
+c l’ossido di Al non protegge la superficie
+w L’Al forma un ossido che copre tutta la superficie e ferma la corrosione, finché il Cl non lo attacca.
+@18.7|19.2.4|157
+q La stress migration si può ridurre con:
+a l’aggiunta di qualche % di Cu
+b strati di shunt in W o TiN
+c interconnessioni più lunghe
+w Le linee corte sono meno soggette a guasto.
+@19.1|20.5|161
+q Modelli ESD:
+a l’ESD è un sottoinsieme dell’EOS
+b HBM: ~100 pF, ~1,5 kΩ, ~150 ns
+c CDM ha il tempo di salita più rapido (< 0,5 ns) e la corrente di picco più alta (7–10 A)
+w Livelli minimi di protezione: HBM 2 kV (1,3 A), MM 100 V (1,8 A), CDM 7 A.
+@19.2|20.2.1|159
+q Materiali per il controllo dell’elettricità statica:
+a sono preferiti i dissipativi (10^5–10^{12} Ω/sq)
+b gli isolanti sono accettabili sul posto di lavoro
+c i conduttivi hanno il rischio minore
+w Conduttivi (< 10^5 Ω/sq) e isolanti (> 10^{12} Ω/sq) hanno entrambi un alto rischio ESD.
+@19.3|20.1|158
+q La frazione di guasti dei componenti attribuita a ESD ed EOS è stimata in circa:
+a 25%
+b 2%
+c 75%
+w Un guasto su quattro: per molte aziende è stato un meccanismo predominante.
+v One failure in four: for many companies it has been a predominant mechanism.
+@19.4|20.2|158
+q Una persona sente una scarica solo sopra circa 3000 V. I componenti si possono danneggiare con:
+a 100 V o meno
+b solo sopra 3000 V
+c solo sopra 15 kV
+w Si può quindi danneggiare un componente senza accorgersene.
+v So a component can be damaged without anyone noticing.
+@19.5|20.3|159
+q Un difetto ESD latente:
+a lascia il componente indebolito, ma supera l’ispezione
+b viene sempre rilevato dall’ispezione
+c non può verificarsi nei CMOS
+w L’ispezione può rilevare solo i guasti catastrofici.
+@19.6|20.5|161
+q Il Machine Model (MM):
+a simula il contatto con apparecchiature e zoccoli vuoti
+b è stato sviluppato in Giappone
+c è molto sensibile ai parassiti
+w La corrente di picco è 3,5 A a 200 V.
+@19.7|20.4|160
+q Una struttura di protezione ESD on-chip dovrebbe:
+a essere trasparente al segnale d’ingresso normale
+b avere bassa impedenza durante la scarica
+c accendersi in fretta (< 1 ns)
+d avere alta capacità
+w Deve avere capacità e area minime.
+@19.8|20.6.4|163
+q Una protezione con nMOS a gate a massa (GGNMOS):
+a sotto ESD lavora come npn parassita (drain = collettore, substrato = base, source = emettitore)
+b mostra snapback
+c funziona solo per stress negativi
+w Per gli stress negativi conduce il diodo di substrato; per quelli positivi lavora il bipolare in snapback.
+v For negative stress the substrate diode conducts; for positive stress the bipolar works in snapback.
+@19.9|20.6.3|163
+q Una buona finestra di progetto ESD richiede che la protezione si inneschi:
+a sopra V_{DD} + 10% e sotto la tensione che danneggia il core
+b sotto V_{DD}
+c sopra la tensione di breakdown dell’ossido di gate
+w Se scatta sotto V_{DD} può innescarsi da sola. Se scatta sopra il danno del core è inutile.
+@20.1|21.4.4|170
+q Le giunzioni Au–Al possono soffrire di:
+a purple plague
+b tin whiskers
+c ossidazione rapida
+w La purple plague sono composti intermetallici Au–Al che crescono in lunghi stoccaggi ad alta temperatura: la resistenza di contatto aumenta fino alla rottura del bond.
+@20.2|21.4.5|170
+q Tin whiskers:
+a sono legati allo stress compressivo nella finitura di stagno
+b possono cortocircuitare pin adiacenti
+c si formano solo ad alta umidità
+w Si formano in quasi ogni ambiente, anche nello spazio (T e RH basse).
+@20.3|21.4.2|169
+q Il guasto “popcorn” nei package plastici è:
+a una frattura udibile all’interfaccia fra resina e leadframe, spesso dovuta all’umidità
+b la crescita di intermetallici Au–Al
+c elettromigrazione nei fili di bonding
+w È un guasto d’interfaccia: scarsa adesione e umidità durante uno shock termico.
+@20.4|21.2.1|166
+q Lo scambio di calore per conduzione è descritto da:
+a legge di Fourier q = −kA·dT/dx
+b q = hA(T_i − T_0)
+c equazione di Black
+w q = hA(T_i − T_0) è la convezione. La legge di Black riguarda l’elettromigrazione.
+v q = hA(T_i − T_0) is convection. Black’s equation is about electromigration.
+@20.5|21.2.2|168
+q Il coefficiente di convezione h più alto si ottiene con:
+a vapore in condensazione
+b convezione naturale in aria
+c aria forzata
+w Aria naturale: 5–25 W/m^2K. Vapore in condensazione: 6000–120000 W/m^2K.
+@20.6|21.4.1|168
+q Il danno da fatica nei package si accumula con:
+a cicli termici, comprese le normali accensioni e spegnimenti
+b shock di temperatura
+c stoccaggio a temperatura ambiente costante
+w Serve uno stress ciclico: i coefficienti di espansione diversi deformano i materiali a ogni variazione di temperatura.
+v It takes cyclic stress: different expansion coefficients deform the materials at every temperature change.
+@20.7|21.4.3|170
+q La crescita dei composti intermetallici è ben modellata da:
+a Arrhenius
+b Coffin-Manson
+c Basquin
+w È una reazione termicamente attivata. Coffin-Manson e Basquin riguardano la fatica.
+v It is a thermally activated reaction. Coffin-Manson and Basquin are about fatigue.
+@20.8|21.4.2|169
+q Il sollevamento dei fili di bonding per cicli termici è stato risolto:
+a aggiungendo impurità del Gruppo II ai fili di Au
+b evitando rivestimenti in silicone ad alto TCE
+c usando grani più grandi nel filo
+w Con grani grandi il filo si rompe più facilmente sopra la pallina (ball).
+@21.1|22.6|175
+q Due linee accoppiate capacitivamente commutano entrambe, in direzioni opposte. L’effetto di crosstalk è:
+a transizioni ritardate
+b transizioni anticipate
+c nessun effetto
+w Nella stessa direzione le transizioni sono anticipate. Se commuta una sola linea, la sua transizione ritarda e l’altra ha un glitch.
+@21.2|22.2|173
+q Il modello di guasto stuck-at:
+a fa comportare un nodo come se fosse fisso a 0 o a 1 logico
+b considera l’effetto dei difetti, non il difetto fisico
+c descrive l’accoppiamento capacitivo
+w L’accoppiamento capacitivo è il modello di crosstalk.
+@21.3|22.2|173
+q La prova tradizionale di un IC per un guasto stuck-at richiede di:
+a attivare il guasto
+b propagarne l’effetto a un’uscita primaria
+c confrontare le uscite con i valori attesi senza guasto
+w Attivazione, propagazione, confronto: servono tutti e tre i passi, altrimenti il guasto resta nascosto.
+v Activation, propagation, comparison: all three steps are needed, otherwise the fault stays hidden.
+@21.4|22.3|174
+q I guasti di bridging resistivo e di transistor stuck-on si possono rilevare con:
+a prova I_{DDQ} (corrente statica)
+b verifica se la tensione d’uscita intermedia cade dal lato sbagliato della soglia logica della porta a valle
+c una singola misura di tensione DC su V_{DD}
+w Creano un percorso fra alimentazione e massa: cresce la corrente statica e l’uscita assume una tensione intermedia.
+v They create a path between supply and ground: the static current grows and the output takes an intermediate voltage.
+@21.5|22.5|174
+q Fra i modelli di guasto di ritardo (delay fault) ci sono:
+a gate delay (transition fault)
+b path delay
+c stuck-at
+w Il gate delay riguarda i fronti di una singola porta, il path delay un intero percorso. Lo stuck-at è un modello statico.
+v Gate delay is about the edges of a single gate, path delay about a whole path. Stuck-at is a static model.
+@21.6|22.7|176
+q Reti di clock (caso di studio Itanium):
+a il clock è la rete numero 1 per probabilità di guasto da bridging
+b un bridging verso V_{CC} può cambiare il duty cycle
+c le reti di clock non possono essere colpite da bridging
+w Il clock si estende su tutto il chip, quindi è il più esposto. Un bridging da 50 Ω verso V_{CC} altera il duty cycle.
+v The clock spreads over the whole chip, so it is the most exposed net. A 50 Ω bridge to V_{CC} changes the duty cycle.
+@21.7|22.6|175
+q Il crosstalk si può ridurre con:
+a ripetitori (repeater)
+b maggiore distanza fra le linee o schermi
+c minore distanza fra le linee
+w Più le linee sono vicine, maggiore è la capacità mutua C_{12}.
+v The closer the lines, the larger the mutual capacitance C_{12}.
+@21.8|22.1|172
+q Il collaudo (testing) dovrebbe:
+a coprire tutti i guasti
+b minimizzare il tempo di prova (l’ATE costa ~4,5 centesimi di dollaro al secondo)
+c essere eseguito anche alla massima velocità
+w Si fa su tutti i chip prodotti: ogni secondo in più si paga su ogni pezzo.
+v It is done on every manufactured chip: every extra second is paid on every part.
+@22.1|23.2.2|179
+q Indica quali affermazioni sul degrado dei condensatori sono corrette:
+a i processi di carica e scarica non alterano i parametri dei condensatori elettrolitici
+b i condensatori ceramici sono in genere meno affidabili di quelli elettrolitici
+c nessuna delle precedenti
+w Carica e scarica ispessiscono lo strato dielettrico e cambiano la capacità. I tassi di guasto base dei ceramici sono molto più bassi di quelli degli elettrolitici.
+@22.2|23.1|177
+q Condensatori elettrolitici:
+a sono polarizzati
+b hanno la massima densità di capacità
+c usano un elettrolita come catodo
+w L’anodo è reso ruvido per aumentare l’area e l’ossido è molto sottile.
+@22.3|23.4|180
+q Condensatori a film metallizzato:
+a sono auto-riparanti (self-healing): un cortocircuito fra gli elettrodi può essere vaporizzato
+b si guastano soprattutto in cortocircuito
+c non reggono impulsi di corrente
+w Dopo le auto-riparazioni tendono al circuito aperto o alla perdita di capacità.
+@22.4|23.3|180
+q Invecchiamento dei condensatori ceramici:
+a nei ferroelettrici (classe 2) la capacità diminuisce nel tempo
+b i paraelettrici (classe 1) invecchiano molto meno
+c la classe 1 ha la massima efficienza volumetrica
+w La maggiore efficienza volumetrica è della classe 2 (ferroelettrica).
+@22.5|23.2.4|179
+q La “capacitor plague” (1999–2007):
+a fu causata da un elettrolita formulato male (pH), con corrosione e gas
+b mostrava leakage alto e fluttuante e capacità fino al doppio del nominale
+c colpì solo i condensatori ceramici
+w Riguardò gli elettrolitici in alluminio: mancavano gli ingredienti per mantenere il pH, e l’ambiente alcalino portava a corrosione, gas ed esplosioni.
+v It hit aluminium electrolytics: the ingredients to keep the pH were missing, and the alkaline environment led to corrosion, gas and explosions.
+@22.6|23.3|180
+q Il breakdown dielettrico nei condensatori ceramici dopo lo screening è ben descritto da:
+a Weibull
+b lognormale
+c esponenziale
+w Il breakdown è un problema di anello più debole.
+@22.7|23.2.2|178
+q Un transitorio di tensione oltre la tensione di formazione, o inverso, su un condensatore elettrolitico:
+a può causare un danno permanente anche se applicato una sola volta
+b è innocuo se breve
+c conta solo per i condensatori ceramici
+w Basta un singolo evento, per esempio da un carico induttivo.
+v A single event is enough, for example from an inductive load.
+@22.8|23.2.2|178
+q I condensatori elettrolitici a liquido arrivano a fine vita perché:
+a l’elettrolita evapora, quindi la capacità cala e l’ESR sale
+b il dielettrico va sempre in cortocircuito
+c i terminali si corrodono per primi
+w Il criterio di fine vita è una variazione dei parametri di circa il 20%.
+@23.1|24.5|183
+q La MIL-HDBK-217 assume:
+a componenti indipendenti
+b componenti in serie
+c tasso di guasto costante (esponenziale)
+d usura descritta da una Weibull
+w È anche uno dei suoi limiti: λ costante, e solo la temperatura modellata, in modo empirico.
+@23.2|24.5|183
+q Parts count e part stress analysis:
+a il parts count si usa all’inizio del progetto per una stima grossolana
+b la part stress analysis richiede informazioni dettagliate sugli stress e si usa nella fase finale
+c il parts count richiede la temperatura esatta di funzionamento di ogni pezzo
+w Parts count: λ = ΣN_i·(λ_G·π_Q)_i. Bastano tipi, quantità e livelli di qualità.
+@23.3|24.4|182
+q Fra le linee guida di design for reliability ci sono:
+a derating
+b raffreddamento
+c protezione ESD
+d protezione dall’umidità
+w La lista comprende anche compatibilità elettromagnetica, scelta dei componenti e progetto del PCB.
+@23.4|24.5.1|183
+q Nella MIL-HDBK-217 il fattore di qualità π_Q dipende da:
+a le condizioni di screening del componente
+b l’ambiente di lavoro
+c gli anni in produzione
+w L’ambiente fissa π_E, gli anni in produzione fissano π_L.
+@23.5|24.5.1|183
+q L’ambiente G_B (ground benign) significa:
+a fisso, con temperatura e umidità controllate, facile da raggiungere
+b installato su un sistema mobile
+c spazio
+w A terra: G_B = 0,5 (controllato), G_F = 2 (fisso), G_M = 4 (mobile).
+v On ground: G_B = 0.5 (controlled), G_F = 2 (fixed), G_M = 4 (mobile).
+@23.6|24.5.3|183
+q Limiti delle previsioni di affidabilità basate sugli handbook:
+a poche informazioni sui meccanismi di guasto
+b ipotesi di tasso di guasto costante
+c modelli empirici che danno peso solo alla temperatura
+d valide solo nelle condizioni in cui sono stati presi i dati
+w In più la tecnologia evolve più in fretta dei database, e il risultato dipende da come si usa lo strumento.
+v Moreover technology evolves faster than the databases, and the result depends on how the tool is used.
+@23.7|24.3|182
+q Per le resine dei PCB, sopra la temperatura di transizione vetrosa T_g:
+a la resina diventa gommosa e l’espansione aumenta, con rischio di delaminazione
+b la resina diventa più dura
+c non cambia nulla
+w Sopra T_g crescono i coefficienti di espansione: se dura a lungo, gli strati si staccano.
+v Above T_g the expansion coefficients increase: if it lasts long, the layers separate.
+@23.8|24.2|181
+q Il tombstoning nella saldatura a rifusione è causato da:
+a forze di bagnatura diverse che sollevano un’estremità del componente
+b giunti di saldatura freddi
+c solo eccesso di flussante
+w Contribuiscono anche metallizzazioni asimmetriche e masse diverse.

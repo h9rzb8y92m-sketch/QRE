@@ -1,0 +1,455 @@
+@2.1|1.3.1|3
+q In generale, la curva del costo totale di un prodotto:
+a Diminuisce sempre quando si aumenta l’affidabilità del prodotto
+b Aumenta sempre quando si aumenta l’affidabilità del prodotto
+c Nessuna delle precedenti
+w Costo totale = costo di progetto e produzione (cresce con l’affidabilità) + costo dei guasti e delle garanzie (cala con l’affidabilità). La somma ha un minimo: non cresce sempre e non cala sempre.
+@2.2|1.6|6
+q Indica quali affermazioni sulla bathtub curve sono corrette:
+a Non è funzione del numero di dispositivi
+b Nella prima fase, la mortalità infantile, non ci sono mai guasti casuali né guasti da usura
+c Mostra la velocità di guasto in funzione del tempo
+d È caratterizzata da quattro fasi distinte
+w La curva rappresenta λ(t), normalizzata ai dispositivi sopravvissuti n_s(t): per questo non dipende da quanti sono. Le fasi sono tre (mortalità infantile, vita utile, usura) e in ognuna sono presenti tutti e tre i tipi di guasto: ne prevale uno.
+@2.3|2.3|11
+q La densità di probabilità di guasto f(t) fornisce:
+a il numero di dispositivi guasti al tempo t
+b integrata nell’intervallo t, t+dt, la probabilità che un dispositivo si guasti in quell’intervallo
+c integrata nell’intervallo t, t+dt, la probabilità che un dispositivo sia guasto al tempo t
+w f(t)dt è la probabilità di guastarsi fra t e t+dt. La probabilità di essere già guasto al tempo t è invece F(t), l’integrale di f da 0 a t.
+@2.4|1.2|1
+q Secondo la ISO 9000:2005, l’affidabilità (reliability) è:
+a il grado con cui un insieme di caratteristiche intrinseche soddisfa i requisiti
+b la capacità di un’entità di svolgere una funzione richiesta, in condizioni date e per un intervallo di tempo dato
+c la capacità di un’entità di essere riportata in uno stato in cui può svolgere la funzione richiesta
+w Tre ingredienti: funzione richiesta, condizioni date, intervallo di tempo. Il grado con cui si soddisfano i requisiti è la qualità; poter essere riportata in funzione è la manutenibilità.
+v Three ingredients: required function, given conditions, time interval. The degree to which requirements are met is quality; being restored to a working state is maintainability.
+@2.5|2.2|8
+q Indica quali affermazioni sono corrette:
+a un guasto (failure) è un evento, un’avaria (fault) è uno stato
+b l’avaria (fault) comprende l’inabilità durante la manutenzione preventiva
+c il modo di guasto (failure mode) è il processo fisico o chimico che porta al guasto
+w Failure = cessazione della capacità (evento). Fault = stato di inabilità, esclusa la manutenzione programmata. Failure mode = l’effetto con cui si osserva il guasto; il processo che lo provoca è il failure mechanism.
+@2.6|2.4|12
+q La differenza fra f(t) e λ(t) è che:
+a λ(t) è normalizzata al numero di dispositivi sopravvissuti, f(t) al numero iniziale
+b λ(t) è normalizzata al numero iniziale di dispositivi
+c per la distribuzione esponenziale coincidono
+w λ = (1/n_s)·dn_f/dt, f = (1/n)·dn_f/dt. Per l’esponenziale f = λe^{−λt}, che non è uguale a λ (lo è solo in t = 0).
+v λ = (1/n_s)·dn_f/dt, f = (1/n)·dn_f/dt. For the exponential f = λe^{−λt}, which is not equal to λ (only at t = 0).
+@2.7|2.4.1|12
+q 1 FIT corrisponde a:
+a 1 guasto ogni 10^9 ore-dispositivo
+b 1 ppm/khr
+c 1 %/khr
+w 1 ppm/khr = 1 guasto su 10^6 pezzi in 10^3 h = 1 su 10^9 ore-dispositivo = 1 FIT. 1 %/khr vale invece 10^4 FIT.
+@2.8|2.6|13
+q Per un oggetto riparabile, la disponibilità (availability) è:
+a MTBF/(MTBF+MTTR)
+b MTTR/(MTBF+MTTR)
+c uguale all’affidabilità R(t)
+w MTBF = tempo medio fra due guasti, MTTR = tempo medio di ripristino. La disponibilità è la frazione di tempo in cui l’oggetto funziona.
+@2.9|2.2|9
+q Dependability è un termine collettivo che comprende:
+a affidabilità
+b manutenibilità
+c logistica di manutenzione
+d sicurezza
+w La dependability descrive la disponibilità e ciò che la influenza: affidabilità, manutenibilità e supporto alla manutenzione. La sicurezza (safety) è definita a parte.
+@2.10|2.4.2|13
+q Il tasso di guasto medio su [0, T] si può approssimare come:
+a F(T)/T
+b f(T)
+c R(T)/T
+w ⟨λ⟩ = (1/T)∫λ dt ≈ n_f(T)/(nT) = F(T)/T, valida quando i guasti sono pochi (n_f ≪ n, quindi n_s ≈ n).
+v ⟨λ⟩ = (1/T)∫λ dt ≈ n_f(T)/(nT) = F(T)/T, valid when few devices have failed (n_f ≪ n, so n_s ≈ n).
+@2.11|1.2|1
+q Secondo la ISO 9000:2005, la qualità è:
+a il grado con cui un insieme di caratteristiche intrinseche soddisfa i requisiti
+b la probabilità di funzionare senza guasti per un tempo dato
+c la capacità di essere mantenuto in efficienza
+w Intrinseche significa non assegnate dall’esterno. Un requisito può essere espresso, implicito o cogente. La probabilità di funzionare per un tempo dato è l’affidabilità.
+@2.12|2.2|8
+q Classificazione dei guasti in base al meccanismo:
+a evento improvviso
+b deriva parametrica
+c intermittente
+w Per meccanismo: evento improvviso oppure deriva parametrica (degrado graduale). Permanente, transitorio e intermittente classificano i guasti per durata.
+v By mechanism: sudden event or parametric drift (gradual degradation). Permanent, transient and intermittent classify failures by duration.
+@2.13|2.3.1|11
+q La distribuzione cumulativa F(t):
+a è non decrescente
+b F(0) = 0
+c tende a 1 per t → ∞
+d può diminuire dopo l’usura
+w È una probabilità cumulata: parte da 0, può solo salire e arriva a 1.
+v It is a cumulative probability: it starts from 0, can only grow and reaches 1.
+@3.1|1.6|6
+q A quale regione della bathtub curve corrisponde un guasto dovuto a una caduta accidentale?
+a Mortalità infantile
+b Vita utile
+c Usura (wear-out)
+w Gli eventi accidentali capitano a caso nel tempo con tasso costante: è la parte piatta della curva, la vita utile.
+@3.2|3.2.2|16
+q La distribuzione esponenziale è adatta per:
+a guasti dovuti a soft error
+b guasti dovuti a disturbi casuali sulle linee di alimentazione
+c guasti prodotti da cadute accidentali
+w Sono tutti eventi casuali e senza memoria (raggi cosmici, disturbi, incidenti): i casi tipici di λ costante.
+@3.3|3.5.1|18
+q La distribuzione di Weibull:
+a non ha alcuna relazione con la distribuzione esponenziale
+b è caratterizzata da un tasso di guasto crescente
+c nessuna delle precedenti
+w Con β = 1 la Weibull è l’esponenziale, quindi una relazione c’è. Il tasso di guasto cresce solo se β > 1: con β < 1 cala e con β = 1 è costante.
+v With β = 1 the Weibull is the exponential, so there is a relation. The failure rate increases only if β > 1: with β < 1 it decreases, with β = 1 it is constant.
+@3.4|3.7|20
+q La distribuzione lognormale:
+a generalizza la distribuzione di Weibull
+b trova ampia applicazione grazie al teorema del limite centrale
+c nessuna delle precedenti
+w Il prodotto di molti fattori casuali indipendenti tende a una lognormale (limite centrale applicato al logaritmo): per questo descrive il degrado graduale moltiplicativo. Non generalizza la Weibull.
+v The product of many independent random factors tends to a lognormal (central limit theorem applied to the logarithm): that is why it models gradual multiplicative degradation. It does not generalise the Weibull.
+@3.5|3.7.2|21
+q Un guasto dovuto al breakdown di un dielettrico sarà probabilmente descritto da quale distribuzione di probabilità?
+a esponenziale
+b Weibull
+c lognormale
+w Il breakdown è un problema di anello debole (weakest link): il primo punto che cede uccide tutto l’ossido. La Weibull lo descrive meglio, soprattutto nelle code.
+@3.6|3.2.1|15
+q In una popolazione esponenziale, la frazione di dispositivi guasti a t = MTTF è:
+a 50%
+b 63%
+c 37%
+w F(1/λ) = 1 − e^{−1} ≈ 0,63. L’MTTF non è la mediana: il tempo mediano è t_m = ln 2/λ ≈ 0,69·MTTF.
+@3.7|3.2.2|16
+q I componenti che seguono la distribuzione esponenziale:
+a non hanno memoria di quanto hanno già lavorato
+b hanno tempo mediano di guasto ≈ 0,69·MTTF
+c sono adatti a descrivere l’usura
+w λ costante significa nessun invecchiamento: per questo non può descrivere il wear-out.
+@3.8|3.5.1|17
+q Una distribuzione di Weibull con β < 1 descrive:
+a un tasso di guasto decrescente (mortalità infantile)
+b un tasso di guasto costante
+c un tasso di guasto crescente (usura)
+w λ(t) ∝ t^{β−1}: con β < 1 cala, con β = 1 è costante, con β > 1 cresce.
+@3.9|3.5.1|18
+q Il parametro di scala α della Weibull (con γ = 0):
+a è il tempo a cui il 63% della popolazione è guasto
+b è il tempo mediano di guasto
+c coincide con l’MTTF quando β = 1
+w F(α) = 1 − e^{−1} = 0,63 per qualsiasi β. MTTF = αΓ(1 + 1/β), che vale α quando β = 1.
+@3.10|3.3|17
+q La distribuzione Gamma:
+a è utile quando serve un certo numero di guasti parziali per il guasto completo (es. sistemi ridondanti)
+b è la distribuzione dell’anello più debole
+c può rappresentare la somma di variabili casuali esponenziali
+w È la somma di esponenziali, utile per i sistemi ridondanti. L’anello più debole è la Weibull.
+v It is the sum of exponentials, useful for redundant systems. The weakest link is the Weibull.
+@3.11|3.6|19
+q Sulla distribuzione normale in affidabilità:
+a ha il problema di estendersi a tempi negativi
+b per il teorema del limite centrale, la somma di molte variabili casuali indipendenti tende a una gaussiana
+c il suo tasso di guasto diminuisce nel tempo
+w Il tasso di guasto della normale cresce nel tempo, quindi descrive l’usura.
+@3.12|3.8|21
+q La distribuzione dei valori estremi di Tipo III (minimo, limitata a sinistra) è:
+a Weibull
+b Gumbel
+c lognormale
+w Il Tipo I è la Gumbel. Il Tipo II sta al Tipo I come la lognormale sta alla normale. Il Tipo III è la Weibull.
+@3.13|3.5.2|18
+q La derivazione della Weibull come “anello debole”:
+a assume che tutto si guasti se si guasta una qualsiasi parte dL
+b assume che il degrado cresca per passi casuali moltiplicativi
+c giustifica il suo uso per il breakdown dei dielettrici
+w Si moltiplicano le probabilità che ogni segmento dL regga: ne esce una Weibull. I passi casuali moltiplicativi sono la derivazione della lognormale.
+v You multiply the probabilities that every segment dL holds: the result is a Weibull. Multiplicative random steps are the derivation of the lognormal.
+@3.14|3.7.2|21
+q Lognormale e Weibull a confronto:
+a lognormale: degrado graduale (diffusione, corrosione, reazioni chimiche)
+b Weibull: anello debole (breakdown dei dielettrici, guasti dei condensatori)
+c la lognormale è una distribuzione dei valori estremi in ln(x)
+w È la Weibull la distribuzione dei valori estremi in ln(x).
+@3.15|3.4|17
+q La distribuzione χ²:
+a è la somma dei quadrati di n variabili normali standard indipendenti
+b si usa per i test di adattamento (goodness of fit) e per gli intervalli di confidenza
+c è un caso particolare della distribuzione Gamma
+w È la Gamma con λ = 1/2 e α = n/2, dove n sono i gradi di libertà.
+v It is the Gamma with λ = 1/2 and α = n/2, where n is the number of degrees of freedom.
+@4.1|4.5|28
+q In un probability plot di Weibull, il parametro di forma β si ricava da:
+a la pendenza della retta interpolante
+b l’intercetta della retta interpolante
+c il tempo a cui F = 63,2%
+w L’intercetta vale −β ln α. Il tempo a F = 63,2% dà α.
+@4.2|4.2|23
+q In una prova di affidabilità troncata a numero di guasti:
+a la prova si ferma all’r-esimo guasto
+b la prova si ferma a un tempo T prefissato
+c tutte le unità devono guastarsi
+w Fermarsi al tempo T è il troncamento a tempo. Se si guastano tutte le unità i dati sono completi.
+@4.3|4.1|23
+q Fra i guasti non rilevanti (da escludere dall’analisi) ci sono:
+a sovraccarico
+b installazione scorretta
+c guasti dovuti al meccanismo sotto prova
+w La UNI 8000 esclude anche la manipolazione scorretta e gli errori sistematici già rimossi. I guasti del meccanismo sotto prova sono proprio quelli da contare.
+v UNI 8000 also excludes incorrect handling and systematic errors that have been removed. Failures of the mechanism under test are exactly the ones to count.
+@4.4|4.4|25
+q In un probability plot esponenziale:
+a x = t e y = ln[1/(1−F)]
+b x = ln t e y = ln ln[1/(1−F)]
+c la pendenza della retta è λ
+w Da 1 − F = e^{−λt} segue ln[1/(1−F)] = λt: una retta per l’origine di pendenza λ. Con ln t e il doppio logaritmo si ha invece il plot di Weibull.
+v From 1 − F = e^{−λt} it follows that ln[1/(1−F)] = λt: a line through the origin with slope λ. With ln t and the double logarithm you get the Weibull plot.
+@4.5|4.1|23
+q Prove di affidabilità eseguite durante la produzione:
+a qualifica del lotto
+b screening
+c qualifica del prodotto
+w La qualifica del prodotto (e la stima dell’affidabilità) si fa in fase di progetto.
+@4.6|4.1|23
+q Le prove di screening:
+a applicano stress inferiori ai limiti di resistenza dei componenti standard, sul 100% dei pezzi
+b applicano stress superiori ai limiti di resistenza su un campione
+c sono distruttive
+w Screening: sotto i limiti, sul 100% dei pezzi. Prove non distruttive: vicino ai limiti. Prove distruttive: oltre i limiti.
+v Screening: below the limits, on 100% of the parts. Non-destructive tests: close to the limits. Destructive tests: above the limits.
+@5.1|5.4|33
+q I rank al 5% e al 95%:
+a danno un limite inferiore e uno superiore al vero F(t_i)
+b sostituiscono la stima di massima verosimiglianza
+c si usano per disegnare le bande di confidenza sul probability plot
+w Vengono dalla stessa equazione binomiale del median rank, posta uguale a 0,05 o 0,95 invece che a 0,5.
+@5.2|5.1|31
+q Il median rank dell’i-esimo guasto è:
+a la percentuale cumulativa della popolazione rappresentata da quel campione con confidenza del 50%
+b la mediana dei tempi di guasto osservati
+c il rango del campione più vicino al tempo mediano
+w Serve a stimare F(t_i) per l’i-esimo guasto: non riguarda i tempi, ma la frazione di popolazione rappresentata.
+v It is used to estimate F(t_i) for the i-th failure: it is not about times, but about the fraction of population represented.
+@5.3|5.2|31
+q Il median rank si ricava dalla distribuzione:
+a binomiale
+b normale
+c di Poisson
+w All’istante t_i ogni dispositivo è guasto con probabilità F o funzionante con 1 − F, in modo indipendente: è un esperimento binomiale.
+@5.4|5.3|32
+q L’equazione 0,5 = Σ(k=i..N) C(N,k)·F^k·(1−F)^{N−k} dice che:
+a la probabilità di osservare almeno \m{i} guasti a t_i è il 50%
+b la probabilità di osservare esattamente \m{i} guasti è il 50%
+c F(t_i) = 0,5
+w La somma parte da \m{i} e arriva a N, quindi “almeno \m{i}”. Risolvendo per F si ottiene il median rank, approssimato da (i−0,3)/(N+0,4).
+v The sum runs from \m{i} to N, hence “at least \m{i}”. Solving for F gives the median rank, approximated by (i−0.3)/(N+0.4).
+@5.5|5.4|33
+q In un campione di N = 3, il median rank del secondo guasto è:
+a 50%
+b 66,7%
+c 20,6%
+w Per N = 3 i median rank sono 20,6%, 50,0% e 79,4%. Con la formula: (2−0,3)/3,4 = 50%.
+@5.6|5.4|33
+q Prendere il rank al 5% come vero F(t_i) significa:
+a c’è solo il 5% di probabilità di avere meno guasti di quelli osservati, quindi è un limite inferiore
+b è un limite superiore del vero F
+c è il valore più probabile di F
+w Il rank al 5% è un limite inferiore ragionevole, quello al 95% un limite superiore. Insieme danno un intervallo al 90%.
+v The 5% rank is a reasonable lower bound, the 95% rank an upper bound. Together they give a 90% interval.
+@5.7|5.2|31
+q Nell’analogia del lancio della moneta usata per spiegare il median rank:
+a la probabilità di “guasto” a t_i è F(t_i)
+b i guasti sono assunti indipendenti
+c la probabilità di “guasto” è sempre il 50%
+w La moneta è truccata: testa (funziona) ha probabilità R, croce (guasto) ha probabilità F.
+@5.8|5.1|31
+q Perché servono i rank (mediano, 5%, 95%)?
+a per sfortuna il campione misurato può rappresentare solo una parte piccola e poco rappresentativa della popolazione
+b danno il vero valore esatto di F
+c eliminano il bisogno degli intervalli di confidenza
+w Si può solo stimare quanto un campione è rappresentativo: per questo esistono limiti e intervalli di confidenza.
+@6.1|6.1|35
+q Sul metodo della massima verosimiglianza (maximum likelihood):
+a può dare stime anche quando non si osservano guasti
+b le stime sono sufficientemente accurate con campioni > 20 e almeno 10 guasti
+c richiede la carta di probabilità
+w È un metodo analitico, non servono grafici. Funziona anche con zero guasti, dove i metodi grafici non possono dire nulla.
+@6.2|6.3|36
+q La stima di massima verosimiglianza di λ per dati esponenziali completi con n guasti è:
+a n / Σt_i
+b Σt_i / n
+c 1/n
+w Ponendo ∂L/∂λ = 0 su L = λ^n·e^{−λΣt_i} si ottiene λ = n/Σt_i. Il suo inverso Σt_i/n è l’MTTF.
+@6.3|6.3.1|37
+q Con dati letti a intervalli, le formule ML esponenziali si possono ancora usare:
+a assumendo che le unità guaste in un intervallo si siano guastate a metà dell’intervallo
+b ignorando le unità guaste
+c non è possibile in alcun modo
+w In alternativa si possono usare i probability plot.
+v Probability plots are the alternative.
+@6.4|6.3.1|36
+q Nella stima esponenziale con prova troncata a tempo, le unità che superano la prova:
+a contribuiscono ciascuna con l’intera durata T al tempo totale di prova
+b vengono scartate
+c si contano come guasti
+w λ = r / [Σt_i + (n−r)T]: le n − r unità sopravvissute hanno lavorato T ore ciascuna.
+v λ = r / [Σt_i + (n−r)T]: each of the n − r survivors has worked T hours.
+@6.5|6.4|37
+q Per la stima di massima verosimiglianza della Weibull:
+a conviene massimizzare ln L
+b β si trova da un’equazione implicita, poi α = (Σt_i^β / n)^{1/β}
+c α e β hanno espressioni indipendenti in forma chiusa
+w L’equazione per β si risolve per via numerica, poi α segue.
+@7.1|7.1|39
+q Un intervallo di confidenza al 90% per il tasso di guasto significa che:
+a c’è il 90% di probabilità che il valore vero stia in questo particolare intervallo
+b ripetendo molte volte la prova con lo stesso metodo, il 90% degli intervalli conterrebbe il valore vero
+c più dati danno un intervallo più largo a parità di confidenza
+w La confidenza riguarda il metodo ripetuto, non il singolo intervallo. Più dati danno un intervallo più stretto.
+v Confidence is about the repeated method, not the single interval. More data give a narrower interval.
+@7.2|7.5|42
+q Test d’ipotesi (z test):
+a l’ipotesi nulla è che i due insiemi di dati provengano dalla stessa distribuzione
+b l’ipotesi nulla si rifiuta se la probabilità di osservare la differenza per caso è piccola (es. < 5%)
+c σ/√n è la deviazione standard delle medie campionarie
+w z = |µ − x̄|/(σ/√n). Nell’esempio delle slide z = 2,67: la probabilità del caso è sotto l’1% (le slide scrivono 3,4%, la dispensa lo corregge a pagina 43), quindi l’affidabilità è migliorata.
+v z = |µ − x̄|/(σ/√n). In the slide example z = 2.67: the probability of chance is below 1% (the slides say 3.4%, the handbook corrects it on page 43), so reliability did improve.
+@7.3|7.3|40
+q Limiti di confidenza con matrice di Fisher per il β della Weibull:
+a β_{sup} = β·F_β, β_{inf} = β/F_β
+b F_β cresce con il livello di confidenza
+c F_β non dipende dalla dimensione del campione
+w Per n = 10 e β = 1,6: F_β = 1,37 al 90% e 1,57 al 99%. F_β si avvicina a 1 al crescere di n.
+v For n = 10 and β = 1.6: F_β = 1.37 at 90% and 1.57 at 99%. F_β gets closer to 1 as n grows.
+@7.4|7.2|40
+q Se una popolazione è normale, le medie di campioni di dimensione n hanno deviazione standard:
+a σ/√n
+b σ
+c σ·√n
+w Vale in modo approssimato anche per popolazioni non normali quando n > 30.
+@7.5|7.2|40
+q Per una popolazione non normale, le medie campionarie sono circa normali quando:
+a n è abbastanza grande (> 30)
+b la popolazione è esponenziale
+c mai
+w È il teorema del limite centrale.
+@7.6|7.2|40
+q 100 dispositivi hanno vita media 27,56 mesi con σ = 1,10 mesi. L’intervallo di confidenza al 95% della media è:
+a 27,56 ± 0,22 mesi
+b 27,56 ± 2,2 mesi
+c 27,56 ± 0,11 mesi
+w La deviazione standard della media è 1,1/√100 = 0,11 e il 95% corrisponde a circa ±2 deviazioni.
+@7.7|7.4|42
+q In una prova con zero guasti (esponenziale), alzare la confidenza C dal 50% al 95%:
+a alza il limite superiore di λ
+b abbassa il limite superiore di λ
+c lo lascia invariato
+w λ ≤ ln[1/(1−C)]/(N·t_a). Nelle slide: 3,96·10^{−8} al 50% e 1,71·10^{−7} h^{−1} al 95%.
+@7.8|7.1|39
+q Fra le tecniche per calcolare gli intervalli di confidenza ci sono:
+a matrice di Fisher
+b beta-binomiale (rank)
+c rapporto di verosimiglianza (likelihood ratio)
+d Monte Carlo
+w Si aggiungono i metodi bayesiani. A parità di confidenza, più dati danno intervalli più stretti.
+@8.1|8.2|45
+q Per un sistema serie di componenti indipendenti con tasso di guasto costante:
+a λ_s = Σλ_i
+b R_s = ΠR_i
+c R_s è maggiore dell’affidabilità del componente più affidabile
+w R_s è minore anche dell’affidabilità del componente peggiore.
+@8.2|8.4|46
+q L’MTTF di due unità identiche in ridondanza attiva parallela, ciascuna con λ costante, è:
+a 1/λ
+b 3/(2λ)
+c 2/λ
+w R_s = 2e^{−λt} − e^{−2λt}; integrando 2/λ − 1/(2λ) = 3/(2λ). La ridondanza aggiunge solo il 50% all’MTTF.
+@8.3|8.7|47
+q I guasti di modo comune (common-mode failures):
+a possono rendere inefficace la ridondanza
+b comprendono un alimentatore condiviso dalle unità ridondanti
+c riguardano solo i sistemi serie
+w Alimentatori, sensori e manutenzione condivisi, azioni umane ed eventi catastrofici colpiscono insieme tutti i rami in parallelo.
+@8.4|8.6|46
+q Ridondanza stand-by (a freddo):
+a le unità di riserva non sono caricate fino al primo guasto
+b l’ipotesi di indipendenza non è più valida
+c con commutazione ideale e nessun guasto in riserva, t_s = t_1 + t_2
+w La riserva parte solo quando la prima si guasta: i tempi si sommano (Gamma con α = 2) e l’MTTF è 2/λ.
+v The spare starts only when the first unit fails: times add up (Gamma with α = 2) and the MTTF is 2/λ.
+@8.5|8.5|46
+q Un sistema 2 su 3 di unità identiche e indipendenti con affidabilità R ha:
+a R_s = 3R^2 − 2R^3
+b R_s = 1 − (1−R)^3
+c R_s = R^3
+w Dalla binomiale: P(3 funzionanti) + P(esattamente 2) = R^3 + 3R^2(1−R) = 3R^2 − 2R^3.
+v From the binomial: P(3 work) + P(exactly 2 work) = R^3 + 3R^2(1−R) = 3R^2 − 2R^3.
+@8.6|8.1|44
+q Uno schema a blocchi di affidabilità (RBD):
+a mostra come il guasto di ogni componente influisce sulla funzione del sistema
+b può essere diverso per ogni funzione di un sistema multifunzione
+c è identico allo schema elettrico
+w Segue la funzione richiesta, non i collegamenti elettrici.
+@8.7|8.3|45
+q Ridondanza tiepida (warm) significa:
+a le unità di riserva hanno un carico minore di quella operativa fino al primo guasto
+b le unità di riserva portano il carico completo dall’inizio
+c le unità di riserva non hanno alcun carico
+w Carico completo dall’inizio è la ridondanza attiva (hot). Nessun carico è lo stand-by (cold).
+v Full load from the start is active (hot) redundancy. No load at all is stand-by (cold).
+@9.1|1.6|6
+q Un aumento della temperatura di funzionamento di un prodotto:
+a riduce il tasso di guasto nella mortalità infantile e lo lascia invariato nell’usura
+b riduce la durata della mortalità infantile e ritarda l’usura
+c riduce la durata della mortalità infantile e anticipa l’usura
+d nessuna delle precedenti
+w La temperatura accelera ogni meccanismo termicamente attivato (è il principio del burn-in). I guasti precoci emergono prima, quindi la mortalità infantile si accorcia, e anche l’usura arriva prima.
+@9.2|9.1|48
+q Una prova accelerata non deve:
+a alterare il meccanismo di guasto
+b accelerare altri meccanismi di guasto
+c comprimere la scala dei tempi
+w Comprimere la scala dei tempi è proprio lo scopo della prova.
+@9.3|9.7|55
+q Il modello di Peck esprime la vita mediana in funzione di:
+a temperatura e umidità relativa
+b sola tensione
+c numero di cicli termici
+w t_m = A·RH^{−n}·exp(E_a/kT), con n tipicamente fra 2 e 4.
+@9.4|9.8|57
+q Il modello di Coffin-Manson si usa per:
+a cicli di temperatura
+b umidità
+c elettromigrazione
+w N_f dipende da frequenza dei cicli f, escursione ∆T e temperatura massima T_{max}. Da qui deriva Norris-Landzberg. Per l’elettromigrazione c’è la legge di Black.
+@9.5|9.6|54
+q Il modello di Eyring serve quando:
+a la temperatura è combinata con altri stress (tensione, corrente, umidità)
+b agisce solo la temperatura
+c agiscono solo cicli meccanici
+w Senza interazioni si semplifica in t_f = A·exp(E_a/kT)·exp(−βV) oppure ·V^{−β}.
+@9.6|9.4.1|50
+q Rispetto allo stress costante, lo stress a gradini (step stress):
+a dà guasti più rapidi
+b può accelerare più meccanismi di guasto
+c richiede modelli più complessi
+w Lo stress costante è più semplice da eseguire e analizzare e dà modelli migliori.
+@9.7|9.5.2|54
+q Energie di attivazione tipiche (Si, Si–SiO_2):
+a breakdown del dielettrico 0,2–1,0 eV
+b penetrazione di Al nel Si 1,4–1,6 eV
+c elettromigrazione 3–4 eV
+w L’elettromigrazione sta fra 0,5 e 1,2 eV, la corrosione fra 0,3 e 0,6 eV.
+@9.8|9.7|55
+q Umidità:
+a i package plastici sono igroscopici
+b la corrosione galvanica richiede due metalli diversi a contatto
+c il modello di Reich-Hakim usa T(°C) + RH(%)
+w Gli altri modelli per l’umidità sono: pressione di vapore, Eyring, Peck e Lawson.
+@9.9|9.8|57
+q La regola di Miner dice che il guasto per fatica avviene quando:
+a il danno cumulato Σ C_{Si}/N_{Si} raggiunge 1
+b il danno cumulato raggiunge 0,5
+c la temperatura supera T_{max}
+w C_{Si} è il numero di cicli applicati al livello S_i, N_{Si} il numero di cicli a rottura a quel livello.

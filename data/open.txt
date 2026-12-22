@@ -1,0 +1,273 @@
+@2.14|2.4|12
+i Scrivi la definizione di tasso di guasto λ(t) e spiega ogni termine.
+e Write the definition of failure rate λ(t) and explain every term.
+= λ(t) = \f{1}{n_s(t)} \f{dn_f(t)}{dt} = \f{f(t)}{R(t)} = −\f{1}{R} \f{dR}{dt}
+- n_s(t): componenti ancora funzionanti al tempo t. || n_s(t): components still working at time t.
+- n_f(t): componenti guasti entro il tempo t. dn_f/dt è la velocità con cui si guastano. || n_f(t): components failed by time t. dn_f/dt is the rate at which they fail.
+- È normalizzato ai sopravvissuti n_s(t); f(t) è normalizzata al numero iniziale n. || It is normalised by the survivors n_s(t); f(t) is normalised by the initial number n.
+- Unità: 1 FIT = 1 guasto ogni 10^9 ore-dispositivo = 1 ppm/khr. || Units: 1 FIT = 1 failure per 10^9 device-hours = 1 ppm/khr.
+@2.15|2.5|13
+i Dimostra che MTTF = ∫_0^∞ R(t) dt.
+e Show that MTTF = ∫_0^∞ R(t) dt.
+- Parti dalla media statistica e usa f(t) = −dR/dt. || Start from the statistical mean and use f(t) = −dR/dt.
+= MTTF = ∫_0^∞ t f(t) dt = −∫_0^∞ t \f{dR}{dt} dt
+- Integra per parti. || Integrate by parts.
+= MTTF = −[t R(t)]_0^∞ + ∫_0^∞ R(t) dt
+- t·R(t) → 0 ai due estremi: R(∞) = 0 e R cala più in fretta di 1/t. Resta solo l’integrale di R. || t·R(t) → 0 at both ends: R(∞) = 0 and R decays faster than 1/t. Only the integral of R is left.
+@2.16|2.4.2|13
+i Da λ(t) = −(1/R)·dR/dt ricava R(t) in funzione di λ(t).
+e Starting from λ(t) = −(1/R)·dR/dt, derive R(t) as a function of λ(t).
+- Separa le variabili: λ dt = −dR/R. || Separate the variables: λ dt = −dR/R.
+- Integra da 0 a t con R(0) = 1. || Integrate from 0 to t with R(0) = 1.
+= ∫_0^t λ(τ) dτ = −ln R(t)
+= R(t) = exp[−∫_0^t λ(τ) dτ]
+- Caso particolare: λ costante → R = e^{−λt}. || Special case: constant λ → R = e^{−λt}.
+@3.16|3.5|17
+i Scrivi R(t), F(t) e λ(t) della distribuzione di Weibull e dai un nome ai parametri.
+e Write R(t), F(t) and λ(t) for the Weibull distribution and name its parameters.
+= R(t) = exp[−(\f{t − γ}{α})^β], F(t) = 1 − R(t)
+= λ(t) = \f{β}{α^β} (t − γ)^{β−1}
+- α: parametro di scala (F = 63,2% a t = α quando γ = 0). || α: scale parameter (F = 63.2% at t = α when γ = 0).
+- β: parametro di forma. γ: origine, di solito 0. || β: shape parameter. γ: origin, usually 0.
+- β < 1 mortalità infantile, β = 1 esponenziale, β > 1 usura. || β < 1 infant mortality, β = 1 exponential, β > 1 wear-out.
+= MTTF = γ + α Γ(1 + \f{1}{β})
+@4.7|4.5|27
+i Quali formule si usano per un probability plot di Weibull? X = ? Y = ?
+e What formulas are used to make a Weibull probability plot? X = ? Y = ?
+= X = ln t
+= Y = ln[ln(\f{1}{1 − F(t)})]
+- Si parte da F = 1 − exp[−(t/α)^β] e si applica due volte il logaritmo. || Start from F = 1 − exp[−(t/α)^β] and apply the logarithm twice.
+= ln[ln(\f{1}{1 − F})] = β ln t − β ln α
+- Pendenza β, intercetta −β ln α; α si legge a F = 63,2%. || Slope β, intercept −β ln α; α is read at F = 63.2%.
+- F(t_i) viene dal median rank (\m{i} − 0,3)/(n + 0,4). || F(t_i) comes from the median rank (\m{i} − 0.3)/(n + 0.4).
+@4.8|5.3|32
+i Scrivi l’approssimazione del median rank per stimare F(t_i) e spiega perché non si usa F(t_i) = \m{i}/n.
+e Write the median rank approximation used to estimate F(t_i) and explain why F(t_i) = \m{i}/n is not used.
+= F(t_i) ≈ \f{i − 0.3}{n + 0.4}
+- i: ordine del guasto; n: dimensione del campione (approssimazione di Bernard). || i: failure order; n: sample size (Bernard’s approximation).
+- È il valore di F che l’i-esimo campione rappresenta con confidenza del 50%, dalla binomiale. || It is the F value that the i-th sample represents with 50% confidence, from the binomial.
+- \m{i}/n è sbilanciato verso il 100%: con 2 campioni il secondo dà F = 100%, come se tutta la popolazione fosse guasta. || \m{i}/n is biased towards 100%: with 2 samples the second gives F = 100%, as if the whole population had failed.
+- Altre scelte bilanciate: \m{i}/(n + 1) e (\m{i} − 0,5)/n. || Other balanced choices: \m{i}/(n + 1) and (\m{i} − 0.5)/n.
+@4.9|4.6|29
+i Su un probability plot lognormale, come si ricavano t_m e σ?
+e On a lognormal probability plot, how are t_m and σ obtained?
+- t_m (la mediana) è il tempo a F = 50%. || t_m (the median) is the time at F = 50%.
+= σ = ln(\f{t_{50}}{t_{15.9}})
+- Perché Φ^{−1}(50%) = 0 e Φ^{−1}(15,9%) = −1. || Because Φ^{−1}(50%) = 0 and Φ^{−1}(15.9%) = −1.
+- Oppure da due punti qualsiasi della retta. || Or from any two points of the line.
+= σ = \f{ln(t_2/t_1)}{Φ^{−1}(F_2) − Φ^{−1}(F_1)}
+@6.6|6.2|35
+i Scrivi l’equazione principale del metodo della massima verosimiglianza per una distribuzione generica e spiega i termini.
+e Write the main equation of the maximum likelihood method for a generic probability distribution, briefly explaining the terms.
+= L(x_1…x_n; θ_1…θ_k) = Π_i f(x_i; θ_1…θ_k)
+- x_i: i dati osservati, per esempio i tempi di guasto. || x_i: the observed data, e.g. times to failure.
+- θ_1…θ_k: i parametri incogniti della distribuzione. || θ_1…θ_k: the unknown parameters of the distribution.
+- f: la densità di probabilità. || f: the probability density.
+- Le stime sono i θ che massimizzano L: ∂L/∂θ_j = 0, di solito su ln L. || The estimates are the θ that maximise L: ∂L/∂θ_j = 0, usually on ln L.
+- Per l’esponenziale: λ = numero di guasti / tempo totale di prova. || For the exponential: λ = number of failures / total test time.
+@6.7|6.3.1|36
+i Scrivi la stima di massima verosimiglianza di λ per una distribuzione esponenziale con prova troncata al tempo T e spiega i termini.
+e Write the maximum likelihood estimate of λ for an exponential distribution with a test truncated at time T, explaining the terms.
+= λ = \f{r}{Σ_{i=1}^r t_i + (n − r) T}
+- r: numero di guasti; t_i: tempi di guasto; n: unità in prova; T: durata della prova. || r: number of failures; t_i: failure times; n: units on test; T: test duration.
+- Il denominatore è il totale delle ore-dispositivo: le unità guaste contano fino al guasto, le altre per tutto T. || The denominator is the total device-hours: failed units count until they fail, the others for the whole of T.
+- MTTF = 1/λ. || MTTF = 1/λ.
+@7.9|7.4|41
+i N dispositivi sono provati per un tempo t_a con zero guasti. Scrivi il limite superiore di λ con confidenza C, assumendo un’esponenziale.
+e N devices are tested for a time t_a with zero failures. Write the upper limit of λ at confidence C, assuming an exponential distribution.
+- C è la probabilità di vedere almeno un guasto: P = 1 − R^N = 1 − e^{−λNt_a} = C. || C is the probability of seeing at least one failure: P = 1 − R^N = 1 − e^{−λNt_a} = C.
+= λ_{max} = \f{1}{N t_a} ln \f{1}{1 − C}
+- Esempio delle slide: 1000 chip, 1,75·10^4 h, C = 90% → λ ≤ 1,32·10^{−7} h^{−1}. || Example from the slides: 1000 chips, 1.75·10^4 h, C = 90% → λ ≤ 1.32·10^{−7} h^{−1}.
+- Più confidenza → limite più alto. || More confidence → higher limit.
+@8.8|8.1|44
+i Dal punto di vista dell’affidabilità, due resistenze collegate in parallelo sono un sistema serie? Spiega.
+e From a reliability standpoint, are two resistors connected in parallel a series system? Explain.
+- Dipende dalla funzione richiesta e dal modo di guasto: l’RBD segue la funzione, non i collegamenti. || It depends on the required function and on the failure mode: the RBD follows the function, not the wiring.
+- Funzione “dare la resistenza equivalente”: se una si guasta (aperta o in corto) il valore cambia → servono entrambe → serie. || Function “give the equivalent resistance”: if either fails (open or short) the value changes → both are needed → series.
+= R_s = R_1 R_2
+- Funzione “lasciar passare corrente” con soli guasti in aperto: ne basta una → parallelo (ridondanza). || Function “let current flow” with open failures only: one is enough → parallel (redundancy).
+@9.10|9.5|51
+i Scrivi la legge di Arrhenius e spiega tutti i termini.
+e Write Arrhenius law, illustrating all the terms.
+= R = R_0 exp(−\f{E_a}{k_BT})
+- R: velocità di reazione (di degrado). R_0: costante. || R: reaction (degradation) rate. R_0: constant.
+- E_a: energia di attivazione [eV]. T: temperatura assoluta [K]. || E_a: activation energy [eV]. T: absolute temperature [K].
+- k_B: costante di Boltzmann, 8,62·10^{−5} eV/K. || k_B: Boltzmann constant, 8.62·10^{−5} eV/K.
+- La vita va come exp(E_a/k_BT), da cui il fattore di accelerazione. || Life goes as exp(E_a/k_BT), hence the acceleration factor.
+= A = exp[\f{E_a}{k_B}(\f{1}{T_N} − \f{1}{T_S})]
+@9.11|9.5|51
+i Che cos’è, dal punto di vista fisico, l’energia di attivazione nella legge di Arrhenius per una reazione chimica?
+e What is the activation energy in the Arrhenius law in a chemical reaction from the physical point of view?
+- È l’altezza della barriera di energia fra stato iniziale e stato finale: il sistema deve superarla perché la reazione (il guasto) avvenga. || It is the height of the energy barrier between the initial and final state: the system must overcome it for the reaction (the failure) to happen.
+- exp(−E_a/k_BT) è la frazione di particelle con energia termica sufficiente. || exp(−E_a/k_BT) is the fraction of particles with enough thermal energy.
+- E_a più alta → meccanismo più sensibile alla temperatura. || Higher E_a → mechanism more sensitive to temperature.
+@9.12|9.5.1|52
+i Scrivi il fattore di accelerazione di Arrhenius fra la temperatura nominale T_N e quella di stress T_S.
+e Write the acceleration factor according to Arrhenius between nominal temperature T_N and stress temperature T_S.
+= A = \f{t_N}{t_S} = exp[\f{E_a}{k_B}(\f{1}{T_N} − \f{1}{T_S})]
+- E_a in eV, k_B = 8,62·10^{−5} eV/K, temperature in kelvin. || E_a in eV, k_B = 8.62·10^{−5} eV/K, temperatures in kelvin.
+- A > 1 quando T_S > T_N. || A > 1 when T_S > T_N.
+- Con accelerazione lineare ed esponenziale: λ_N = λ_S/A. || With linear acceleration and an exponential: λ_N = λ_S/A.
+@9.13|9.5.2|54
+i Un meccanismo di guasto ha E_a = 0,55 eV. Di quanto cambia circa la vita passando da 20 °C a 30 °C?
+e A failure mechanism has E_a = 0.55 eV. Roughly by what factor does lifetime change when the temperature rises from 20 °C to 30 °C?
+= A = exp[\f{0.55}{8.6·10^{−5}}(\f{1}{293} − \f{1}{303})] ≈ e^{0.72} ≈ 2
+- La vita circa si dimezza. || Life is roughly halved.
+- Da qui la regola: con E_a ≈ 0,5–0,6 eV la vita si dimezza ogni ~10 °C. || Hence the rule of thumb: with E_a ≈ 0.5–0.6 eV life halves every ~10 °C.
+@18.8|19.2.2|156
+i Quale meccanismo di guasto delle interconnessioni ha una dipendenza non monotona dalla temperatura, e perché?
+e Which failure mechanism for the interconnections has a non-monotonic dependence on temperature, and why?
+- La stress migration (stress voiding). || Stress migration (stress voiding).
+- Il metallo è senza stress a T_0, circa la temperatura di deposizione del SiO_2. Raffreddando, la diversa espansione termica lo mette in trazione: lo stress cresce con T_0 − T. || The metal is stress-free at T_0, about the SiO_2 deposition temperature. On cooling, the thermal-expansion mismatch puts it under tension: the stress grows with T_0 − T.
+- La diffusione degli atomi ha bisogno di temperatura: D ∝ exp(−Q/k_BT). || Atom diffusion needs temperature: D ∝ exp(−Q/k_BT).
+- Al salire di T la spinta cala e la mobilità cresce → i vuoti crescono al massimo a una T_{max} intermedia. || As T rises the driving force falls and mobility grows → voids grow fastest at an intermediate T_{max}.
+= MTTF = \f{C}{(T_0 − T)^N} exp(\f{Q}{k_BT})
+- Infinito a T_0 (niente stress) e a 0 K (niente diffusione). || Infinite at T_0 (no stress) and at 0 K (no diffusion).
+@18.9|19.1.2|153
+i Scrivi l’equazione di Black per l’elettromigrazione e spiega i termini.
+e Write Black’s equation for electromigration, explaining the terms.
+= MTTF = A j^{−n} exp(\f{E_a}{k_BT})
+- A: costante che dipende dalla sezione della linea. j: densità di corrente. || A: constant that depends on the line cross-section. j: current density.
+- n fra 1 e 2: n ≈ 2 se domina la nucleazione (senza barriera ridondante), n ≈ 1 se domina la crescita. || n between 1 and 2: n ≈ 2 when nucleation dominates (no redundant barrier), n ≈ 1 when growth dominates.
+- E_a: energia di attivazione (0,5–1,2 eV). k_B: costante di Boltzmann. T: temperatura assoluta. || E_a: activation energy (0.5–1.2 eV). k_B: Boltzmann constant. T: absolute temperature.
+@18.10|19.1.5|154
+i Che cos’è la lunghezza di Blech?
+e What is the Blech length?
+- La lunghezza della linea sotto la quale non avvengono guasti da elettromigrazione. || The line length below which electromigration failures do not occur.
+- Il flusso di atomi crea un gradiente di stress meccanico (back-stress) che li spinge indietro e annulla il flusso. || The atom flow builds a mechanical stress gradient (back-stress) that pushes them back and cancels the flux.
+- È molto corta: non è pratico fare tutte le interconnessioni più corte. || It is very short: making every interconnect shorter than that is impractical.
+@22.9|23.2.2|178
+i Un condensatore elettrolitico a liquido è dato per 2000 h a 85 °C. Con la regola dei 10 gradi, stima la vita a 65 °C. Quale fenomeno la limita?
+e A wet electrolytic capacitor is rated 2000 h at 85 °C. Using the 10-degree law, estimate its lifetime at 65 °C. Which phenomenon limits it?
+- La vita raddoppia ogni 10 °C in meno: 2000 h a 85 °C → 4000 h a 75 °C → 8000 h a 65 °C. || Life doubles for every 10 °C lower: 2000 h at 85 °C → 4000 h at 75 °C → 8000 h at 65 °C.
+- La limita l’evaporazione dell’elettrolita: la capacità cala e l’ESR sale. || The limit is electrolyte evaporation: capacitance drops and ESR rises.
+- Fine vita: variazione dei parametri di circa il 20%. Stress chiave: temperatura e corrente di ripple. || End of life: parameter change of about 20%. Key stressors: temperature and ripple current.
+@23.9|24.5.1|183
+i Scrivi il modello part stress della MIL-HDBK-217 per il tasso di guasto e la forma tipica del tasso di guasto base.
+e Write the MIL-HDBK-217 part stress failure rate model and the typical form of the base failure rate.
+= λ_p = λ_b π_Q π_E π_L (π_A, π_T, π_S…)
+- λ_b: tasso di guasto base. π_Q: qualità (dipende dallo screening). || λ_b: base failure rate. π_Q: quality (depends on screening).
+- π_E: ambiente (terra G_B, G_F, G_M; nave, volo, spazio…). π_L: apprendimento (1 dopo 2 anni di produzione). || π_E: environment (ground G_B, G_F, G_M; ship, flight, space…). π_L: learning factor (1 after 2 years of production).
+= λ_b = K exp(−\f{E}{kT})
+- È una legge di Arrhenius, con E energia di attivazione. || It is an Arrhenius law, with E the activation energy.
+@C.37|2.4.2|13
+i Partendo da n, n_s(t), n_f(t), definisci f, F, R, λ. Ricava λ = f/R e R(t) = exp[−∫_0^t λ(τ) dτ], poi applicali a λ = costante.
+e Starting from n, n_s(t), n_f(t), define f, F, R, λ. Derive λ = f/R and R(t) = exp[−∫_0^t λ(τ) dτ], and apply it to λ = constant.
+= f = \f{1}{n} \f{dn_f}{dt}, F = \f{n_f}{n}, R = \f{n_s}{n}, λ = \f{1}{n_s} \f{dn_f}{dt}
+- Dividendo e moltiplicando per n: λ = (n/n_s)·(1/n)·dn_f/dt = f/R. || Multiplying and dividing by n: λ = (n/n_s)·(1/n)·dn_f/dt = f/R.
+- f = −dR/dt → λ dt = −dR/R; integra con R(0) = 1. || f = −dR/dt → λ dt = −dR/R; integrate with R(0) = 1.
+= R(t) = exp[−∫_0^t λ(τ) dτ]
+- λ costante: R = e^{−λt}, f = λe^{−λt}, MTTF = 1/λ. || Constant λ: R = e^{−λt}, f = λe^{−λt}, MTTF = 1/λ.
+@C.38|2.5|13
+i Dimostra che MTTF = ∫_0^∞ R(t) dt. Per una Weibull con β = 2 esprimi MTTF e tempo mediano come multipli di α: quale è maggiore, e perché sono diversi?
+e Prove that MTTF = ∫_0^∞ R(t) dt. For a Weibull with β = 2 express MTTF and the median time as multiples of α: which is larger, and why do they differ?
+= MTTF = ∫_0^∞ t f dt = −[t R]_0^∞ + ∫_0^∞ R dt
+- Il termine fra parentesi è nullo ai due estremi. || The bracket vanishes at both ends.
+- MTTF = αΓ(1,5) ≈ 0,89α. || MTTF = αΓ(1.5) ≈ 0.89α.
+- Mediana: 1 − e^{−(t_m/α)^2} = 0,5 → t_m = α·\r{ln 2} ≈ 0,83α. || Median: 1 − e^{−(t_m/α)^2} = 0.5 → t_m = α·\r{ln 2} ≈ 0.83α.
+- La distribuzione è asimmetrica a destra: media > mediana. Coincidono solo se è simmetrica. || The distribution is right-skewed: mean > median. They coincide only if it is symmetric.
+@C.39|4.5|27
+i Spiega perché il plot di Weibull usa X = ln t e Y = ln ln[1/(1 − F)]. Una retta passa per F = 10% a t = 50 h e F = 63,2% a t = 200 h. Trova β e α (ln(−ln 0,9) ≈ −2,25; ln 4 ≈ 1,39) e di’ in quale regione della bathtub si trova la popolazione.
+e Explain why the Weibull plot uses X = ln t, Y = ln ln[1/(1 − F)]. A fitted line passes through F = 10% at t = 50 h and F = 63.2% at t = 200 h. Find β and α (ln(−ln 0.9) ≈ −2.25, ln 4 ≈ 1.39) and say in which region of the bathtub the population is.
+- Rende lineare F: −ln(1 − F) = (t/α)^β. || It linearises F: −ln(1 − F) = (t/α)^β.
+= ln[ln(\f{1}{1 − F})] = β ln t − β ln α
+- A F = 63,2% si ha Y = 0 → α = 200 h. || At F = 63.2%, Y = 0 → α = 200 h.
+= β = \f{0 − (−2.25)}{ln 200 − ln 50} = \f{2.25}{1.39} ≈ 1.6
+- β > 1 → tasso di guasto crescente → usura. || β > 1 → increasing failure rate → wear-out.
+@C.40|6.3.1|36
+i Si provano 10 unità e la prova si ferma a T = 1000 h. Guasti a 100, 200, 300, 400 h. Stima MTTF e λ (in h^{−1}, %/khr e FIT). Che errore faresti mediando solo i quattro tempi di guasto?
+e 10 units are tested; the test is stopped at T = 1000 h. Failures at 100, 200, 300, 400 h. Estimate MTTF and λ (in h^{−1}, %/khr and FIT). What mistake would you make by averaging only the four failure times?
+= MTTF = \f{Σt_i + (n − r) T}{r} = \f{1000 + 6·1000}{4} = 1750 h
+- λ = 4/7000 = 5,7·10^{−4} h^{−1} = 57 %/khr = 5,7·10^5 FIT. || λ = 4/7000 = 5.7·10^{−4} h^{−1} = 57 %/khr = 5.7·10^5 FIT.
+- Mediando solo i guasti (250 h) si ignorano 6000 ore dei sopravvissuti: MTTF sottostimato di 7 volte. || Averaging only the failures (250 h) ignores 6000 survivor hours: the MTTF is underestimated by a factor of 7.
+@C.41|7.4|42
+i 500 dispositivi sotto stress per 2000 h, nessun guasto. Dai il limite superiore di λ al 90% e al 63% di confidenza (esponenziale). Poi ripeti al 90% per una Weibull con β = 0,5 (λ dopo 1 h).
+e 500 devices are stressed for 2000 h with no failures. Give the upper limit on λ at 90% and at 63% confidence (exponential). Then repeat at 90% for a Weibull with β = 0.5 (λ after 1 h).
+= λ_{90} = \f{ln 10}{500·2000} = 2.3·10^{−6} h^{−1}
+- Sono circa 2300 FIT. || That is about 2300 FIT.
+- λ_{63} = 1/10^6 = 10^{−6} h^{−1} = 1000 FIT. || λ_{63} = 1/10^6 = 10^{−6} h^{−1} = 1000 FIT.
+- Weibull: λ dopo 1 ora. || Weibull: λ after 1 hour.
+= λ_1 = \f{β ln 10}{N t_a^β} = \f{0.5·2.3}{500·44.7} ≈ 5·10^{−5} h^{−1}
+@C.42|9.5.1|52
+i E_a = 0,86 eV. Prova a 127 °C (≈ 400 K), uso a 60 °C (≈ 333 K). Calcola il fattore di accelerazione e il tempo sul campo equivalente a 1000 h di prova. A bassa temperatura domina un secondo meccanismo con E_a = 0,3 eV: cosa cambia, e perché è pericoloso?
+e E_a = 0.86 eV. Test at 127 °C (≈ 400 K), use at 60 °C (≈ 333 K). Compute the acceleration factor and the field time equivalent to a 1000 h test. A second mechanism with E_a = 0.3 eV dominates at low temperature: what changes, and why is this dangerous?
+- E_a/k_B = 10^4 K; 1/333 − 1/400 ≈ 5·10^{−4} K^{−1}. || E_a/k_B = 10^4 K; 1/333 − 1/400 ≈ 5·10^{−4} K^{−1}.
+= A = e^5 ≈ 150
+- 1000 h di prova ≈ 1,5·10^5 h ≈ 17 anni. || 1000 h of test ≈ 1.5·10^5 h ≈ 17 years.
+- Con E_a = 0,3 eV: A ≈ e^{1,75} ≈ 6 → solo ≈ 6000 h. || With E_a = 0.3 eV: A ≈ e^{1.75} ≈ 6 → only ≈ 6000 h.
+- L’estrapolazione da alta T sovrastima molto la vita: la retta di Arrhenius è spezzata. || The high-T extrapolation grossly overestimates the life: the Arrhenius line is broken.
+@C.43|8.5|46
+i Ricava R_s(t) e MTTF di un sistema 2 su 3 di unità esponenziali identiche. Per quali valori di R è migliore di una singola unità? Perché si usa comunque la TMR?
+e Derive R_s(t) and MTTF of a 2-out-of-3 system of identical exponential units. For which values of R is it better than a single unit? Why is TMR used anyway?
+= R_s = 3R^2(1 − R) + R^3 = 3R^2 − 2R^3
+= MTTF = \f{3}{2λ} − \f{2}{3λ} = \f{5}{6λ}
+- R_s > R quando (2R − 1)(R − 1) < 0, cioè R > 0,5: per t < ln 2/λ. || R_s > R when (2R − 1)(R − 1) < 0, that is R > 0.5: for t < ln 2/λ.
+- Si usa per missioni molto più brevi dell’MTTF (R alta), con riparazione, e perché maschera subito gli errori (per esempio i soft error). || It is used for missions much shorter than the MTTF (high R), with repair, and because it masks errors instantly (e.g. soft errors).
+@C.44|8.1|44
+i Due resistenze elettricamente in parallelo. Disegna l’RBD per: (i) funzione “resistenza equivalente entro ±5%”, guasti in aperto e in corto; (ii) funzione “deve passare corrente”, solo guasti in aperto; (iii) funzione “deve passare corrente”, solo corti verso massa del nodo.
+e Two resistors electrically in parallel. Draw the RBD for (i) required function “equivalent resistance within ±5%”, failure modes open and short; (ii) function “current must flow”, only open failures; (iii) function “current must flow”, only short failures towards ground of the node.
+- (i) Aperto o corto di una cambia R_{eq} → due blocchi in serie. || (i) Either one open or short changes R_{eq} → two blocks in series.
+- (ii) La corrente passa se almeno una non è aperta → parallelo. || (ii) Current flows if at least one is not open → parallel.
+- (iii) Il corto di una sola toglie la funzione → serie. || (iii) A short of either kills the function → series.
+- Stesso circuito, tre RBD: specifica sempre funzione e modo di guasto. || Same circuit, three RBDs: always state function and failure mode.
+@C.45|14.3.2|96
+i TDDB su condensatori di prova da 10^{−4} cm^2: α = 100 s e β = 2 alla tensione di stress. Calcola α per un chip con 1 cm^2 di area di gate totale allo stesso stress, e il tempo a cui si guasta 1 ppm dei chip. Perché gli ossidi sottili (β piccolo) sono più penalizzati dallo scaling con l’area?
+e TDDB on test capacitors of 10^{−4} cm^2 gives α = 100 s and β = 2 at the stress voltage. Compute α for a chip with 1 cm^2 cumulative gate area at the same stress, and the time at which 1 ppm of chips fail. Why are thin oxides (small β) penalised more by area scaling?
+= α_2 = α_1(\f{A_1}{A_2})^{1/β} = 100·(10^{−4})^{1/2} = 1 s
+- Per F piccola: t_F ≈ α·F^{1/β}. || For small F: t_F ≈ α·F^{1/β}.
+= t_{1ppm} = 1·(10^{−6})^{1/2} = 10^{−3} s
+- Alla condizione di stress: poi si scala in tensione e temperatura. || At the stress condition: then scale in voltage and temperature.
+- Lo spostamento è (A_2/A_1)^{1/β}: più β è piccolo, più è grande. E β è piccolo proprio negli ossidi sottili (poche trappole nel percorso). || The shift is (A_2/A_1)^{1/β}: the smaller β, the larger the shift. And β is small precisely in thin oxides (few traps in the path).
+@C.46|19.2.2|156
+i Spiega la dipendenza non monotona dalla temperatura della stress migration e confrontala con l’elettromigrazione. Perché l’elettromigrazione è lognormale e il breakdown dell’ossido è Weibull?
+e Explain the non-monotonic temperature dependence of stress migration and contrast it with electromigration. Why is electromigration lognormal while oxide breakdown is Weibull?
+- Stress migration: la spinta (∝ T_0 − T) cala con T, la diffusività cresce → massimo a T_{max} intermedia. || Stress migration: the driving force (∝ T_0 − T) falls with T, diffusivity grows → maximum at an intermediate T_{max}.
+- Elettromigrazione: la spinta è il vento elettronico (j) e la diffusione cresce con T → monotona. || Electromigration: the driving force is the electron wind (j) and diffusion grows with T → monotonic.
+= MTTF = A j^{−n} exp(\f{E_a}{k_BT})
+- EM: degrado graduale con incrementi moltiplicativi → lognormale (limite centrale). || EM: gradual degradation with multiplicative increments → lognormal (central limit theorem).
+- Breakdown: cede il punto più debole dell’area → Weibull. || Breakdown: the weakest spot of the area fails → Weibull.
+@C.47|15.2.2|106
+i Spiega con il LEM perché I_{sub} ha il massimo a V_{gs} ≈ V_{ds}/2, i tre regimi di iniezione nel gate, e perché il degrado da hot carriers è peggiore a bassa temperatura e negli nMOS a canale corto. Perché nei dispositivi deep-submicron il caso peggiore si sposta a V_{gs} = V_{ds}?
+e Explain, using the LEM, why I_{sub} peaks at V_{gs} ≈ V_{ds}/2, the three regimes of gate injection, and why hot-carrier degradation is worse at low temperature and in short-channel nMOS. Why does the worst case move to V_{gs} = V_{ds} in deep-submicron devices?
+- I_{sub} = portatori × probabilità di ionizzare: I_{ds} cresce con V_{gs}, il campo V_{ds} − V_{ds,sat} cala → massimo vicino a V_{ds}/2. || I_{sub} = carriers × ionisation probability: I_{ds} grows with V_{gs}, the heating field V_{ds} − V_{ds,sat} falls → maximum near V_{ds}/2.
+- Iniezione: V_{gs} bassa → lacune calde; V_{gs} ≈ V_{ds}/2 → elettroni caldi da ionizzazione; V_{gs} ≈ V_{ds} → elettroni caldi di canale. || Injection: low V_{gs} → hot holes; V_{gs} ≈ V_{ds}/2 → hot electrons from impact ionisation; V_{gs} ≈ V_{ds} → channel hot electrons.
+- Bassa T: meno urti con i fononi, cammino libero più lungo. Canale corto: campo più alto. nMOS: gli elettroni si scaldano più facilmente. || Low T: fewer phonon collisions, longer mean free path. Short channel: higher field. nMOS: electrons are heated more easily.
+- Deep-submicron: lo scattering elettrone-elettrone vicino all’interfaccia dà energia in più ad alta V_{gs}. || Deep-submicron: electron-electron scattering near the interface gives extra energy at high V_{gs}.
+@C.48|16.5|121
+i NBTI: descrivi il modello reazione-diffusione, il recovery e le sue conseguenze sulle misure, perché l’NBTI peggiora con lo scaling, e dai due regole di progetto.
+e NBTI: describe the reaction–diffusion model, recovery and its consequence on measurements, why NBTI gets worse with scaling, and give two design rules.
+- Campo negativo e temperatura rompono i legami Si–H all’interfaccia → N_{it} e carica positiva; l’H (H_2) diffonde via e la diffusione limita la velocità. || Negative field and temperature break Si–H bonds at the interface → N_{it} and positive charge; the H (H_2) diffuses away and diffusion limits the rate.
+- Legge di potenza ∝ t^{0,1–0,3}. || Power law ∝ t^{0.1–0.3}.
+- Tolto lo stress, l’H torna e ripara parte delle trappole: con un ritardo di misura si sottostima ∆V_{th} e cresce l’esponente apparente. || When the stress is removed, H comes back and passivates part of the traps: a measurement delay underestimates ∆V_{th} and raises the apparent exponent.
+- Scaling: E_{ox} cresce, V_{th} non scala come V_{CC}, si aggiunge azoto. || Scaling: E_{ox} grows, V_{th} does not scale with V_{CC}, nitrogen is added.
+- Regole: evitare pMOS con gate polarizzato e senza corrente; limitare |V_{GS}|. Ingrandire il dispositivo non aiuta. || Rules: avoid pMOS with biased gate and no current; limit |V_{GS}|. Enlarging the device does not help.
+@C.49|18.3.4|144
+i Uno ione con LET = 5 MeV·cm^2/mg attraversa un volume sensibile spesso 2 µm a incidenza normale (1 MeV·cm^2/mg ↔ 10 fC/µm). Fa cambiare stato a una cella con Q_{crit} = 60 fC? Qual è l’angolo minimo per una cella con Q_{crit} = 150 fC?
+e An ion with LET = 5 MeV·cm^2/mg crosses a 2 µm-thick sensitive volume at normal incidence (1 MeV·cm^2/mg ↔ 10 fC/µm). Does it upset a cell with Q_{crit} = 60 fC? What is the minimum tilt angle to upset a cell with Q_{crit} = 150 fC?
+= Q = 5·10·2 = 100 fC
+- 100 fC > 60 fC → sì, upset. || 100 fC > 60 fC → yes, upset.
+- Inclinando, il percorso si allunga di 1/cos θ: 100/cos θ ≥ 150. || Tilting lengthens the path by 1/cos θ: 100/cos θ ≥ 150.
+- cos θ ≤ 2/3 → θ ≥ 48° circa. || cos θ ≤ 2/3 → θ ≥ about 48°.
+@C.50|17.5.1|130
+i Descrivi i sette passi dell’accumulo di carica da TID in un ossido. Spiega il rebound negli nMOS, il comportamento dei pMOS, e perché i bipolari mostrano ELDRS mentre i MOSFET non hanno un vero effetto del rateo di dose.
+e Describe the seven steps of TID charge build-up in an oxide. Explain the rebound in nMOS, the behaviour of pMOS, and why bipolar devices show ELDRS while MOSFETs show no true dose-rate effect.
+- (1) generazione e–h; (2) ricombinazione immediata; (3) gli elettroni escono in ps; (4) le lacune si muovono lente. || (1) e–h generation; (2) prompt recombination; (3) electrons swept out in ps; (4) holes move slowly.
+- (5) le lacune saltano fra i difetti e liberano H^+; (6) si intrappolano vicino all’interfaccia; (7) H^+ crea trappole d’interfaccia. || (5) holes hop and release H^+; (6) they are trapped near the interface; (7) H^+ creates interface traps.
+- nMOS: N_{ot} positiva (∆V_{th} < 0) e trappole negative (∆V_{th} > 0) competono. N_{ot} si ricuoce mentre N_{it} cresce → rebound. || nMOS: positive N_{ot} (∆V_{th} < 0) and negative interface traps (∆V_{th} > 0) compete. N_{ot} anneals while N_{it} builds up → rebound.
+- pMOS: entrambe positive, si sommano. || pMOS: both positive, they add.
+- ELDRS: ad alto rateo la nuvola di lacune blocca gli H^+ → meno trappole d’interfaccia. Nei MOS la carica dipende solo dal tempo dopo l’irraggiamento. || ELDRS: at high dose rate the hole cloud blocks H^+ → fewer interface traps. In MOS the charge depends only on the time after irradiation.
+@C.51|21.2|167
+i Un chip dissipa 1 W con R_{th,j−a} = 40 °C/W in un ambiente a 45 °C. Trova T_j. Un dissipatore abbassa R_{th} a 25 °C/W: di quanto migliora la vita di un meccanismo con E_a = 0,7 eV?
+e A chip dissipates 1 W with R_{th,j−a} = 40 °C/W in a 45 °C ambient. Find T_j. A heat sink lowers R_{th} to 25 °C/W: by how much does the lifetime of a mechanism with E_a = 0.7 eV improve?
+= T_j = T_a + P R_{th} = 45 + 1·40 = 85 °C
+- Con 25 °C/W: T_j = 70 °C. || With 25 °C/W: T_j = 70 °C.
+= A = exp[\f{0.7}{8.6·10^{−5}}(\f{1}{343} − \f{1}{358})] ≈ e^1 ≈ 2.7
+- Vita circa 2,7 volte più lunga. || Life about 2.7 times longer.
+@C.52|3.5.2|18
+i Ricava la distribuzione di Weibull dall’argomento dell’anello più debole e spiega perché vi compare la dimensione del campione (lunghezza, area).
+e Derive the Weibull distribution from the weakest-link argument and explain why the sample size (length, area) appears in it.
+- Dividi L in L/dL segmenti indipendenti: ognuno regge con probabilità 1 − dF. || Split L into L/dL independent segments: each survives with probability 1 − dF.
+= 1 − F = (1 − dF)^{L/dL} ⇒ F ≈ 1 − exp(−L \f{dF}{dL})
+- Con dF/dL = (1/L_0)(σ/σ_0)^m si ottiene una Weibull. || With dF/dL = (1/L_0)(σ/σ_0)^m you get a Weibull.
+= F = 1 − exp[−\f{L}{L_0}(\f{σ}{σ_0})^m]
+- Un campione più lungo ha più segmenti, quindi più probabilità di contenerne uno debole: è la stessa idea dello scaling con l’area nel TDDB. || A longer sample has more segments, hence more chances to contain a weak one: the same idea behind area scaling in TDDB.

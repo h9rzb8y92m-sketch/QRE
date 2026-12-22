@@ -1,0 +1,391 @@
+@10.1|1.5.1|4
+q Indica quali affermazioni sui difetti latenti sono corrette:
+a In genere causano malfunzionamenti nella fase di usura
+b Spesso si possono far emergere con il burn-in
+c Possono essere generati dai soft error
+w I difetti latenti nascono in produzione e danno guasti precoci (mortalità infantile): screening e burn-in servono a farli emergere prima della spedizione. I soft error sono disturbi transitori e non lasciano difetti.
+@10.2|10.5|60
+q Sul burn-in:
+a agisce sulla fase di mortalità infantile
+b può introdurre danni e attivare guasti che nell’uso non si verificherebbero
+c la MIL-STD-883 prevede per esempio 168 h a 125 °C
+w Elimina i componenti deboli prima dell’uso, ma è costoso e può a sua volta introdurre danni.
+v It removes weak components before use, but it is expensive and can itself introduce damage.
+@10.3|10.2|58
+q I guasti precoci sono più frequenti (e lo screening è più utile) con:
+a un componente nuovo
+b la produzione di piccole serie
+c un processo stabile e maturo
+w Anche una riprogettazione o un processo instabile rendono più probabili i guasti precoci.
+@10.4|10.4|59
+q Fra le tecniche di screening senza stress ci sono:
+a ispezione visiva
+b radiografia a raggi X
+c microscopia acustica
+d burn-in
+w Il burn-in è uno screening con stress, come lo stoccaggio ad alta temperatura, i cicli termici e l’accelerazione costante.
+@10.5|10.4|59
+q Lo screening con stress comprende:
+a stoccaggio ad alta temperatura
+b cicli termici
+c accelerazione costante
+d burn-in
+w Sono tutte e quattro tecniche che accelerano i guasti precoci invece di limitarsi a cercare i difetti.
+v All four accelerate early failures instead of just looking for defects.
+@10.6|10.1|58
+q Studiare la fisica dei guasti (e agire sui meccanismi) migliora soprattutto:
+a la vita utile e la fase di usura
+b solo la mortalità infantile
+c nulla di misurabile
+w Sulla mortalità infantile agiscono invece il miglioramento del processo produttivo e lo screening.
+@10.7|10.5|60
+q Tipi di burn-in:
+a statico: stress DC a tensione e temperatura sopra il nominale
+b dinamico: funzionamento AC sopra il nominale
+c in-situ: funzionamento AC con controllo funzionale continuo
+w Statico e dinamico finiscono con una prova funzionale a condizioni nominali; l’in-situ controlla di continuo durante lo stress.
+v Static and dynamic burn-in end with a functional test at nominal conditions; in-situ monitors continuously during the stress.
+@10.8|10.5|60
+q Secondo i dati di Birolini, i guasti precoci che il burn-in fa emergere sono:
+a circa l’80% dovuti al chip e il 20% al package
+b circa il 20% dovuti al chip e l’80% al package
+c dovuti solo al package
+w Regola da ricordare: 80% chip, 20% package.
+v Rule to remember: 80% chip, 20% package.
+@10.9|10.5|61
+q Un “indicatore di affidabilità” è:
+a un parametro misurabile in fretta che dà informazioni rapide sull’affidabilità (es. I_{DDQ}, rumore, piccole variazioni di resistenza)
+b l’MTTF misurato in una prova di 10 anni
+c la resa (yield)
+w Il vantaggio è la rapidità: una piccola deriva misurata subito anticipa ciò che succederebbe dopo molto tempo.
+v The advantage is speed: a small drift measured now anticipates what would happen after a long time.
+@10.10|1.3|2
+q Il costo per riparare un difetto:
+a cresce passando da prova del componente a prova della scheda, dell’apparato e al campo
+b è uguale a ogni livello
+c è massimo all’accettazione del componente
+w Per questo i guasti precoci vanno eliminati prima di montare i pezzi sulle schede. In campo spaziale il costo cresce fino a circa 10^4 volte.
+v That is why early failures must be removed before the parts are mounted on boards. In space applications the cost grows by about 10^4 times.
+@11.1|11.1|62
+q Resa (yield) e mortalità infantile:
+a sono causate da difetti dello stesso tipo
+b non sono correlate
+c sono correlate a livello di posizione del die, wafer e lotto
+w I difetti sono dello stesso tipo, non gli stessi: quelli fatali abbassano la resa, quelli latenti causano i guasti precoci.
+@11.2|11.12|70
+q La contaminazione da particelle:
+a è responsabile di almeno il 75% delle perdite di resa nei chip VLSI
+b si rimuove in modo efficiente con l’attacco chimico umido (wet etching)
+c proviene da persone, camere bianche, apparecchiature e processi
+w L’attacco umido rimuove composti solubili e metalli, non le particelle.
+@11.3|11.8|67
+q Gettering:
+a estrinseco: introduce siti di cattura lontano dalle regioni attive
+b intrinseco: usa solo trattamenti termici che fanno precipitare l’ossigeno
+c sposta i contaminanti metallici nelle regioni attive
+w Fa il contrario: toglie i contaminanti (Cu, Fe, Ni, Cr) dalle regioni attive.
+v It does the opposite: it removes contaminants (Cu, Fe, Ni, Cr) from the active regions.
+@11.4|11.7|66
+q I bordi di grano:
+a aumentano la resistenza e la velocità di ricombinazione
+b sono percorsi preferenziali per la migrazione degli atomi
+c sono più robusti ad alta temperatura
+w Sono più robusti a temperatura ambiente ma più fragili ad alta temperatura: le fratture si propagano lungo di essi.
+@11.5|11.6|66
+q Gli stacking fault:
+a si formano spesso durante l’ossidazione
+b in genere non rompono i legami con gli atomi vicini
+c causano correnti di leakage, soprattutto con contaminazione metallica
+w Sono errori nella sequenza dei piani: per esempio ABCBABC invece di ABCABC in un reticolo FCC.
+v They are errors in the stacking sequence of the planes: for example ABCBABC instead of ABCABC in an FCC lattice.
+@11.6|11.5|65
+q Le dislocazioni a spigolo (edge) nel silicio:
+a hanno file di legami insaturi (dangling bond), tipicamente accettori
+b agiscono da centri di ricombinazione
+c non hanno effetti elettrici
+w Possono dare un comportamento di tipo p in un materiale n, leakage eccessivo e cortocircuiti fra giunzioni.
+@11.7|11.10|68
+q Lo stress meccanico nei film sottili:
+a nasce dal disadattamento termico rispetto alla temperatura di deposizione
+b può essere generato dall’assottigliamento del wafer prima del taglio
+c è intrinsecamente tensile nei metalli e nei siliciuri
+w Lo stress intrinseco compressivo viene invece da assorbimento d’acqua e impiantazione ionica.
+v Intrinsic compressive stress comes instead from water absorption and ion implantation.
+@12.1|12.3.1|77
+q Lo scaling tecnologico ha portato a:
+a una riduzione delle dimensioni dei dispositivi senza variazione dei campi elettrici
+b un aumento dei campi elettrici
+c l’introduzione di ossidi ad alta costante dielettrica
+d nessuna delle precedenti
+w V_{DD} è stata ridotta più lentamente di t_{ox}, quindi E_{ox} è aumentato. Il SiO_2 non si poteva assottigliare oltre per il leakage: da qui gli ossidi high-k (2008).
+@12.2|12.2.1|72
+q La contaminazione ionica (Na^+) negli ossidi MOS:
+a scompare quando si toglie il campo elettrico
+b può creare transistor parassiti (“ghost”) fra le regioni drogate
+c ha un’energia di attivazione di circa 1 eV
+w Gli ioni si muovono con campo e temperatura e si accumulano vicino al Si: l’accumulo è reversibile.
+v Ions move with field and temperature and pile up near the Si: the accumulation is reversible.
+@12.3|12.7.2|82
+q Per ossidi di gate più sottili di circa 3 nm:
+a nessuna carica netta resta intrappolata stabilmente, quindi N_{ot} non è più un problema
+b le trappole d’interfaccia (N_{it}) sono ancora un problema
+c il tunneling Fowler-Nordheim domina a tutte le tensioni
+w Sotto i 3 nm circa domina il tunneling diretto.
+@12.4|12.5.1|78
+q Tunneling Fowler-Nordheim:
+a avviene attraverso una barriera triangolare verso la banda di conduzione dell’ossido
+b dipende esponenzialmente dal campo nell’ossido
+c avviene attraverso una barriera trapezoidale, solo in ossidi < 3 nm
+w La barriera trapezoidale negli ossidi molto sottili è il tunneling diretto.
+v The trapezoidal barrier in very thin oxides is direct tunnelling.
+@12.5|12.3|74
+q Scaling classico a campo costante di un fattore k:
+a dimensioni e tensione scalano come 1/k
+b il drogaggio scala come k
+c il campo elettrico aumenta di k
+w Il campo resta costante. Nella realtà V_{DD} è scalata più lentamente di t_{ox}, quindi i campi sono saliti.
+@12.6|12.1|72
+q Fra i meccanismi di guasto dei MOSFET allo stato dell’arte ci sono:
+a breakdown dell’ossido
+b hot carriers
+c NBTI
+d contaminazione da ioni mobili
+w La contaminazione da ioni mobili è il problema storico, oggi risolto.
+@12.7|12.3|74
+q Il FinFET:
+a migliora il controllo elettrostatico del canale
+b è stato introdotto commercialmente da Intel a 22 nm
+c esiste solo su SOI
+w Esiste sia in versione bulk sia in versione SOI.
+@12.8|12.7.1|82
+q In un modello semplice, lo spostamento di soglia dovuto alla carica intrappolata nell’ossido scala con lo spessore come:
+a t_{ox}^2
+b t_{ox}
+c indipendente da t_{ox}
+w ∆V_{ot} = −q·∆N_{ot}·t_{ox}/ε_{ox}, e negli ossidi spessi N_{ot} ∝ t_{ox}: in totale t_{ox}^2.
+@12.9|12.6|80
+q La conduzione assistita da trappole ad alto campo è soprattutto:
+a emissione Poole-Frenkel
+b hopping elettronico
+c emissione di campo (field emission)
+w Hopping a basso campo, field emission a campo moderato, Poole-Frenkel ad alto campo.
+v Hopping at low field, field emission at moderate field, Poole-Frenkel at high field.
+@12.10|12.7.2|82
+q Le trappole d’interfaccia:
+a degradano la mobilità e quindi riducono g_m
+b aumentano il rumore
+c spostano V_T in modo dipendente dalla tensione di gate
+w La loro occupazione segue il livello di Fermi all’interfaccia, perciò l’effetto dipende dalla polarizzazione.
+@13.1|13.2|84
+q Indica quali affermazioni sulla SILC (stress induced leakage current) sono corrette:
+a La SILC è dovuta all’allineamento di almeno tre o più difetti nell’ossido lungo lo spessore
+b la densità di corrente associata alla SILC dipende dall’area
+c la SILC è visibile solo a bassi campi elettrici
+d è particolarmente critica per una cella floating gate
+w La SILC è tunneling assistito da singole trappole, distribuito su tutta l’area: la corrente cresce con l’area, la densità no. Una catena di difetti allineati è già un percorso di breakdown. Ad alta V_g la copre la corrente FN. Nelle memorie floating gate svuota la carica immagazzinata.
+v SILC is tunnelling assisted by single traps, spread over the whole area: the current grows with the area, the density does not. A chain of aligned defects is already a breakdown path. At high V_g the FN current hides it. In floating-gate memories it drains the stored charge.
+@13.2|13.3|85
+q Indica quali affermazioni sul breakdown dell’ossido di gate sono corrette:
+a è sempre un fenomeno di usura
+b compromette sempre la funzionalità di un transistor
+c non dà sempre luogo a una dipendenza lineare fra corrente e tensione
+w Il breakdown estrinseco è mortalità infantile, non usura. Un soft breakdown non ferma per forza il transistor, e un ring oscillator funziona anche dopo più eventi. Il soft breakdown ha una I–V non lineare, l’hard è quasi ohmico.
+v Extrinsic breakdown is infant mortality, not wear-out. A soft breakdown does not necessarily stop the transistor, and a ring oscillator works even after several events. Soft breakdown has a non-linear I–V, hard breakdown is close to ohmic.
+@13.3|13.4|87
+q Indica quali affermazioni sul breakdown estrinseco sono corrette:
+a può essere associato a particelle di polvere durante la fabbricazione del chip
+b è associato a una distribuzione statistica esponenziale
+c nessuna delle precedenti
+w Viene da difetti estranei all’ossido: contaminazione, particelle, danni da plasma o impiantazione. Appare come coda iniziale (“freak”) con tasso di guasto decrescente, non costante.
+@13.4|14.1.3|91
+q Secondo il modello dell’idrogeno per il TDDB:
+a il campo elettrico esercita forze sui legami Si–O e li rompe, liberando idrogeno
+b il degrado non dipende dalla corrente che scorre nel canale
+c il degrado dipende dalla corrente che attraversa l’ossido di gate
+w Gli elettroni energetici che attraversano l’ossido liberano H all’anodo (soglia circa 5 eV) e l’H crea difetti: conta quindi la corrente di gate. Il campo che rompe i legami è il modello termochimico E. La frase sul canale non fa parte del modello dell’idrogeno: le slide la usano come contrasto con l’NBTI, perciò all’esame non segnarla.
+v Energetic electrons crossing the oxide release H at the anode (threshold about 5 eV) and the H creates defects: what matters is the gate current. The field breaking the bonds is the thermochemical E model. The sentence on the channel is not part of the hydrogen model: the slides use it as a contrast with NBTI, so do not mark it at the exam.
+@13.5|14.2.4|94
+q Il parametro di forma della Weibull associata al breakdown intrinseco di un ossido di gate:
+a non può essere minore di 1
+b è uguale a 1 quando l’ossido è molto spesso
+c cresce con lo spessore dell’ossido per i guasti da usura
+d nessuna delle precedenti
+w Il modello di percolazione prevede che β cresca con t_{ox}. Negli ossidi sottili bastano poche trappole per formare il percorso, quindi la dispersione è maggiore e β minore: β si avvicina a 1 per ossidi molto sottili, non spessi.
+@13.6|14.2.1|92
+q Il breakdown dipendente dal tempo (TDDB) dell’ossido di gate avviene quando
+a si raggiunge una densità critica di difetti
+b si raggiunge una tensione di gate abbastanza alta
+c il MOSFET è in saturazione
+w Avviene quando la densità di trappole generate raggiunge N_{BD}, cioè quando un percorso di percolazione unisce le due interfacce. La tensione cambia solo la velocità con cui nascono i difetti.
+v It happens when the generated trap density reaches N_{BD}, that is when a percolation path connects the two interfaces. The voltage only changes how fast defects are generated.
+@13.7|22.2|173
+q In alcuni casi, un guasto da TDDB si può modellare come stuck-at:
+a vero
+b falso
+w Un hard breakdown può cortocircuitare il gate con canale o source e fissare un nodo a V_{DD} o a massa: a livello logico è uno stuck-at.
+@13.8|13.3|85
+q Soft breakdown:
+a avviene solo in ossidi sottili (< ~5 nm)
+b mostra una conduzione distribuita in modo uniforme su tutta l’area
+c è accompagnato da un aumento del rumore
+w La conduzione uniforme è la SILC. Soft e hard breakdown sono localizzati in un singolo punto debole.
+@13.9|14.2.5|94
+q Secondo il modello di percolazione:
+a il breakdown avviene quando una catena di trappole sovrapposte unisce le due interfacce
+b la pendenza di Weibull β è minore negli ossidi più sottili
+c N_{BD} continua ad aumentare assottigliando l’ossido sotto 2,7 nm
+w Sotto circa 2,7 nm N_{BD} non dipende più da spessore e tensione: basta una sola trappola efficace.
+v Below about 2.7 nm N_{BD} no longer depends on thickness or voltage: a single effective trap is enough.
+@13.10|14.3.2|96
+q Scaling con l’area del breakdown (Weibull): se l’area dell’ossido aumenta,
+a il tempo al breakdown diminuisce
+b β resta uguale
+c β aumenta
+w α_2/α_1 = (A_1/A_2)^{1/β}: più area significa più punti deboli. La pendenza non cambia, la retta si sposta verso tempi più brevi.
+v α_2/α_1 = (A_1/A_2)^{1/β}: more area means more weak spots. The slope does not change, the line shifts to shorter times.
+@13.11|14.1.2|90
+q Il modello anode hole injection (AHI):
+a prevede una dipendenza del breakdown da 1/E_{ox}
+b assume che lacune calde dall’anodo tornino nell’ossido per tunneling e creino difetti
+c prevede una dipendenza lineare da E_{ox}
+w Il breakdown avviene a una fluenza critica di lacune Q_p. La dipendenza lineare è del modello E.
+@13.12|14.1.1|89
+q Il modello termochimico (E):
+a assume che la generazione di difetti sia guidata dal campo (energia di legame abbassata dal termine di dipolo)
+b assume che la corrente abbia un ruolo di secondo ordine
+c dà t_{BD} ∝ exp(−γ·E_{ox})
+w Funziona bene a basso campo. Le slide notano però che Q_{BD} si correla meglio con l’energia degli elettroni che con il campo.
+@13.13|14.5.4|103
+q Impatto del breakdown dell’ossido di gate sui circuiti:
+a un ring oscillator può mantenere la stessa frequenza dopo più eventi di breakdown
+b il margine di rumore statico (SNM) della SRAM diminuisce
+c causa sempre il guasto immediato del chip
+w L’impatto dipende dal circuito: nella logica combinatoria i livelli si ripristinano negli stadi successivi.
+@13.14|13.2|84
+q SILC e soft breakdown a confronto:
+a la SILC è un aumento graduale della corrente, uniforme sull’area
+b il soft breakdown è un aumento brusco, localizzato in un solo punto debole
+c la SILC è visibile solo ad alta tensione di gate
+w La SILC si vede a bassa V_g. Ad alta V_g la barriera diventa triangolare e domina la corrente FN.
+@13.15|14.4|97
+q Dielettrici di gate high-k:
+a sono più spessi a parità di capacità, quindi il leakage diminuisce
+b di solito richiedono uno strato interfacciale di SiO_2
+c mostrano sia NBTI sia PBTI
+w Il silicio lavora bene solo con il SiO_2, da qui lo strato intermedio. L’NBTI nell’HfO_2 è circa 10 volte quello nell’HfON.
+v Silicon works well only with SiO_2, hence the buffer layer. NBTI in HfO_2 is about 10 times that in HfON.
+@14.1|15.2.2|106
+q Secondo il lucky electron model, la corrente di substrato in un MOSFET è massima a V_{gs} ≈ V_{ds}/2 perché:
+a il campo elettrico vicino al drain è massimo
+b la corrente di drain è massima
+c nessuna delle precedenti
+w È un compromesso: i portatori (I_{ds}) aumentano con V_{gs}, il campo che li scalda (V_{ds} − V_{ds,sat}) diminuisce. Il prodotto ha il massimo circa a V_{ds}/2, dove né il campo né la corrente sono massimi.
+@14.2|15.5.1|109
+q Indica quali affermazioni sugli hot carriers (HC) sono corrette:
+a a parità di tempo e temperatura di funzionamento, il degrado da HC cresce con la frequenza di lavoro
+b gli HC attraversano l’ossido di gate per effetto tunnel
+c i difetti indotti dagli HC sono distribuiti su tutto l’ossido di gate
+d il degrado da HC aumenta al diminuire della temperatura
+w Nei circuiti digitali il danno avviene nelle commutazioni: più transizioni, più danno. I portatori caldi scavalcano la barriera di 3,1 eV, non fanno tunneling. Il danno è localizzato vicino al drain. A bassa T ci sono meno urti, quindi il danno è maggiore.
+@14.3|15.5.1|109
+q Il degrado da hot carriers è più severo:
+a nei dispositivi a canale corto
+b negli nMOS rispetto ai pMOS
+c ad alta temperatura
+w Negli nMOS gli elettroni hanno cammino libero medio più lungo e ionizzano di più. Ad alta T il danno si riduce, perché aumentano gli urti.
+@14.4|15.8|112
+q Estrapolazione della vita per hot carriers:
+a usa I_{sub}/I_d come indicatore del campo laterale
+b usa la corrente di leakage di gate
+c si basa sul lucky electron model
+w τ·I_d/W = C·(I_{sub}/I_d)^{−m}. Il LEM può sovrastimare la vita, ma resta lo standard.
+@14.5|15.7|111
+q Contromisure contro gli hot carriers:
+a drain poco drogato (LDD)
+b idrogeno sostituito da deuterio nell’annealing
+c aumento della tensione di alimentazione
+w Si riduce il campo (V_{DD} più bassa, ingegneria del drain) oppure si migliora l’ossido (nitridazione, fluoro, deuterio).
+@14.6|15.6|111
+q In un pMOS dopo stress da hot carriers o radiazione, gli effetti su V_T di stati d’interfaccia e carica positiva intrappolata:
+a si sommano
+b si compensano
+w Nel pMOS sono entrambi positivi e si sommano. Nell’nMOS gli stati d’interfaccia sono negativi e la carica è positiva: si compensano.
+@14.7|15.2.1|106
+q In un nMOSFET sotto stress da hot carriers, la corrente di substrato è dovuta a:
+a ionizzazione da impatto vicino al drain
+b tunneling di gate
+c leakage di giunzione
+w Le lacune create dalla ionizzazione da impatto scorrono verso il substrato.
+@14.8|15.5.2|109
+q Cinetica del degrado da hot carriers:
+a i parametri DC degradano con legge di potenza ed esponente ~0,5
+b la zona danneggiata vicino al drain si allarga con il tempo di stress
+c il degrado AC è la somma dei degradi DC quasi statici
+w L’esponente ~0,5 è maggiore di quello dell’NBTI (0,2–0,3).
+@14.9|15.5.3|109
+q Dopo uno stress da hot carriers, scambiare source e drain:
+a cambia il degrado misurato (curve forward e reverse asimmetriche)
+b non ha effetto
+c ripara il danno
+w Il danno è localizzato vicino al drain: scambiando i terminali cambia il suo peso.
+@15.1|1.5.3|5
+q Nel grafico resistenza–stress (strength–stress), l’instabilità NBTI si rappresenta:
+a con una coda a destra della gaussiana degli stress normali
+b con una distribuzione separata e distinta da quella degli stress normali
+c con uno spostamento verso valori più bassi della distribuzione di resistenza
+w L’NBTI è un degrado graduale: il dispositivo si indebolisce nel tempo, quindi la distribuzione di resistenza si sposta verso valori più bassi. Una coda o una distribuzione separata descriverebbero stress anomali (es. ESD), non invecchiamento.
+@15.2|16.1|115
+q Indica quali affermazioni sull’NBTI sono corrette:
+a il degrado da NBTI dipende molto dalla geometria del transistor
+b l’NBTI si spiega con l’anode hole injection
+c colpisce soprattutto i pMOSFET
+w Non c’è una dipendenza chiara da W e L, quindi ingrandire il dispositivo non aiuta. Il modello è reazione-diffusione di specie con idrogeno, non AHI. Avviene con gate negativo ad alta T, cioè le normali condizioni di un pMOS.
+@15.3|16.3|118
+q NBTI:
+a mostra recupero (recovery) quando si toglie lo stress
+b è peggiorato dalla nitridazione dell’ossido di gate
+c ha un’energia di attivazione intorno a 1 eV
+w E_a ≈ 0,1 eV per SiON e 0,2 eV per SiO_2. Una E_a bassa significa che conta anche a basse temperature.
+@15.4|16.4.3|119
+q Misure di NBTI:
+a il recupero durante il ritardo di misura porta a sottostimare il degrado
+b l’esponente apparente della legge di potenza aumenta con il ritardo di misura
+c il degrado AC è minore di quello DC
+w Contromisure: tenere breve la misura e provare in AC quando possibile.
+@15.5|16.7.2|123
+q Regole di progetto per l’NBTI:
+a limitare la tensione massima di gate dei pMOS
+b aumentare le dimensioni del dispositivo
+c evitare di tenere i pMOS con gate polarizzato e senza corrente
+w Non c’è una dipendenza chiara da W e L: ingrandire il dispositivo non risolve.
+@15.6|16.1|115
+q L’NBTI produce:
+a un aumento di |V_T|
+b una riduzione della corrente di drain
+c un aumento di I_{OFF}
+w È una deriva parametrica che in parte recupera quando si toglie lo stress.
+@15.7|16.2.1|115
+q Il degrado da NBTI segue una legge di potenza nel tempo con esponente:
+a 0,2–0,3
+b circa 1
+c circa 0,5
+w Circa 0,5 è l’esponente degli hot carriers.
+@15.8|16.6|122
+q L’aggiunta di fluoro:
+a riduce l’NBTI nel SiO_2
+b non ha effetto nel SiON
+c aumenta l’NBTI
+w Agisce all’interfaccia Si/SiO_2 rilassando la deformazione.
+@15.9|16.7.1|123
+q L’NBTI peggiora con lo scaling perché:
+a V_{DD} scala più lentamente di t_{ox}, quindi E_{ox} cresce
+b V_{TH} non scala come V_{CC}, quindi il degrado relativo è maggiore
+c l’azoto aggiunto contro la penetrazione del boro peggiora l’NBTI
+w Campo più alto, soglia relativamente più importante, più azoto: tre effetti che si sommano.
+v Higher field, relatively larger weight of the threshold, more nitrogen: three effects that add up.
+@15.10|16.4.2|119
+q NBTI e frequenza di lavoro:
+a poca o nessuna dipendenza fino a ~500 kHz
+b forte aumento con la frequenza
+c avviene solo in DC
+w Sopra i 2 MHz va ancora meglio, e il degrado AC è minore di quello DC.
